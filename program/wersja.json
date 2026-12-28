@@ -1,1 +1,1 @@
-{"wersja": "1.8.0", "serwer": 1, "sha256": "6b00058c287bba23b5429586bd8de41678272886676017cf7e9b2e2691324487", "opis": "Blokada kodem i odciskiem palca, przycisk Zapłać, nowy wygląd."}
+{"wersja": "1.8.1", "serwer": 1, "sha256": "de1a0e626c56c5934853602b07d4f58f1437f657dab571e750f315333564dd34", "opis": "Faktury zakupowe i wystawione zapisują się do „Kosztów budów” jednym przyciskiem."}

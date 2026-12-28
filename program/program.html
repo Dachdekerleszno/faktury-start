@@ -394,7 +394,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.8.0';
+const WERSJA='1.8.1';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -566,7 +566,7 @@ function vFaktury(){
     <div class="akcje"><button class="p" data-a="lista">${A?'Odśwież listę':'Pobierz listę'}</button></div>${A?stanNa():''}</div>`;
   if(!A)return h+'<p class="pusto">Wybierz okres i pobierz listę faktur z KSeF.</p>';
   const W={};A.forEach(x=>{const w=W[x.currency]=W[x.currency]||[0,0];w[0]+=x.netAmount;w[1]+=x.grossAmount});
-  h+=`<div class="card"><div class="akcje" style="margin-top:0"><button class="p" data-a="naDysk" ${A.length?'':'disabled'}>Zapisz wszystkie na Dysk</button><button class="s" data-a="csv" ${A.length?'':'disabled'}>Zestawienie do Excela</button><button class="s" data-a="czytajPl">Wczytaj terminy i płatności</button></div><p class="mut" id="dysk">Faktury (XML) trafią do folderu, z którego czytają „Koszty budów”. Zapisane wcześniej są pomijane.</p>
+  h+=`<div class="card"><div class="akcje" style="margin-top:0"><button class="p" data-a="naDysk">Zapisz do Kosztów budów</button><button class="s" data-a="csv" ${A.length?'':'disabled'}>Zestawienie do Excela</button><button class="s" data-a="czytajPl">Wczytaj terminy i płatności</button></div><p class="mut" id="dysk">Zapisuje zakupowe i wystawione z wybranego okresu do folderu, z którego czytają „Koszty budów”. Zapisane wcześniej są pomijane.</p>
     <input type="search" id="l-szukaj" placeholder="Szukaj: firma, NIP, numer, kwota" aria-label="Szukaj" value="${esc(L.szukaj)}"><div class="seg" style="margin-top:10px">${[['','Wszystkie'],['nie','Niezapłacone'],['tak','Zapłacone']].map(([k,l])=>`<button data-a="pl" data-v="${k}" class="${(L.pl||'')===k?'on':''}">${l}</button>`).join('')}</div></div><div id="lista">`;
   return h+vLista(A,W)+'</div>';
 }
@@ -590,12 +590,17 @@ async function ustStan(nr,zm){
   const s=fs[nr],od=()=>{if(pw)rys();else if($('#lista')){const A=widoczne();if(A)$('#lista').innerHTML=vLista(A)}}; fs[nr]={...s,...zm};od();
   try{await serwer('stan',{[nr]:fs[nr]})}catch(e){if(s)fs[nr]=s;else delete fs[nr];od();throw e}
 }
-async function pobierzXml(brak,od,d,c){
-  const P=[];
-  if(brak.length<=5)for(const x of brak){toast(`Pobieram ${P.length+1}/${brak.length}…`);P.push({nr:x.ksefNumber,nazwa:x.ksefNumber+'.xml',u:await xmlDaj(x.ksefNumber)})}
-  else{const chce=new Set(brak.map(x=>x.ksefNumber));
-    for(const [a,b] of kawalki(od,d)){const r=await c.paczka(L.strona,zCzasem(a),zCzasem(b,1),L.typ);
-      for(const f of r.pliki){const nr=f.name.split('/').pop().replace(/\.xml$/i,'');if(chce.has(nr)){P.push({nr,nazwa:nr+'.xml',u:f.data});xmlZap(nr,f.data)}}}}
+async function pobierzXml(brak,od,d,c,strona=L.strona){
+  const P=[],ma=new Set();
+  if(brak.length>5)try{const chce=new Set(brak.map(x=>x.ksefNumber));
+    for(const [a,b] of kawalki(od,d)){const r=await c.paczka(strona,zCzasem(a),zCzasem(b,1),L.typ);
+      for(const f of r.pliki){const nr=f.name.split('/').pop().replace(/\.xml$/i,'');if(chce.has(nr)&&!ma.has(nr)){ma.add(nr);P.push({nr,nazwa:nr+'.xml',u:f.data});xmlZap(nr,f.data)}}}}
+  catch(e){P.blad=e.message}
+  /* czego nie dała paczka, pobieramy po jednej, aż do limitu KSeF */
+  for(const x of brak){if(ma.has(x.ksefNumber))continue;
+    toast(`Pobieram ${P.length+1}/${brak.length}…`);
+    try{P.push({nr:x.ksefNumber,nazwa:x.ksefNumber+'.xml',u:await xmlDaj(x.ksefNumber)})}catch(e){P.blad=e.message;break}}
+  if(!P.length&&P.blad)throw new Error(P.blad);
   return P;
 }
 async function czytajPl(){
@@ -680,18 +685,22 @@ async function zaplata(){
   const o=await okno(`<h3>Kiedy zapłacono?</h3><label for="z-d">Data zapłaty</label><input id="z-d" type="date" value="${dzis()}">`,['Oznacz jako zapłaconą','Anuluj']);
   if(o.w!==0)return; if(!o.v['z-d'])throw new Error('Podaj datę zapłaty.'); await ustStan(nr,{z:o.v['z-d'],u:1});toast('Oznaczono jako zapłaconą.');
 }
+/* do folderu, który czytają „Koszty budów”: zawsze zakupowe i wystawione z okresu, niezależnie od otwartej zakładki */
 async function naDysk(){
   const [od,d]=sprOkres(),c=await polacz(); toast('Sprawdzam folder na Dysku…');
-  const N=await serwer('nazwy',{env:env()}),ma=N.nazwy.filter(n=>/\.xml$/i.test(n)).join('\n').toUpperCase();
-  const brak=cache[klucz(L.strona,od,d,L.typ)].filter(x=>!ma.includes(x.ksefNumber.toUpperCase()));
-  const link=`<a href="${esc(N.folder)}" target="_blank">Otwórz folder</a>`;
-  if(!brak.length){$('#dysk').innerHTML='Wszystkie faktury z tego okresu są już na Dysku. '+link;return toast('Nic nowego do zapisania.')}
-  const P=await pobierzXml(brak,od,d,c);
-  for(let i=0;i<P.length;i+=20){toast(`Zapisuję na Dysk ${Math.min(i+20,P.length)}/${P.length}…`);await serwer('xml',{env:env(),pliki:P.slice(i,i+20).map(p=>({nazwa:p.nazwa,b64:b64(p.u)}))})}
-  const zost=brak.length-P.length;
-  if($('#dysk'))$('#dysk').innerHTML=`Zapisano na Dysk: ${P.length}${N.nazwy.length&&brak.length<cache[klucz(L.strona,od,d,L.typ)].length?', reszta była już zapisana':''}. ${zost?`<b>Nie zapisano ${zost}</b>, naciśnij jeszcze raz. `:''}${link}`;
-  toast(`Zapisano faktur: ${P.length}`);
+  const N=await serwer('nazwy',{env:env()}),ma=N.nazwy.filter(n=>/\.xml$/i.test(n)).join('\n').toUpperCase(),W=[];
+  for(const [st,n] of [['zakup','Zakupowe'],['sprzedaz','Wystawione']]){let zap=0,brak=[],blad='';
+    try{const A=await pobierzListe(st,od,d,L.typ);brak=A.filter(x=>!ma.includes(x.ksefNumber.toUpperCase()));
+      if(brak.length){const P=await pobierzXml(brak,od,d,c,st);blad=P.blad||'';
+        for(let i=0;i<P.length;i+=20){toast(`${n}: zapisuję ${Math.min(i+20,P.length)}/${P.length}…`);const cz=P.slice(i,i+20);await serwer('xml',{env:env(),pliki:cz.map(p=>({nazwa:p.nazwa,b64:b64(p.u)}))});zap+=cz.length}}
+      const zost=brak.length-zap;W.push([!zost,`<b>${n}:</b> zapisano ${zap}, było wcześniej ${A.length-brak.length}.${zost?` <b>Nie zapisano ${zost}.</b> ${esc(blad)} Naciśnij jeszcze raz później.`:''}`])}
+    catch(e){W.push([false,`<b>${n}:</b> zapisano ${zap}${brak.length?` z ${brak.length}`:''}. <b>Błąd:</b> ${esc(e.message||'nie udało się')}`])}
+  }
+  const ok=W.every(w=>w[0]);
+  if($('#dysk'))$('#dysk').innerHTML=W.map(w=>w[1]).join('<br>')+`<br>${env()==='prod'?'Teraz w „Kosztach budów” pobierz faktury z Dysku. ':''}<a href="${esc(N.folder)}" target="_blank">Otwórz folder</a>`;
+  toast(ok?'Faktury są na Dysku.':'Nie wszystko się zapisało, szczegóły są pod przyciskiem.',!ok);
 }
+async function xmlNaDysk(){const N=await serwer('nazwy',{env:env()}),n=pw.nr+'.xml';if(!N.nazwy.includes(n))await serwer('xml',{env:env(),pliki:[{nazwa:n,b64:b64(pw.u)}]});return N}
 async function csv(){
   const A=widoczne(),[od,d]=okres(),q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&!/^-?[\d,]+$/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},k=n=>String(r2(n)).replace('.',',');
   const w=[['Data wystawienia','Numer faktury','Sprzedawca','NIP sprzedawcy','Nabywca','NIP nabywcy','Netto','VAT','Brutto','Waluta','Rodzaj','Numer KSeF','Termin płatności','Zapłacono']].concat(A.map(x=>[x.issueDate,x.invoiceNumber,x.seller.name,x.seller.nip,x.buyer.name,x.buyer.identifier&&x.buyer.identifier.value,k(x.netAmount),k(x.vatAmount),k(x.grossAmount),x.currency,x.invoiceType,x.ksefNumber,(fs[x.ksefNumber]||{}).t,(fs[x.ksefNumber]||{}).z]));
@@ -988,8 +997,8 @@ const AK={
   pl:b=>{L.pl=b.dataset.v;const y=scrollY;rys();scrollTo(0,y)}, czytajPl:()=>rob(czytajPl), mail:()=>rob(poczta), zaplata:()=>rob(zaplata), zaplac:()=>rob(zaplac), kop:b=>kopiuj(b.dataset.v,b),
   zap:b=>{const nr=b.dataset.nr,z=(fs[nr]||{}).z;ustStan(nr,{z:z?'':dzis(),u:1}).then(()=>toast(z?'Faktura jest znowu niezapłacona.':'Oznaczono jako zapłaconą dzisiaj.')).catch(e=>toast(e.message,true))},
   cofnij:()=>{slad();if(!cof.length)return;const s=cof.pop(),y=scrollY;F=JSON.parse(s);ost=s;rys();scrollTo(0,y);planRob();toast('Cofnięto ostatnią zmianę.')},
-  pdf:()=>rob(async()=>{toast('Tworzę PDF…');const r=await serwer('pdf',{env:env(),nazwa:nazwaPliku(pw.D,pw.wl)+'.pdf',html:pw.html});$('#pw-info').innerHTML=`PDF zapisany na Dysku. <a href="${esc(r.url)}" target="_blank">Otwórz PDF</a>`;toast('PDF gotowy.')}),
-  xml1:()=>rob(async()=>{const N=await serwer('nazwy',{env:env()}),n=pw.nr+'.xml',l=`<a href="${esc(N.folder)}" target="_blank">Otwórz folder</a>`;if(!N.nazwy.includes(n))await serwer('xml',{env:env(),pliki:[{nazwa:n,b64:b64(pw.u)}]});$('#pw-info').innerHTML='XML jest na Dysku. '+l}),
+  pdf:()=>rob(async()=>{toast('Tworzę PDF…');const r=await serwer('pdf',{env:env(),nazwa:nazwaPliku(pw.D,pw.wl)+'.pdf',html:pw.html});const x=pw.nr&&!pw.wl?await xmlNaDysk().then(()=>' Faktura jest też w folderze „Kosztów budów”.',()=>' Do „Kosztów budów” się nie zapisała, naciśnij „Zapisz XML”.'):'';$('#pw-info').innerHTML=`PDF zapisany na Dysku. <a href="${esc(r.url)}" target="_blank">Otwórz PDF</a>${x}`;toast('PDF gotowy.')}),
+  xml1:()=>rob(async()=>{const N=await xmlNaDysk(),l=`<a href="${esc(N.folder)}" target="_blank">Otwórz folder</a>`;$('#pw-info').innerHTML='XML jest na Dysku. '+l}),
   podobna:()=>rob(()=>nowa({nab:nabZ(pw.D),odb:odbZ(pw.D),poz:zD(pw.D),zwol:pw.D.zwol})), korekta:()=>rob(async()=>korekta()),
   nowa:()=>rob(()=>nowa()), dodPoz:()=>{const o=F.poz[F.poz.length-1];F.poz.push({...nowaPoz(),...(o?{vat:o.vat,jm:o.jm}:{})});rys()}, usPoz:b=>{F.poz.splice(+b.dataset.i,1);if(!F.poz.length)F.poz.push(nowaPoz());rys()},
   typ:b=>{F.typ=b.dataset.v;rys()}, szukZal:()=>rob(szukajZal), dodZal:()=>{F.zalw.push({reczna:true,on:true,nr:'',kwota:'',vat:(F.poz[0]||{}).vat||'23'});rys()}, usZal:b=>{F.zalw.splice(+b.dataset.i,1);rys()}, zUmowy:b=>rob(()=>zUmowy(b.dataset.v)),

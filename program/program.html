@@ -395,7 +395,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.8.3';
+const WERSJA='1.8.4';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1016,14 +1016,21 @@ function zapRob(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&(cof.length||JSON.stringify(F)!==ost))zapRob()});
 /* ---------- przycisk Wstecz w telefonie i przeglądarce ---------- */
 let ekr=null,zHist=false,zamien=false,ostPw=null,skrol=0;
+/* Na telefonie Wstecz łapie CloseWatcher i własny stos ekranów. Wpisów w historii nie dodajemy, bo okno z historią nie może się samo zamknąć („Zamknij i wyloguj”). */
+let stos=[],straz=null;const wlasnyWstecz=()=>zeStart()&&'CloseWatcher' in window;
+function pilnuj(){
+  if(!stos.length){if(straz){const w=straz;straz=null;w.onclose=null;w.destroy()}return}
+  if(!straz){straz=new CloseWatcher();straz.onclose=()=>{straz=null;wstecz({state:{e:stos.pop()}});pilnuj()}}
+}
 function hist(){
   const n=pw?'f:'+pw.nr:tab==='klienci'&&kE?'klient':tab,H=m=>{try{google.script.history[m]({e:n},{},'')}catch(e){}}; if(pw)ostPw=pw;
+  if(wlasnyWstecz()){if(ekr!==null&&n!==ekr&&!zamien&&!zHist)stos.push(ekr);while(stos.length&&stos.at(-1)===n)stos.pop();ekr=n;zamien=false;return pilnuj()}
   if(ekr===null||zamien)H('replace');else if(n!==ekr&&!zHist)H('push');
   ekr=n;zamien=false;
 }
 function wstecz(e){
   const s=(e&&e.state&&e.state.e)||'faktury',d=$('#okno'),zP=!!pw; if(d.open&&d.oncancel)d.oncancel({preventDefault(){}});
-  if(!pw&&tab==='klienci'&&kZm()){try{google.script.history.push({e:'klient'},{},'')}catch(x){}rob(zamKl);return}
+  if(!pw&&tab==='klienci'&&kZm()){if(wlasnyWstecz())stos.push(s);else try{google.script.history.push({e:'klient'},{},'')}catch(x){}rob(zamKl);return}
   if(s.startsWith('f:')&&ostPw&&'f:'+ostPw.nr===s)pw=ostPw;else{pw=null;if(tab==='klienci')kE=null;tab=s==='klient'?'klienci':['wystaw','klienci','ustawienia'].includes(s)?s:'faktury'}
   zHist=true;rys();zHist=false;scrollTo(0,zP&&!pw?skrol:0);
 }

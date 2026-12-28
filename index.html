@@ -33,6 +33,26 @@ function otworz(){
   clearTimeout(zegar);zegar=setTimeout(()=>{$('stan').textContent=navigator.onLine?'Aplikacja się nie otworzyła. Najczęściej trzeba zalogować się do Google na koncie, na którym ją założono.':'Brak internetu. Połącz się i spróbuj ponownie.';$('pomoc').hidden=false},20000);
 }
 // aplikacja (od wersji 1.6.3) zgłasza, że się otworzyła
+const naszaRamka=w=>{for(let i=0;w&&i<6;i++,w=w.parent){if(ramka&&w===ramka.contentWindow)return true;if(w===w.parent)break}return false};
+// odcisk palca: po potwierdzeniu tożsamości przez telefon strona oddaje aplikacji klucz tego urządzenia
+const KB='faktury-ksef-odcisk',bcz=()=>{try{return JSON.parse(localStorage.getItem(KB))}catch(e){return null}},zapomnij=()=>{try{localStorage.removeItem(KB)}catch(e){}};
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),los=()=>crypto.getRandomValues(new Uint8Array(32));
+const palec=async()=>{const b=bcz();if(!b)throw 0;await navigator.credentials.get({publicKey:{challenge:los(),allowCredentials:[{type:'public-key',id:unb(b.cred),transports:['internal']}],userVerification:'required',timeout:60000}});return {co:'klucz',id:b.id,klucz:b.klucz}};
+const start=()=>bcz()?palec().catch(()=>null):null;
+let wstepny=start(),pyta=false;
+const moze=async()=>{try{return !!window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch(e){return false}};
+addEventListener('message',async e=>{
+  const m=e.data;if(!m||m.f!=='faktury-ksef'||!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!naszaRamka(e.source))return;
+  const odp=o=>e.source.postMessage({f:'faktury-ksef',...o},e.origin),bio=async()=>odp({co:'bio',jest:!!bcz(),moze:await moze(),id:(bcz()||{}).id});
+  if(m.co==='pytaj')bio();
+  if(m.co==='zapomnij'){zapomnij();wstepny=null;bio()}
+  if(m.co==='odswiez'){wstepny=start();otworz()}
+  if(m.co==='odcisk'){bio();if(!bcz()||pyta)return;pyta=true;try{const w=wstepny;wstepny=null;const k=w?await w:await palec();if(k)odp(k)}catch(x){}pyta=false}
+  if(m.co==='wlacz')try{
+    const c=await navigator.credentials.create({publicKey:{challenge:los(),rp:{name:'Faktury KSeF'},user:{id:los(),name:'Faktury KSeF',displayName:'Faktury KSeF'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:80000}});
+    localStorage.setItem(KB,JSON.stringify({cred:b64(c.rawId),id:m.id,klucz:m.klucz}));odp({co:'wlaczone',ok:true});
+  }catch(x){odp({co:'wlaczone',blad:x&&x.name==='NotAllowedError'?'Anulowano odcisk palca.':'Telefon nie pozwolił włączyć odcisku palca.'})}
+});
 addEventListener('message',e=>{if(e.data==='faktury-ksef:gotowe'&&/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)){clearTimeout(zegar);$('ekran').hidden=true}});
 $('znowu').onclick=otworz;$('zmien').onclick=()=>pytaj('Podaj nowy link.');
 $('adres').onsubmit=e=>{e.preventDefault();const m=$('link').value.trim().match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec/);if(!m||!ID.test(m[1]))return pytaj('To nie jest link do aplikacji. Skopiuj cały adres, kończy się na /exec.');id=m[1];zapisz(id);otworz()};

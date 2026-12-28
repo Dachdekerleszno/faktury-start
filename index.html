@@ -14,6 +14,7 @@ main>*{max-width:420px;margin:0}img{border-radius:22px}h1{font-size:24px}
 </style></head><body>
 <main id="ekran"><img src="ikona-v2-192.png" width="96" height="96" alt=""><h1>Faktury KSeF</h1><p id="stan" role="status">Otwieram…</p>
 <form id="adres" hidden><label for="link">Wklej link do aplikacji (zaczyna się od script.google.com)</label><input id="link" type="url" autocomplete="off"><button class="p">Zapisz i otwórz</button></form>
+<button class="p" id="wejdz" hidden>Otwórz ponownie</button>
 <div id="pomoc" hidden><a class="p" href="https://accounts.google.com/" target="_blank" rel="noopener">Zaloguj się do Google</a><button class="p s" id="znowu">Spróbuj ponownie</button><a class="p s" id="wprost" target="_blank" rel="noopener">Otwórz w Chrome</a><button class="p s" id="zmien">Zmień link aplikacji</button></div>
 </main>
 <script>{
@@ -27,11 +28,18 @@ if(h){if(!id&&ID.test(h)){id=h;zapisz(h)}history.replaceState(null,'',location.p
 const pytaj=t=>{$('stan').textContent=t;$('pomoc').hidden=true;$('adres').hidden=false};
 function otworz(){
   const u=`https://script.google.com/macros/s/${id}/exec`;
-  $('ekran').hidden=false;$('adres').hidden=$('pomoc').hidden=true;$('stan').textContent='Otwieram…';$('wprost').href=u;
+  $('ekran').hidden=false;$('adres').hidden=$('pomoc').hidden=$('wejdz').hidden=true;$('stan').textContent='Otwieram…';$('wprost').href=u;
   if(ramka)ramka.remove();
   ramka=document.createElement('iframe');ramka.title='Faktury KSeF';ramka.allow='clipboard-write; fullscreen';ramka.src=u;document.body.prepend(ramka);
   clearTimeout(zegar);zegar=setTimeout(()=>{$('stan').textContent=navigator.onLine?'Aplikacja się nie otworzyła. Najczęściej trzeba zalogować się do Google na koncie, na którym ją założono.':'Brak internetu. Połącz się i spróbuj ponownie.';$('pomoc').hidden=false},20000);
 }
+// „Zamknij i wyloguj”: aplikacja znika z pamięci strony; okno zamknie się samo tylko tam, gdzie pozwala na to telefon
+function wyloguj(){
+  clearTimeout(zegar);if(ramka)ramka.remove();ramka=null;wstepny=null;
+  $('adres').hidden=$('pomoc').hidden=true;$('stan').textContent='Wylogowano. Możesz zamknąć aplikację.';$('wejdz').hidden=false;$('ekran').hidden=false;
+  window.close();
+}
+$('wejdz').onclick=()=>{wstepny=start();otworz()};
 // aplikacja (od wersji 1.6.3) zgłasza, że się otworzyła
 const naszaRamka=w=>{for(let i=0;w&&i<6;i++,w=w.parent){if(ramka&&w===ramka.contentWindow)return true;if(w===w.parent)break}return false};
 // odcisk palca: po potwierdzeniu tożsamości przez telefon strona oddaje aplikacji klucz tego urządzenia
@@ -46,6 +54,7 @@ addEventListener('message',async e=>{
   const odp=o=>e.source.postMessage({f:'faktury-ksef',...o},e.origin),bio=async()=>odp({co:'bio',jest:!!bcz(),moze:await moze(),id:(bcz()||{}).id});
   if(m.co==='pytaj')bio();
   if(m.co==='zapomnij'){zapomnij();wstepny=null;bio()}
+  if(m.co==='zamknij')return wyloguj();
   if(m.co==='odswiez'){wstepny=start();otworz()}
   if(m.co==='odcisk'){bio();if(!bcz()||pyta)return;pyta=true;try{const w=wstepny;wstepny=null;const k=w?await w:await palec();if(k)odp(k)}catch(x){}pyta=false}
   if(m.co==='wlacz')try{

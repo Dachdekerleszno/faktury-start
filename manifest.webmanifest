@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Faktury KSeF",
+  "short_name": "Faktury KSeF",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1417",
+  "theme_color": "#0f1417",
+  "icons": [
+    {"src": "ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

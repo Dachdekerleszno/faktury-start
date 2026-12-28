@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><base target="_blank"><title>Faktury KSeF</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f5;--card:#fff;--tx:#1a222b;--mut:#566473;--acc:#b5121b;--akt:#b5121b;--bd:#d9e0e7;--warn:#9a4a00;--ok:#13734a;--gr:#1a222b;--pole:#f7f9fb;--cien:0 1px 2px rgba(26,34,43,.06),0 4px 14px rgba(26,34,43,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-motyw="jasny"]){color-scheme:dark;--bg:#0f151b;--card:#19222b;--tx:#e9edf1;--mut:#9dabb8;--acc:#d5303a;--akt:#ff8d92;--bd:#2c3844;--warn:#f2a65a;--ok:#4cc38a;--gr:#33465a;--pole:#111920;--cien:none}}
+:root[data-motyw="nocny"]{color-scheme:dark;--bg:#0f151b;--card:#19222b;--tx:#e9edf1;--mut:#9dabb8;--acc:#d5303a;--akt:#ff8d92;--bd:#2c3844;--warn:#f2a65a;--ok:#4cc38a;--gr:#33465a;--pole:#111920;--cien:none}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:70px}
+header{background:#1a222b;color:#fff;border-bottom:4px solid #b5121b}.gora{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}.gora img{display:block;width:92px;height:68px;background:#fff;border-radius:10px;padding:3px;object-fit:contain}.gora small{color:#b9c4cf}h1{font-size:21px;margin:0;line-height:1.2}
+#motyw{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #475563;background:#26313c;color:#ffd479;cursor:pointer;display:grid;place-items:center;margin-left:auto}#motyw:focus-visible{outline-color:#fff}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}h2{font-size:16px;margin:0 0 10px}h3{margin:0 0 8px;font-size:18px}.nag{margin:18px 4px 10px}
+main{max-width:860px;margin:0 auto;padding:14px 16px 24px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;z-index:3}
+nav button{flex:1;max-width:220px;background:none;border:0;border-top:3px solid transparent;color:var(--mut);padding:8px 4px 9px;font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}nav button.on{color:var(--akt);border-top-color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--cien)}.uw{border-left:4px solid var(--warn)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}input,select,textarea{width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--pole);color:var(--tx);font:inherit}input[type=checkbox]{width:20px;min-height:20px;height:20px;flex:none;accent-color:var(--acc)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--tx);margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px;align-items:end}.row.m{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}
+button{font:inherit}button.p,button.s{min-height:44px;padding:9px 14px;border-radius:10px;cursor:pointer}button.p{background:var(--acc);color:#fff;border:0;font-weight:600}button.s{background:var(--card);border:1px solid var(--bd);color:var(--tx)}button:disabled{opacity:.45;cursor:default}.szer{width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--akt);outline-offset:2px}
+.akcje{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--tx);cursor:pointer}.seg button.on{background:var(--gr);color:#fff;font-weight:600}
+.mies{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:18px}.mies button{min-width:52px;font-size:20px}
+.mut,small{color:var(--mut);font-size:13px}small{display:block}.pusto{text-align:center;color:var(--mut);padding:24px 0}.suma{margin:14px 4px 8px}
+.lista{padding:0}.poz{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);padding:12px 14px;cursor:pointer}.poz:last-child{border:0}.poz span:first-child,.gl span:first-child{min-width:0;overflow-wrap:anywhere}.kw{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}.gl{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.kl{align-items:center}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:99px;padding:2px 9px;color:var(--mut)}.tag.przyjeta{color:var(--ok);border-color:currentColor;background:color-mix(in srgb,var(--ok) 11%,transparent)}.tag.blad,.tag.wyslana{color:var(--warn);border-color:currentColor;background:color-mix(in srgb,var(--warn) 11%,transparent)}.zlet{color:var(--warn);margin:8px 0 0}
+.zprz{display:flex;gap:8px;align-items:end}.zprz>div{flex:1;min-width:0}.pz{border-bottom:1px solid var(--bd);padding-bottom:12px;margin-bottom:6px}.wart{text-align:right;color:var(--mut);font-size:14px;margin-top:6px}
+.sum{margin:12px 0 0 auto;border-collapse:collapse}.sum td{padding:3px 0 3px 24px}.sum td:last-child{text-align:right;font-variant-numeric:tabular-nums}.sum .r{font-size:19px;font-weight:700}
+.papier{background:#fff;padding:16px;border:1px solid var(--bd);border-radius:6px;overflow-x:auto}.papier a{color:#0b6b57}a{color:var(--akt)}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);width:min(760px,calc(100vw - 20px));max-height:92vh;overflow:auto;padding:16px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog>.akcje{position:sticky;bottom:-16px;background:var(--card);padding:10px 0;margin-bottom:-10px}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#17212b;color:#fff;border:1px solid #42505b;padding:11px 16px;border-radius:10px;z-index:9;display:none;width:max-content;max-width:calc(100vw - 32px)}#toast.zle{background:#7c2d06}
+#test{background:#a8430a;color:#fff;text-align:center;padding:5px;font-size:14px;font-weight:600}
+@media(max-width:520px){.row.m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html{overscroll-behavior:none}button{touch-action:manipulation}nav{padding-bottom:env(safe-area-inset-bottom)}
+.pasek{position:sticky;top:0;z-index:2;display:flex;gap:8px;background:var(--bg);margin:-6px -16px 8px;padding:8px 16px}
+.wiersz{display:flex;align-items:center;border-bottom:1px solid var(--bd);padding-right:10px}.wiersz:last-child{border:0}.wiersz .poz{border:0;flex:1;min-width:0}.wiersz .tag{margin:5px 4px 0 0}
+.zap{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);background:none;color:transparent;font-size:20px;cursor:pointer}.zap.on{border-color:var(--ok);background:var(--ok);color:#fff}:root[data-motyw="nocny"] .zap.on{color:#0f151b}
+.kafle{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 10px}.kafel{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--gr);border-radius:12px;padding:10px 12px;box-shadow:var(--cien);font-variant-numeric:tabular-nums}.kafel b{display:block;font-size:18px;white-space:nowrap}.kafel.dz{border-top-color:var(--acc)}
+.kop{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd);padding:8px 0}.kop>span{flex:1;min-width:0}.kop b{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kop button{flex:none;min-width:104px}.stan{border:1px solid var(--bd);border-left-width:5px;border-radius:10px;padding:9px 12px;margin:10px 0;font-size:15px}.stan.dobrze{border-left-color:var(--ok)}.stan.uwaga{border-left-color:var(--warn)}.stan.zle{border-color:var(--acc);font-weight:600}
+#zamek{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:20px;background:#1a222b;color:#fff;text-align:center}#zamek[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}#zamek::backdrop{background:#1a222b}#zamek img{width:150px;background:#fff;border-radius:14px;padding:6px}#zamek p{margin:0;min-height:24px;max-width:320px;color:#ffb3b7}#zamek output{height:26px;font-size:26px;letter-spacing:9px}
+.klaw{display:grid;grid-template-columns:repeat(3,76px);gap:12px}.klaw button{height:64px;border-radius:32px;border:1px solid #475563;background:#26313c;color:#fff;font-size:24px;cursor:pointer}.klaw button.ok{background:#d5303a;border-color:#d5303a}.klaw button:focus-visible{outline-color:#fff}#z-palec{background:none;border:1px solid #475563;border-radius:12px;color:#fff;min-height:48px;padding:8px 20px;cursor:pointer}
+html.zamk header,html.zamk main,html.zamk nav,html.zamk #okno,html.zamk #toast{visibility:hidden}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--akt);font-weight:600}.kodqr{display:block;width:240px;max-width:100%;margin:4px auto 8px;border-radius:8px}
+</style></head><body>
+<div id="test" hidden>TRYB TESTOWY: faktury bez mocy prawnej</div>
+<header><div class="gora"><img src="data:image/png;base64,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" alt="Dach Deker Wąsik" width="92" height="68"><div><h1>Faktury KSeF</h1><small id="prac" role="status" hidden>pracuję…</small></div><button id="motyw" type="button"></button></div></header>
+<main><p class="pusto">Wczytuję…</p></main>
+<nav><button data-t="faktury"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h3"/></svg>Faktury</button><button data-t="wystaw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Wystaw</button><button data-t="klienci"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/></svg>Klienci</button><button data-t="ustawienia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Ustawienia</button></nav>
+<dialog id="okno"></dialog><dialog id="zamek" aria-label="Aplikacja zablokowana"></dialog><div id="toast" role="alert"></div>
+<script>/* Kod QR: qrcode-generator 2.0.4, Kazuhiko Arase, licencja MIT */
+var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ar(f);a-=1,f=typeof f>"u"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,C=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?C:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(o*f,u*f,f,f)},v};P.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},P.stringToBytes=P.stringToBytesFuncs.default,P.createStringToBytes=function(x,w){var g=(function(){for(var n=rr(x),s=function(){var T=n.read();if(T==-1)throw"eof";return T},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r})(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var D={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},L={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},k=(function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case L.PATTERN000:return function(r,h){return(r+h)%2==0};case L.PATTERN001:return function(r,h){return r%2==0};case L.PATTERN010:return function(r,h){return h%3==0};case L.PATTERN011:return function(r,h){return(r+h)%3==0};case L.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case L.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case L.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case L.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case D.MODE_NUMBER:return 10;case D.MODE_ALPHA_NUM:return 9;case D.MODE_8BIT_BYTE:return 8;case D.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case D.MODE_NUMBER:return 12;case D.MODE_ALPHA_NUM:return 11;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case D.MODE_NUMBER:return 14;case D.MODE_ALPHA_NUM:return 13;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var T=-1;T<=1;T+=1)v+T<0||r<=v+T||y==0&&T==0||B==t.isDark(i+y,v+T)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n})(),M=(function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l})();function K(x,w){if(typeof x.length>"u")throw x.length+"/"+w;var g=(function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s})(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=(function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t>"u")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g})(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},$=function(x){var w=D.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},W=function(x){var w=D.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},V=function(x){var w=D.MODE_8BIT_BYTE,g=x,l=P.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},q=function(x){var w=D.MODE_KANJI,g=x,l=P.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},z=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},rr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},tr=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(T,E){if(T>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(T<<_|B)),E-=8-_,T>>>=8-_,B=0,_=0;B=T<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),T=0;T<v;T+=1)y.add(String.fromCharCode(T));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]<"u"},_};return s},er=function(x,w,g){for(var l=tr(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=z(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return P})();(function(){qrcode.stringToBytesFuncs["UTF-8"]=function(P){function D(O){for(var L=[],k=0;k<O.length;k++){var M=O.charCodeAt(k);M<128?L.push(M):M<2048?L.push(192|M>>6,128|M&63):M<55296||M>=57344?L.push(224|M>>12,128|M>>6&63,128|M&63):(k++,M=65536+((M&1023)<<10|O.charCodeAt(k)&1023),L.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return L}return D(P)}})(),(function(P){typeof define=="function"&&define.amd?define([],P):typeof exports=="object"&&(module.exports=P())})(function(){return qrcode});</script>
+<script>
+/* ===== Klient KSeF API 2.0 =====
+   Szyfrowanie i podpis liczy przeglądarka (WebCrypto); http(req) przekazuje żądanie przez serwer aplikacji. */
+const KS_ENV={
+  prod:{api:'https://api.ksef.mf.gov.pl',qr:'https://qr.ksef.mf.gov.pl'},
+  test:{api:'https://api-test.ksef.mf.gov.pl',qr:'https://qr-test.ksef.mf.gov.pl'}};
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0));
+const sha=async u=>b64(await crypto.subtle.digest('SHA-256',u));
+const spij=ms=>new Promise(r=>setTimeout(r,ms));
+const xe=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- ASN.1 (certyfikat i klucz) ---------- */
+function der(u,p=0){
+  const t=u[p];let l=u[p+1],h=2;
+  if(l&128){const n=l&127;l=0;for(let i=0;i<n;i++)l=l*256+u[p+2+i];h+=n}
+  const v=u.subarray(p+h,p+h+l),o={t,v,all:u.subarray(p,p+h+l)};
+  if(t&32){o.k=[];for(let i=0;i<v.length;){const c=der(v,i);o.k.push(c);i+=c.all.length}}
+  return o;
+}
+function oid(v){const r=[Math.floor(v[0]/40),v[0]%40];let n=0;for(let i=1;i<v.length;i++){n=n*128+(v[i]&127);if(!(v[i]&128)){r.push(n);n=0}}return r.join('.')}
+function pem(t,typ){const m=String(t).match(new RegExp('-----BEGIN '+typ+'-----([\\s\\S]+?)-----END '+typ+'-----'));return m?unb64(m[1]):null}
+const DN={'2.5.4.3':'CN','2.5.4.6':'C','2.5.4.10':'O','2.5.4.11':'OU','2.5.4.7':'L','2.5.4.8':'ST','2.5.4.4':'SN','2.5.4.42':'GN','2.5.4.5':'SERIALNUMBER'};
+function dnTekst(n){return n.k.map(r=>r.k.map(a=>{const o=oid(a.k[0].v),v=a.k[1];const s=v.t===30?new TextDecoder('utf-16be').decode(v.v):dec.decode(v.v);return (DN[o]||'OID.'+o)+'='+s.replace(/([,+"\\<>;])/g,'\\$1')}).join('+')).reverse().join(',')}
+function czas(v){const s=dec.decode(v.v),y=v.t===23?(+s.slice(0,2)<50?'20':'19')+s.slice(0,2):s.slice(0,4),r=s.slice(v.t===23?2:4);return new Date(`${y}-${r.slice(0,2)}-${r.slice(2,4)}T${r.slice(4,6)}:${r.slice(6,8)}:${r.slice(8,10)}Z`)}
+function certInfo(u){
+  const tbs=der(u).k[0].k,i=tbs[0].t===160?1:0;let nr=0n;for(const b of tbs[i].v)nr=nr*256n+BigInt(b);
+  return {u,nr:nr.toString(),wyst:dnTekst(tbs[i+2]),podm:dnTekst(tbs[i+4]),od:czas(tbs[i+3].k[0]),do:czas(tbs[i+3].k[1]),spki:tbs[i+5].all,ec:oid(tbs[i+5].k[0].k[0].v)==='1.2.840.10045.2.1',krzywa:tbs[i+5].k[0].k[1]&&tbs[i+5].k[0].k[1].t===6?oid(tbs[i+5].k[0].k[1].v):''};
+}
+function certCzytaj(t){
+  let u=t instanceof Uint8Array?t:null;
+  if(u&&u[0]!==48)u=pem(dec.decode(u),'CERTIFICATE'); else if(!u)u=pem(t,'CERTIFICATE');
+  if(!u)throw new Error('To nie jest plik certyfikatu (.crt lub .pem).');
+  return certInfo(u);
+}
+/* klucz PKCS#8; zaszyfrowany hasłem: PBES2 (PBKDF2 + AES-CBC) */
+async function kluczPkcs8(tekst,haslo){
+  const jawny=pem(tekst,'PRIVATE KEY'); if(jawny)return jawny;
+  const u=pem(tekst,'ENCRYPTED PRIVATE KEY');
+  if(!u)throw new Error('Nieznany plik klucza. Potrzebny jest plik .key pobrany z KSeF.');
+  if(!haslo)throw new Error('Podaj hasło klucza ustawione przy tworzeniu certyfikatu.');
+  const [alg,dane]=der(u).k; if(oid(alg.k[0].v)!=='1.2.840.113549.1.5.13')throw new Error('Nieobsługiwane szyfrowanie klucza.');
+  const [kdf,sz]=alg.k[1].k, P=kdf.k[1].k, it=P[1].v.reduce((a,b)=>a*256+b,0), prf=P.find(x=>x.t===48);
+  const h={'1.2.840.113549.2.7':'SHA-1','1.2.840.113549.2.9':'SHA-256','1.2.840.113549.2.10':'SHA-384','1.2.840.113549.2.11':'SHA-512'}[prf?oid(prf.k[0].v):'1.2.840.113549.2.7'];
+  const bity={'2.16.840.1.101.3.4.1.2':128,'2.16.840.1.101.3.4.1.22':192,'2.16.840.1.101.3.4.1.42':256}[oid(sz.k[0].v)];
+  if(!h||!bity)throw new Error('Nieobsługiwane szyfrowanie klucza.');
+  const m=await crypto.subtle.importKey('raw',enc.encode(haslo),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:h,salt:P[0].v,iterations:it},m,{name:'AES-CBC',length:bity},false,['decrypt']);
+  try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-CBC',iv:sz.k[1].v},k,dane.v))}catch(e){throw new Error('Złe hasło klucza.')}
+}
+async function kluczPodpisu(cert,pk){
+  const kr={'1.2.840.10045.3.1.7':'P-256','1.3.132.0.34':'P-384'}[cert.krzywa];
+  const alg=cert.ec?{name:'ECDSA',namedCurve:kr}:{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'}, uz=cert.ec?{name:'ECDSA',hash:'SHA-256'}:alg;
+  let k;try{k=await crypto.subtle.importKey('pkcs8',pk,alg,false,['sign'])}catch(e){throw new Error('Nie udało się odczytać klucza prywatnego.')}
+  const pub=await crypto.subtle.importKey('spki',cert.spki,alg,false,['verify']), t=enc.encode('ksef'), s=await crypto.subtle.sign(uz,k,t);
+  if(!await crypto.subtle.verify(uz,pub,s,t))throw new Error('Klucz nie pasuje do certyfikatu. Wybierz oba pliki z tego samego pobrania.');
+  return x=>crypto.subtle.sign(uz,k,x);
+}
+/* podpis XAdES-BES. Fragmenty są od razu w postaci kanonicznej (exc-c14n), dlatego skróty liczymy wprost z tekstu */
+const NS_DS='http://www.w3.org/2000/09/xmldsig#', NS_XA='http://uri.etsi.org/01903/v1.3.2#', C14='http://www.w3.org/2001/10/xml-exc-c14n#', A256='http://www.w3.org/2001/04/xmlenc#sha256';
+async function xades(xml,koniec,cert,podpisz){
+  const skr=(ns,v)=>`<ds:DigestMethod${ns} Algorithm="${A256}"></ds:DigestMethod><ds:DigestValue${ns}>${v}</ds:DigestValue>`, d=` xmlns:ds="${NS_DS}"`;
+  const sp=`<xades:SignedProperties xmlns:xades="${NS_XA}" Id="SP"><xades:SignedSignatureProperties><xades:SigningTime>${new Date(Date.now()-60000).toISOString().slice(0,19)}Z</xades:SigningTime><xades:SigningCertificate><xades:Cert><xades:CertDigest>${skr(d,await sha(cert.u))}</xades:CertDigest><xades:IssuerSerial><ds:X509IssuerName${d}>${xe(cert.wyst)}</ds:X509IssuerName><ds:X509SerialNumber${d}>${cert.nr}</ds:X509SerialNumber></xades:IssuerSerial></xades:Cert></xades:SigningCertificate></xades:SignedSignatureProperties></xades:SignedProperties>`;
+  const tr=a=>`<ds:Transform Algorithm="${a}"></ds:Transform>`;
+  const si=`<ds:SignedInfo${d}><ds:CanonicalizationMethod Algorithm="${C14}"></ds:CanonicalizationMethod><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#${cert.ec?'ecdsa':'rsa'}-sha256"></ds:SignatureMethod><ds:Reference URI=""><ds:Transforms>${tr(NS_DS+'enveloped-signature')}${tr(C14)}</ds:Transforms>${skr('',await sha(enc.encode(xml)))}</ds:Reference><ds:Reference Type="http://uri.etsi.org/01903#SignedProperties" URI="#SP"><ds:Transforms>${tr(C14)}</ds:Transforms>${skr('',await sha(enc.encode(sp)))}</ds:Reference></ds:SignedInfo>`;
+  const sv=b64(await podpisz(enc.encode(si)));
+  return xml.replace(koniec,()=>`<ds:Signature${d} Id="S">${si}<ds:SignatureValue>${sv}</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>${b64(cert.u)}</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties xmlns:xades="${NS_XA}" Target="#S">${sp}</xades:QualifyingProperties></ds:Object></ds:Signature>${koniec}`);
+}
+
+/* ---------- ZIP (paczka eksportu) ---------- */
+async function unzip(u){
+  const dv=new DataView(u.buffer,u.byteOffset,u.length),out=[];let e=u.length-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--; if(e<0)throw new Error('Uszkodzona paczka z KSeF.');
+  let n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true);
+  if(n===0xffff||p===0xffffffff){const z=Number(dv.getBigUint64(e-20+8,true));n=Number(dv.getBigUint64(z+32,true));p=Number(dv.getBigUint64(z+48,true))}
+  for(;n--;){
+    const m=dv.getUint16(p+10,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    let cs=dv.getUint32(p+20,true),us=dv.getUint32(p+24,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));
+    for(let q=p+46+nl,k=q+xl;q<k;){const id=dv.getUint16(q,true),sz=dv.getUint16(q+2,true);
+      if(id===1){let r=q+4;const g=()=>{const v=Number(dv.getBigUint64(r,true));r+=8;return v};if(us===0xffffffff)us=g();if(cs===0xffffffff)cs=g();if(lo===0xffffffff)lo=g()}q+=4+sz}
+    const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),c=u.subarray(s,s+cs);
+    out.push({name,data:m===8?new Uint8Array(await new Response(new Blob([c]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):c});
+    p+=46+nl+xl+cl;
+  }
+  return out;
+}
+
+/* ---------- API ---------- */
+class KsefBlad extends Error{constructor(m,o){super(m);Object.assign(this,o)}}
+function ksef(http,env,nip,sekret,info=()=>{}){
+  const baza=KS_ENV[env].api+'/v2'; let dost=null,odsw=null,klucze=null,loguje=null;
+  async function raw(o){
+    const r=await http({url:o.url||baza+o.path,method:o.method||'GET',body:o.xml||(o.json!==undefined?JSON.stringify(o.json):undefined),ct:o.xml?'application/xml':o.json!==undefined?'application/json':undefined,auth:o.auth||undefined,bin:!!o.bin});
+    if(r.status>=200&&r.status<300)return o.bin?{u:unb64(r.b64),h:r.h}:r.text?JSON.parse(r.text):{};
+    let j=null;try{j=JSON.parse(r.text||dec.decode(unb64(r.b64||'')))}catch(e){}
+    const ex=(j&&j.exception&&j.exception.exceptionDetailList||[]).map(x=>[x.exceptionDescription].concat(x.details||[]).join(': '));
+    const st=j&&j.status&&typeof j.status==='object'?[j.status.description].concat(j.status.details||[]):[], er=(j&&j.errors||[]).map(x=>[x.description||x.message].concat(x.details||[]).join(': '));
+    const cz=Number(r.h&&(r.h['retry-after']||r.h['Retry-After']))||0;
+    const t=r.status===429?`KSeF ogranicza liczbę zapytań. Spróbuj za ${cz>90?Math.ceil(cz/60)+' min':(cz||60)+' s'}.`:ex.concat(er,st).filter(Boolean).join('; ')||(j&&(j.detail||j.title))||`KSeF odpowiedział błędem ${r.status}.`;
+    throw new KsefBlad(t,{status:r.status,czekaj:cz});
+  }
+  async function klucz(uz){
+    if(!klucze)klucze=await raw({path:'/security/public-key-certificates'});
+    const t=Date.now(),L=klucze.filter(k=>k.usage.includes(uz)&&new Date(k.validFrom)<=t&&new Date(k.validTo)>t).sort((a,b)=>b.validFrom.localeCompare(a.validFrom));
+    if(!L.length)throw new Error('KSeF nie podał klucza szyfrującego.');
+    return {id:L[0].publicKeyId,k:await crypto.subtle.importKey('spki',certInfo(unb64(L[0].certificate)).spki,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt'])};
+  }
+  async function zaloguj(){
+    info('Loguję do KSeF…');
+    const c=await raw({path:'/auth/challenge',method:'POST'}); let a;
+    if(sekret.typ==='token'){
+      const k=await klucz('KsefTokenEncryption');
+      a=await raw({path:'/auth/ksef-token',method:'POST',json:{challenge:c.challenge,contextIdentifier:{type:'Nip',value:nip},encryptedToken:b64(await crypto.subtle.encrypt({name:'RSA-OAEP'},k.k,enc.encode(sekret.token+'|'+c.timestampMs))),publicKeyId:k.id}});
+    }else{
+      const cert=certCzytaj(sekret.cert), p=await kluczPodpisu(cert,await kluczPkcs8(sekret.klucz,sekret.haslo));
+      const x=`<AuthTokenRequest xmlns="http://ksef.mf.gov.pl/auth/token/2.0"><Challenge>${c.challenge}</Challenge><ContextIdentifier><Nip>${nip}</Nip></ContextIdentifier><SubjectIdentifierType>certificateSubject</SubjectIdentifierType></AuthTokenRequest>`;
+      a=await raw({path:'/auth/xades-signature',method:'POST',xml:await xades(x,'</AuthTokenRequest>',cert,p)});
+    }
+    const t=a.authenticationToken.token;
+    for(let i=0;;i++){
+      const s=await raw({path:'/auth/rev2/'+a.referenceNumber,auth:t});
+      if(s.status.code===200)break;
+      if(s.status.code>=300)throw new KsefBlad('Logowanie odrzucone: '+[s.status.description].concat(s.status.details||[]).join('; '),{status:s.status.code});
+      if(i>30)throw new Error('KSeF nie potwierdził logowania. Spróbuj za chwilę.');
+      await spij(1000);
+    }
+    const r=await raw({path:'/auth/token/redeem',method:'POST',auth:t}); dost=r.accessToken;odsw=r.refreshToken;
+  }
+  const wazny=t=>t&&new Date(t.validUntil)-Date.now()>60000;
+  async function token(){
+    if(wazny(dost))return dost.token;
+    if(!loguje)loguje=(async()=>{
+      if(wazny(odsw)){try{dost=(await raw({path:'/auth/token/refresh',method:'POST',auth:odsw.token})).accessToken;return}catch(e){odsw=null}}
+      await zaloguj();
+    })().finally(()=>{loguje=null});
+    await loguje; return dost.token;
+  }
+  const api=async o=>raw({...o,auth:await token()});
+  async function szyfr(){
+    const k=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(16)),mf=await klucz('SymmetricKeyEncryption');
+    const ak=await crypto.subtle.importKey('raw',k,'AES-CBC',false,['encrypt','decrypt']);
+    return {info:{encryptedSymmetricKey:b64(await crypto.subtle.encrypt({name:'RSA-OAEP'},mf.k,k)),initializationVector:b64(iv),publicKeyId:mf.id},
+      szyfruj:async u=>new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv},ak,u)),odszyfruj:async u=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-CBC',iv},ak,u))};
+  }
+  const filtr=(strona,od,dod,typ,rodz)=>({...(rodz?{invoiceTypes:rodz}:{}),subjectType:strona==='sprzedaz'?'Subject1':'Subject2',dateRange:{dateType:typ||'Issue',from:od,to:dod}});
+  return {
+    api,raw,token,zaloguj:async()=>{dost=odsw=null;await zaloguj()},
+    async lista(strona,od,dod,typ,rodz){
+      const L=new Map();
+      for(let i=0;i<40;i++){
+        info(L.size?`Pobieram listę: ${L.size}…`:'Pobieram listę faktur…');
+        const r=await api({path:`/invoices/query/metadata?pageOffset=${i}&pageSize=250&sortOrder=Desc`,method:'POST',json:filtr(strona,od,dod,typ,rodz)});
+        r.invoices.forEach(x=>L.set(x.ksefNumber,x)); if(!r.hasMore)break;
+      }
+      return [...L.values()];
+    },
+    async faktura(nr){return (await api({path:'/invoices/ksef/'+encodeURIComponent(nr),bin:true})).u},
+    /* cała paczka XML za okres: jeden eksport zamiast wielu pojedynczych pobrań (limit KSeF: 64 faktury na godzinę) */
+    async paczka(strona,od,dod,typ){
+      const s=await szyfr(); info('KSeF przygotowuje paczkę…');
+      const e=await api({path:'/invoices/exports',method:'POST',json:{encryption:s.info,filters:filtr(strona,od,dod,typ)}}); let st;
+      for(let i=0;;i++){
+        await spij(i<5?2000:5000); st=await api({path:'/invoices/exports/'+e.referenceNumber});
+        if(st.status.code===200)break; if(st.status.code>=300)throw new Error('KSeF nie przygotował paczki: '+[st.status.description].concat(st.status.details||[]).join('; '));
+        if(i>90)throw new Error('KSeF długo przygotowuje paczkę. Spróbuj później albo wybierz krótszy okres.');
+      }
+      const pk=st.package; if(!pk||!pk.invoiceCount)return {pliki:[],uciete:false};
+      const cz=[];for(const p of pk.parts.slice().sort((a,b)=>a.ordinalNumber-b.ordinalNumber)){info(`Pobieram paczkę ${p.ordinalNumber}/${pk.parts.length}…`);cz.push(await s.odszyfruj((await raw({url:p.url,method:p.method,bin:true})).u))}
+      const u=new Uint8Array(cz.reduce((a,x)=>a+x.length,0));let o=0;for(const x of cz){u.set(x,o);o+=x.length}
+      const Z=await unzip(u);
+      return {pliki:Z.filter(f=>/\.xml$/i.test(f.name)),meta:JSON.parse(dec.decode((Z.find(f=>/_metadata\.json$/.test(f.name))||{data:enc.encode('{}')}).data)).invoices||[],uciete:pk.isTruncated};
+    },
+    /* wysyłka jednej faktury; zapisz(ref) dostaje numery referencyjne, zanim znamy wynik */
+    async wyslij(xml,zapisz=async()=>{},kor){
+      const u=enc.encode(xml),s=await szyfr(),z=await s.szyfruj(u); info('Otwieram sesję wysyłki…');
+      const ses=(await api({path:'/sessions/online',method:'POST',json:{formCode:{systemCode:'FA (3)',schemaVersion:'1-0E',value:'FA'},encryption:s.info}})).referenceNumber;
+      info('Wysyłam fakturę…');
+      const f=(await api({path:`/sessions/online/${ses}/invoices`,method:'POST',json:{invoiceHash:await sha(u),invoiceSize:u.length,encryptedInvoiceHash:await sha(z),encryptedInvoiceSize:z.length,encryptedInvoiceContent:b64(z),offlineMode:false,...(kor?{hashOfCorrectedInvoice:kor}:{})}})).referenceNumber;
+      await zapisz({ses,ref:f});
+      try{await api({path:`/sessions/online/${ses}/close`,method:'POST'})}catch(e){}
+      return {ses,ref:f};
+    },
+    async wynik(ses,ref,prob=25){
+      for(let i=0;;i++){
+        const r=await api({path:`/sessions/${ses}/invoices/${ref}`}),c=r.status.code;
+        if(c===200)return {ok:true,nr:r.ksefNumber,data:r.acquisitionDate,hash:r.invoiceHash};
+        if(c>=300)return {blad:[r.status.description].concat(r.status.details||[]).join('; '),kod:c,ext:r.status.extensions};
+        if(i>=prob)return {czeka:true}; info('KSeF sprawdza fakturę…'); await spij(i<5?1500:3000);
+      }
+    },
+    async upo(ses,ref){return (await api({path:`/sessions/${ses}/invoices/${ref}/upo`,bin:true})).u}
+  };
+}
+
+/* ===== Faktura FA(3): liczenie, XML, odczyt i wygląd ===== */
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+const r2=n=>{const s=n<0?-1:1;return s*Math.round((Math.abs(n)+1e-9)*100)/100};
+const zl=n=>r2(num(n)).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+const ile=n=>num(n).toLocaleString('pl-PL',{maximumFractionDigits:6});
+const esc=s=>String(s==null?'':s).replace(/[\u007f-\u009f]/g,'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dPl=d=>/^\d{4}-\d\d-\d\d/.test(d||'')?d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4):(d||'');
+const STAWKI={'23':['23%',.23,'1'],'8':['8%',.08,'2'],'5':['5%',.05,'3'],'0 KR':['0%',0,'6_1'],'zw':['zw.',0,'7']};
+const FORMY={'1':'gotówka','2':'karta','3':'bon','4':'czek','5':'kredyt','6':'przelew','7':'płatność mobilna'};
+const RODZ={VAT:'Faktura VAT',KOR:'Faktura korygująca',ZAL:'Faktura zaliczkowa',ROZ:'Faktura rozliczeniowa',UPR:'Faktura uproszczona',KOR_ZAL:'Korekta faktury zaliczkowej',KOR_ROZ:'Korekta faktury rozliczeniowej'};
+function nipOk(n){n=String(n||'').replace(/\D/g,'');if(!/^[1-9]\d{9}$/.test(n))return false;const c=[6,5,7,2,3,4,5,6,7].reduce((a,w,i)=>a+w*n[i],0)%11;return c===+n[9]}
+const idOk=i=>nipOk(i)&&/^\d{10}$/.test(i)||/^\d{10}-\d{5}$/.test(i)&&nipOk(i.slice(0,10));
+const wart=p=>r2(num(p.il)*num(p.cena));
+/* sumy według stawek: netto z pozycji, VAT liczony od sumy netto danej stawki */
+function sumy(poz){const S={};for(const p of poz){const s=S[p.vat]=S[p.vat]||{netto:0,vat:0};s.netto=r2(s.netto+wart(p))}for(const k in S)S[k].vat=r2(S[k].netto*STAWKI[k][1]);return S}
+/* zaliczka: kwota brutto dzielona na stawki w proporcji do umowy, VAT = kwota × stawka / (100 + stawka) */
+function podzialZal(P,kwota){
+  const K=Object.keys(P),pel=K.reduce((s,k)=>s+P[k].netto+P[k].vat,0),S={};let zost=r2(kwota);
+  K.forEach((k,i)=>{const b=i===K.length-1?zost:r2(pel?kwota*(P[k].netto+P[k].vat)/pel:0),v=r2(b*STAWKI[k][1]/(1+STAWKI[k][1]));zost=r2(zost-b);S[k]={netto:r2(b-v),vat:v}});
+  return S;
+}
+const zalWyb=F=>(F.zalw||[]).filter(z=>z.on).map(z=>z.reczna?{...z,S:podzialZal({[z.vat]:{netto:1,vat:STAWKI[z.vat][1]}},num(z.kwota)),brutto:r2(num(z.kwota))}:z);
+/* pel: cała umowa; wcz: suma wcześniejszych zaliczek; netto, vat i brutto: kwoty tej faktury */
+function razem(F){
+  let S=sumy(F.poz);const pel=r2(Object.values(S).reduce((s,x)=>s+x.netto+x.vat,0)),W=F.typ==='ZAL'||F.typ==='ROZ'?zalWyb(F):[],wcz=r2(W.reduce((s,z)=>s+z.brutto,0));
+  if(F.typ==='ZAL'){const kwt=r2(num(F.zalKw)),P=S;S=podzialZal(P,kwt);
+    /* zaliczka domykająca umowę: przy każdej stawce dokładnie to, co zostało */
+    if(W.length&&r2(wcz+kwt)===pel){const Q={};for(const k in P)Q[k]={...P[k]};let ok=true;for(const z of W)for(const k in z.S){if(!Q[k]){ok=false;continue}Q[k]={netto:r2(Q[k].netto-z.S[k].netto),vat:r2(Q[k].vat-z.S[k].vat)}}
+      if(ok&&Object.values(Q).every(q=>q.netto>=0&&q.vat>=0))S=Q}}
+  if(F.typ==='ROZ')for(const z of W)for(const k in z.S){S[k]=S[k]||{netto:0,vat:0};S[k]={netto:r2(S[k].netto-z.S[k].netto),vat:r2(S[k].vat-z.S[k].vat)}}
+  if(F.kor){const P=sumy(F.kor.przed);for(const k in P){S[k]=S[k]||{netto:0,vat:0};S[k].netto=r2(S[k].netto-P[k].netto);S[k].vat=r2(S[k].vat-P[k].vat)}}
+  let n=0,v=0;for(const k in S){n+=S[k].netto;v+=S[k].vat}
+  return {S,netto:r2(n),vat:r2(v),brutto:r2(n+v),pel,wcz};
+}
+/* mechanizm podzielonej płatności: roboty z załącznika nr 15, nabywca z NIP, brutto powyżej 15 000 zł */
+const mppTrzeba=(F,R)=>!!F.nab.nip&&R.brutto>15000;
+function sprawdz(F,U){
+  const B=[],R=razem(F);
+  if(!nipOk(U.nip)||!U.firma||!U.adr1)B.push('Uzupełnij dane swojej firmy w Ustawieniach.');
+  if(!String(F.nr).trim())B.push('Wpisz numer faktury.');
+  if(!F.data)B.push('Podaj datę wystawienia.');
+  if(!String(F.nab.nazwa).trim())B.push('Wpisz nazwę nabywcy.');
+  if(F.nab.nip&&!nipOk(F.nab.nip))B.push('NIP nabywcy jest niepoprawny.');
+  if(!F.nab.nip&&!F.nab.osoba)B.push('Podaj NIP nabywcy albo zaznacz, że to osoba prywatna.');
+  if(F.nab.nip&&!String(F.nab.adr1||'').trim())B.push('Wpisz adres nabywcy.');
+  if(!F.poz.length&&!F.kor)B.push('Dodaj przynajmniej jedną pozycję.');
+  F.poz.forEach((p,i)=>{if(!String(p.n).trim())B.push(`Pozycja ${i+1}: wpisz nazwę.`);if(!num(p.il)&&!F.kor)B.push(`Pozycja ${i+1}: wpisz ilość.`);if(!num(p.cena)&&!F.kor)B.push(`Pozycja ${i+1}: wpisz cenę.`)});
+  if(F.typ==='ZAL'){
+    if(R.brutto<=0)B.push('Wpisz kwotę otrzymanej zaliczki.'); if(!F.dataSp)B.push('Podaj datę otrzymania zaliczki.'); else if(F.dataSp>F.data)B.push('Data otrzymania zaliczki nie może być późniejsza niż data faktury.');
+    if(r2(R.wcz+R.brutto)>R.pel)B.push(`Zaliczki razem (${zl(R.wcz+R.brutto)} zł) przekraczają wartość umowy (${zl(R.pel)} zł).`);
+  }else if(F.typ==='ROZ'){
+    if(!zalWyb(F).length)B.push('Zaznacz zaliczki, które rozlicza ta faktura.'); if(R.brutto<0)B.push(`Zaliczki (${zl(R.wcz)} zł) są wyższe niż wartość umowy (${zl(R.pel)} zł).`);
+    for(const s in R.S)if(R.S[s].netto<-.05)B.push(`Przy stawce ${STAWKI[s][0]} zaliczki są wyższe niż wartość pozycji. Sprawdź stawki VAT w pozycjach.`);
+  }else if(!F.kor&&R.brutto<=0&&F.poz.length)B.push('Kwota faktury musi być większa od zera.');
+  for(const z of zalWyb(F))if(z.reczna&&(!String(z.nr).trim()||!num(z.kwota)))B.push('Uzupełnij numer i kwotę zaliczki spoza KSeF.');
+  if(F.odb){const o=F.odb,i=String(o.id||'').replace(/\s/g,'');
+    if(!String(o.nazwa||'').trim())B.push('Wpisz nazwę odbiorcy.');
+    if(i&&!idOk(i))B.push('Identyfikator odbiorcy to NIP albo identyfikator wewnętrzny (NIP, myślnik i 5 cyfr).');
+    if(o.rola==='8'&&!i)B.push('Podaj NIP lub identyfikator wewnętrzny jednostki (np. szkoły). Bez niego jednostka nie zobaczy faktury w KSeF.');
+    if(o.rola==='8'&&!F.nab.nip)B.push('Przy jednostce gminy lub powiatu nabywcą jest gmina albo powiat i potrzebny jest NIP.');
+  }
+  if(F.poz.some(p=>p.vat==='zw')&&!String(F.zwol||'').trim())B.push('Podaj podstawę zwolnienia z VAT.');
+  if(F.typ!=='ZAL'&&!F.zapl&&F.forma==='6'&&!(F.typ==='ROZ'&&!R.brutto)&&!(F.kor&&R.brutto<0)&&String(F.rach||'').replace(/\s/g,'').length<10)B.push('Podaj numer rachunku do przelewu.');
+  if(F.typ!=='ZAL'&&F.zapl&&!F.datZap)B.push('Podaj datę zapłaty.');
+  if(F.kor&&!String(F.kor.powod||'').trim())B.push('Podaj przyczynę korekty.');
+  if(F.kor&&JSON.stringify(F.poz)===JSON.stringify(F.kor.przed))B.push('Korekta niczego nie zmienia. Popraw pozycje.');
+  return B;
+}
+const kw=n=>r2(n).toFixed(2), li=(n,d)=>{const s=num(n).toFixed(d);return s.includes('.')?s.replace(/\.?0+$/,''):s};
+function faXml(F,U,teraz=new Date()){
+  const t=(n,v,max=256)=>{v=xe(String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,max).trim());return v?`<${n}>${v}</${n}>`:''};
+  const adr=(a,b)=>`<Adres><KodKraju>PL</KodKraju>${t('AdresL1',a,512)}${t('AdresL2',b,512)}</Adres>`;
+  const R=razem(F),S=R.S,zw=F.poz.concat(F.kor?F.kor.przed:[]).some(p=>p.vat==='zw'),mpp=F.mpp&&!!F.nab.nip,rach=String(F.rach||'').replace(/\s/g,'').toUpperCase();
+  let kwoty='';for(const k of ['23','8','5','0 KR','zw'])if(S[k]){const i=STAWKI[k][2];kwoty+=`<P_13_${i}>${kw(S[k].netto)}</P_13_${i}>`+(['1','2','3'].includes(i)?`<P_14_${i}>${kw(S[k].vat)}</P_14_${i}>`:'')}
+  let w=0;const wiersz=(p,przed)=>`<FaWiersz><NrWierszaFa>${++w}</NrWierszaFa>${t('P_7',p.n,512)}${t('P_8A',p.jm||'szt.')}<P_8B>${li(p.il,6)}</P_8B><P_9A>${li(p.cena,8)}</P_9A><P_11>${kw(wart(p))}</P_11><P_12>${p.vat}</P_12>${przed?'<StanPrzed>1</StanPrzed>':''}</FaWiersz>`;
+  const kor=F.kor?t('PrzyczynaKorekty',F.kor.powod)+`<DaneFaKorygowanej><DataWystFaKorygowanej>${F.kor.data}</DataWystFaKorygowanej>${t('NrFaKorygowanej',F.kor.nr)}${F.kor.ksef?`<NrKSeF>1</NrKSeF><NrKSeFFaKorygowanej>${F.kor.ksef}</NrKSeFFaKorygowanej>`:'<NrKSeFN>1</NrKSeFN>'}</DaneFaKorygowanej>`:'';
+  /* przy korekcie numeracja „przed” i „po” jest wspólna, bo wiersze opisują te same pozycje */
+  let poz='';if(F.kor){poz+=F.kor.przed.map(p=>wiersz(p,1)).join('');w=0;poz+=F.poz.map(p=>wiersz(p)).join('')}else if(F.typ!=='ZAL')poz=F.poz.map(p=>wiersz(p)).join('');
+  /* zaliczka opisuje całą umowę w węźle Zamowienie; numery wcześniejszych zaliczek podaje faktura końcowa i ostatnia zaliczka */
+  const zam=F.typ==='ZAL'?`<Zamowienie><WartoscZamowienia>${kw(R.pel)}</WartoscZamowienia>${F.poz.map((p,i)=>`<ZamowienieWiersz><NrWierszaZam>${i+1}</NrWierszaZam>${t('P_7Z',p.n,512)}${t('P_8AZ',p.jm||'szt.')}<P_8BZ>${li(p.il,6)}</P_8BZ><P_9AZ>${li(p.cena,8)}</P_9AZ><P_11NettoZ>${kw(wart(p))}</P_11NettoZ><P_11VatZ>${kw(wart(p)*STAWKI[p.vat][1])}</P_11VatZ><P_12Z>${p.vat}</P_12Z></ZamowienieWiersz>`).join('')}</Zamowienie>`:'';
+  const ost=F.typ==='ROZ'||F.typ==='ZAL'&&r2(R.wcz+R.brutto)>=R.pel,fz=ost?zalWyb(F).map(z=>`<FakturaZaliczkowa>${z.ksef?`<NrKSeFFaZaliczkowej>${z.ksef}</NrKSeFFaZaliczkowej>`:'<NrKSeFZN>1</NrKSeFZN>'+t('NrFaZaliczkowej',z.nr)}</FakturaZaliczkowa>`).join(''):'';
+  const o=F.odb,oi=o?String(o.id||'').replace(/\s/g,''):'',jst=!!o&&o.rola==='8';
+  const zapl=F.zapl||F.typ==='ZAL',datZap=F.typ==='ZAL'?F.dataSp:F.datZap;
+  const plat=F.typ==='ROZ'&&!R.brutto?'':'<Platnosc>'+(zapl?`<Zaplacono>1</Zaplacono><DataZaplaty>${datZap}</DataZaplaty>`:F.termin&&!(F.kor&&R.brutto<0)?`<TerminPlatnosci><Termin>${F.termin}</Termin></TerminPlatnosci>`:'')+`<FormaPlatnosci>${F.forma||'6'}</FormaPlatnosci>`+(rach.length>=10&&F.forma==='6'&&F.typ!=='ZAL'&&!(F.kor&&R.brutto<0)?`<RachunekBankowy><NrRB>${xe(rach.slice(0,34))}</NrRB>${t('NazwaBanku',U.bank)}</RachunekBankowy>`:'')+'</Platnosc>';
+  const kont=(e,f)=>{const x=t('Email',e,255)+t('Telefon',f,16);return x?`<DaneKontaktowe>${x}</DaneKontaktowe>`:''};
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+`<Faktura xmlns="http:/`+`/crd.gov.pl/wzor/2025/06/25/13775/"><Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>${teraz.toISOString().slice(0,19)}Z</DataWytworzeniaFa><SystemInfo>Faktury KSeF</SystemInfo></Naglowek>`
+   +`<Podmiot1><DaneIdentyfikacyjne><NIP>${U.nip}</NIP>${t('Nazwa',U.firma,512)}</DaneIdentyfikacyjne>${adr(U.adr1,U.adr2)}${kont(U.email,U.tel)}</Podmiot1>`
+   +`<Podmiot2><DaneIdentyfikacyjne>${F.nab.nip?`<NIP>${F.nab.nip}</NIP>`:'<BrakID>1</BrakID>'}${t('Nazwa',F.nab.nazwa,512)}</DaneIdentyfikacyjne>${String(F.nab.adr1||'').trim()?adr(F.nab.adr1,F.nab.adr2):''}${kont(F.nab.email,'')}<JST>${jst?1:2}</JST><GV>2</GV></Podmiot2>`
+   +(o?`<Podmiot3><DaneIdentyfikacyjne>${oi?oi.length>10?`<IDWew>${oi}</IDWew>`:`<NIP>${oi}</NIP>`:'<BrakID>1</BrakID>'}${t('Nazwa',o.nazwa,512)}</DaneIdentyfikacyjne>${String(o.adr1||'').trim()?adr(o.adr1,o.adr2):''}<Rola>${jst?8:2}</Rola></Podmiot3>`:'')
+   +`<Fa><KodWaluty>PLN</KodWaluty><P_1>${F.data}</P_1>${t('P_1M',F.miejsce)}${t('P_2',F.nr)}${F.dataSp&&F.dataSp!==F.data?`<P_6>${F.dataSp}</P_6>`:''}${kwoty}<P_15>${kw(R.brutto)}</P_15>`
+   +`<Adnotacje><P_16>${U.kasowa?1:2}</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>${mpp?1:2}</P_18A><Zwolnienie>${zw?'<P_19>1</P_19>'+t('P_19A',F.zwol):'<P_19N>1</P_19N>'}</Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>`
+   +`<RodzajFaktury>${F.kor?'KOR':F.typ||'VAT'}</RodzajFaktury>${kor}${fz}${poz}${plat}${zam}</Fa>${String(F.uwagi||'').trim()?`<Stopka><Informacje>${t('StopkaFaktury',F.uwagi,3500)}</Informacje></Stopka>`:''}</Faktura>`;
+}
+
+/* ---------- odczyt dowolnej faktury z KSeF ---------- */
+function faCzytaj(tekst){
+  const doc=new DOMParser().parseFromString(String(tekst).replace(/^\ufeff/,''),'application/xml'),r=doc.documentElement;
+  if(!r||r.localName!=='Faktura')throw new Error('To nie jest faktura w formacie FA.');
+  const dz=(e,n)=>e?[...e.children].filter(x=>x.localName===n):[], d=(e,...s)=>s.reduce((a,n)=>dz(a,n)[0],e), v=(e,...s)=>{const x=d(e,...s);return x?x.textContent.trim():''};
+  const pod=p=>({rola:v(p,'Rola'),nip:v(p,'DaneIdentyfikacyjne','NIP')||v(p,'DaneIdentyfikacyjne','IDWew')||[v(p,'DaneIdentyfikacyjne','KodUE'),v(p,'DaneIdentyfikacyjne','NrVatUE')].join('')||v(p,'DaneIdentyfikacyjne','NrID'),nazwa:v(p,'DaneIdentyfikacyjne','Nazwa')||[v(p,'DaneIdentyfikacyjne','ImiePierwsze'),v(p,'DaneIdentyfikacyjne','Nazwisko')].join(' ').trim(),adr1:v(p,'Adres','AdresL1'),adr2:v(p,'Adres','AdresL2'),email:v(p,'DaneKontaktowe','Email'),tel:v(p,'DaneKontaktowe','Telefon')});
+  const f=d(r,'Fa'),pl=d(f,'Platnosc'),kr=d(f,'DaneFaKorygowanej');
+  const poz=dz(f,'FaWiersz').map(w=>({lp:v(w,'NrWierszaFa'),n:v(w,'P_7'),jm:v(w,'P_8A'),il:v(w,'P_8B'),cena:v(w,'P_9A'),cenaB:v(w,'P_9B'),rabat:v(w,'P_10'),netto:v(w,'P_11'),brutto:v(w,'P_11A'),vat:v(w,'P_12'),przed:v(w,'StanPrzed')==='1'}));
+  const zam=d(f,'Zamowienie');
+  /* pole P_13_1 jest wspólne dla 23% i 22%, a P_13_2 dla 8% i 7%: pokazujemy stawki faktycznie użyte w pozycjach */
+  const uzyte=['P_12','P_12Z'].flatMap(n=>[...f.getElementsByTagNameNS('*',n)].map(e=>e.textContent.trim())),opis=(a,b)=>[a,b].filter(x=>uzyte.includes(x)).map(x=>x+'%').join(' / ')||`${a}% / ${b}%`;
+  const S=[];for(const [i,l] of [['1',opis('23','22')],['2',opis('8','7')],['3','5%'],['4','ryczałt taxi'],['5','procedura OSS'],['6_1','0%'],['6_2','0% WDT'],['6_3','0% eksport'],['7','zwolnione'],['8','poza krajem'],['9','usługi art. 100'],['10','odwrotne obciążenie'],['11','marża']]){const n=v(f,'P_13_'+i);if(n)S.push({k:Object.keys(STAWKI).find(x=>STAWKI[x][2]===i)||'',l,netto:num(n),vat:num(v(f,'P_14_'+i))})}
+  return {nr:v(f,'P_2'),data:v(f,'P_1'),miejsce:v(f,'P_1M'),dataSp:v(f,'P_6')||[v(f,'OkresFa','P_6_Od'),v(f,'OkresFa','P_6_Do')].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' – '),waluta:v(f,'KodWaluty')||'PLN',rodzaj:v(f,'RodzajFaktury')||'VAT',
+    sp:pod(d(r,'Podmiot1')),nab:pod(d(r,'Podmiot2')),inni:dz(r,'Podmiot3').map(pod),poz,S,brutto:num(v(f,'P_15')),
+    mpp:v(f,'Adnotacje','P_18A')==='1',kasowa:v(f,'Adnotacje','P_16')==='1',samof:v(f,'Adnotacje','P_17')==='1',odwr:v(f,'Adnotacje','P_18')==='1',zwol:['P_19A','P_19B','P_19C'].map(n=>v(f,'Adnotacje','Zwolnienie',n)).filter(Boolean).join(' '),
+    zam:zam?{brutto:num(v(zam,'WartoscZamowienia')),poz:dz(zam,'ZamowienieWiersz').map(w=>({lp:v(w,'NrWierszaZam'),n:v(w,'P_7Z'),jm:v(w,'P_8AZ'),il:v(w,'P_8BZ'),cena:v(w,'P_9AZ'),netto:v(w,'P_11NettoZ'),vat:v(w,'P_12Z')}))}:null,
+    zal:dz(f,'FakturaZaliczkowa').map(z=>v(z,'NrKSeFFaZaliczkowej')||v(z,'NrFaZaliczkowej')),
+    kor:kr?{nr:v(kr,'NrFaKorygowanej'),data:v(kr,'DataWystFaKorygowanej'),ksef:v(kr,'NrKSeFFaKorygowanej'),powod:v(f,'PrzyczynaKorekty')}:null,
+    zapl:v(pl,'Zaplacono')==='1'||v(pl,'ZnacznikZaplatyCzesciowej')==='2',datZap:v(pl,'DataZaplaty')||(v(pl,'ZnacznikZaplatyCzesciowej')==='2'?dz(pl,'ZaplataCzesciowa').map(z=>v(z,'DataZaplatyCzesciowej')).sort().pop()||'':''),
+    wplacono:v(pl,'ZnacznikZaplatyCzesciowej')==='1'?r2(dz(pl,'ZaplataCzesciowa').reduce((s,z)=>s+num(v(z,'KwotaZaplatyCzesciowej')),0)):0,doZapl:v(f,'Rozliczenie','DoZaplaty'),nadpl:num(v(f,'Rozliczenie','DoRozliczenia')),link:v(pl,'LinkDoPlatnosci'),
+    konta:[...dz(pl,'RachunekBankowyFaktora').map(k=>[k,1]),...dz(pl,'RachunekBankowy').map(k=>[k,0])].map(([k,f])=>({nr:v(k,'NrRB').replace(/[\s-]/g,'').toUpperCase(),bank:v(k,'NazwaBanku'),opis:v(k,'OpisRachunku'),f:!!f})).filter((k,i,a)=>k.nr&&(k.f||!a[0].f)),termin:v(pl,'TerminPlatnosci','Termin'),forma:v(pl,'FormaPlatnosci'),formaOpis:v(pl,'OpisPlatnosci'),rach:v(pl,'RachunekBankowy','NrRB'),bank:v(pl,'RachunekBankowy','NazwaBanku'),
+    rej:dz(d(r,'Stopka'),'Rejestry').flatMap(x=>['KRS','REGON','BDO'].map(k=>v(x,k)&&k+': '+v(x,k))).filter(Boolean).join(', '),
+    wz:dz(f,'WZ').map(x=>x.textContent.trim()).filter(Boolean),zamow:dz(d(f,'WarunkiTransakcji'),'Zamowienia').map(z=>v(z,'NrZamowienia')).filter(Boolean),
+    opis:dz(f,'DodatkowyOpis').map(o=>v(o,'Klucz')+': '+v(o,'Wartosc')),uwagi:dz(d(r,'Stopka'),'Informacje').map(i=>v(i,'StopkaFaktury')).filter(Boolean).join('\n')};
+}
+/* wydruk: same tabele i style w znacznikach, bo ten sam kod zamieniamy na PDF */
+function faHtml(D,o={}){
+  const T='border-collapse:collapse;width:100%',C='border:1px solid #c9ced8;padding:5px 6px;vertical-align:top',N=C+';text-align:right;white-space:nowrap',H=C+';background:#eef1f6;text-align:left;font-weight:bold',L='color:#667085;font-size:11px';
+  const pod=(l,p)=>`<td style="width:50%;vertical-align:top;padding:0 12px 10px 0"><div style="${L}">${l}</div><b>${esc(p.nazwa)}</b><br>${[p.adr1,p.adr2].filter(Boolean).map(esc).join('<br>')}${p.nip?`<br>NIP: ${esc(p.nip)}`:''}${p.email||p.tel?`<br>${[p.email,p.tel].filter(Boolean).map(esc).join(', ')}`:''}</td>`;
+  const st=v=>STAWKI[v]?STAWKI[v][0]:/^\d+$/.test(v)?v+'%':v;
+  const cen=n=>num(n).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:8,useGrouping:'always'}),br=P=>P.some(p=>!p.cena&&p.cenaB||!p.netto&&p.brutto),rab=P=>P.some(p=>num(p.rabat));
+  const tab=P=>`<table style="${T};font-size:12px"><tr><td style="${H}">Lp.</td><td style="${H}">Nazwa</td><td style="${H}">J.m.</td><td style="${H};text-align:right">Ilość</td><td style="${H};text-align:right">Cena jedn.${br(P)?'':' netto'}</td>${rab(P)?`<td style="${H};text-align:right">Rabat</td>`:''}<td style="${H};text-align:right">Wartość${br(P)?'':' netto'}</td><td style="${H};text-align:right">Stawka VAT</td></tr>${P.map(p=>`<tr><td style="${C}">${esc(p.lp)}</td><td style="${C}">${esc(p.n)}</td><td style="${C}">${esc(p.jm)}</td><td style="${N}">${p.il?ile(p.il):''}</td><td style="${N}">${p.cena?cen(p.cena):p.cenaB?cen(p.cenaB)+' br.':''}</td>${rab(P)?`<td style="${N}">${num(p.rabat)?zl(p.rabat):''}</td>`:''}<td style="${N}">${p.netto?zl(p.netto):p.brutto?zl(p.brutto)+' br.':''}</td><td style="${N}">${esc(st(p.vat))}</td></tr>`).join('')}</table>`;
+  const pr=D.poz.filter(p=>p.przed),po=D.poz.filter(p=>!p.przed),kor=/^KOR/.test(D.rodzaj),info=[],minus=kor&&D.brutto<0;
+  /* wartość całej faktury po korekcie: tylko gdy pozycje pozwalają ją policzyć i zgadza się z różnicą */
+  const cale=P=>P.every(p=>p.netto&&STAWKI[p.vat])?r2(Object.values(P.reduce((a,p)=>{a[p.vat]=r2((a[p.vat]||0)+num(p.netto));return a},{})).reduce((x,n)=>x+n,0)+Object.entries(P.reduce((a,p)=>{a[p.vat]=r2((a[p.vat]||0)+num(p.netto));return a},{})).reduce((x,[k,n])=>x+r2(n*STAWKI[k][1]),0)):null;
+  const kPo=kor&&pr.length?cale(po):null,kPr=kor&&pr.length?cale(pr):null,poKor=kPo!==null&&kPr!==null&&Math.abs(r2(kPo-kPr)-D.brutto)<.02?kPo:null;
+  if(D.zapl)info.push('Zapłacono'+(D.datZap?' '+dPl(D.datZap):'')); if(D.termin&&!D.zapl&&!minus)info.push('Termin płatności: <b>'+dPl(D.termin)+'</b>');
+  if((D.forma||D.formaOpis)&&!minus)info.push('Forma płatności: '+(FORMY[D.forma]||esc(D.formaOpis)||'inna')); if(D.rach&&!minus)info.push('Rachunek:<br><b style="white-space:nowrap">'+esc(D.rach.replace(/^(\d\d)(?=\d{24}$)/,'$1 ').replace(/(\d{4})(?=\d)/g,'$1 '))+'</b>'+(D.bank?' ('+esc(D.bank)+')':''));
+  if(D.mpp)info.push('<b>Mechanizm podzielonej płatności</b>'); if(D.kasowa)info.push('Metoda kasowa'); if(D.samof)info.push('Samofakturowanie'); if(D.odwr)info.push('Odwrotne obciążenie'); if(D.zwol)info.push('Podstawa zwolnienia z VAT: '+esc(D.zwol));
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;color:#1d2330;background:#fff"><table style="${T}"><tr><td style="vertical-align:top;padding-bottom:12px"><div style="font-size:20px;font-weight:bold">${RODZ[D.rodzaj]||'Faktura'}</div><div style="font-size:15px">nr <b>${esc(D.nr)}</b></div>${o.test?'<div style="color:#b54708;font-weight:bold">DOKUMENT TESTOWY, BEZ MOCY PRAWNEJ</div>':''}</td><td style="vertical-align:top;text-align:right;padding-bottom:12px">Data wystawienia: <b>${dPl(D.data)}</b>${D.dataSp?`<br>${D.rodzaj==='ZAL'?'Data otrzymania zaliczki':'Data dostawy lub wykonania usługi'}: ${esc(D.dataSp.split(' – ').map(dPl).join(' – '))}`:''}${D.miejsce?`<br>${esc(D.miejsce)}`:''}</td></tr></table>
+  <table style="${T}"><tr>${pod('Sprzedawca',D.sp)}${pod('Nabywca',D.nab)}</tr>${D.inni.length?`<tr>${D.inni.slice(0,2).map(p=>pod(p.rola==='2'||p.rola==='8'?'Odbiorca':'Inny podmiot',p)).join('')}</tr>`:''}</table>
+  ${D.kor?`<p style="margin:4px 0 10px">Dotyczy faktury <b>${esc(D.kor.nr)}</b> z ${dPl(D.kor.data)}${D.kor.ksef?'<br><span style="'+L+'">KSeF: '+esc(D.kor.ksef)+'</span>':''}${D.kor.powod?'<br>Przyczyna korekty: '+esc(D.kor.powod):''}</p>`:''}
+  ${pr.length?`<div style="${L};margin:6px 0 3px">Przed korektą</div>${tab(pr)}<div style="${L};margin:10px 0 3px">Po korekcie</div>`:''}${D.zam?`<div style="${L};margin:6px 0 3px">Umowa lub zamówienie, którego dotyczy zaliczka</div>${tab(D.zam.poz)}<p style="text-align:right;margin:4px 0">Wartość umowy brutto: <b>${zl(D.zam.brutto)} ${esc(D.waluta)}</b></p>`:''}
+  ${D.zal.length?`<p style="margin:8px 0;font-size:12px">${D.rodzaj==='ROZ'?'Rozliczone faktury zaliczkowe':'Wcześniejsze faktury zaliczkowe'}:<br>${D.zal.map(esc).join('<br>')}</p>`:''}
+  ${po.length?tab(po):pr.length?'<p>Brak pozycji (korekta do zera)</p>':''}
+  ${D.rodzaj==='ROZ'?`<div style="${L};margin:10px 0 0">Kwoty poniżej są pomniejszone o rozliczone zaliczki.</div>`:''}<table style="${T};margin-top:12px"><tr><td style="vertical-align:top;padding-right:12px">${info.join('<br>')}</td><td style="vertical-align:top;width:52%"><table style="${T};font-size:12px"><tr><td style="${H}">Stawka</td><td style="${H};text-align:right">Netto</td><td style="${H};text-align:right">VAT</td><td style="${H};text-align:right">Brutto</td></tr>${(D.S.some(s=>s.netto||s.vat)?D.S.filter(s=>s.netto||s.vat):D.S.slice(0,1)).map(s=>`<tr><td style="${C}">${s.l}</td><td style="${N}">${zl(s.netto)}</td><td style="${N}">${zl(s.vat)}</td><td style="${N}">${zl(s.netto+s.vat)}</td></tr>`).join('')}</table>
+  <div style="font-size:17px;text-align:right;margin-top:8px">${kor?(D.brutto<0?'Zmniejszenie kwoty należności':'Zwiększenie kwoty należności'):D.rodzaj==='ZAL'?'Otrzymana zaliczka':D.rodzaj==='ROZ'?'Pozostaje do zapłaty':D.zapl?'Razem':'Do zapłaty'}: <b style="white-space:nowrap">${zl(kor?Math.abs(D.brutto):D.brutto)} ${esc(D.waluta)}</b></div>${poKor===null?'':`<div style="text-align:right;margin-top:4px">Wartość faktury po korekcie: <b>${zl(poKor)} ${esc(D.waluta)}</b></div>`}</td></tr></table>
+  ${D.zamow.length||D.wz.length||D.rej?`<p style="font-size:12px;margin:8px 0">${[D.zamow.length?'Zamówienie: '+esc(D.zamow.join(', ')):'',D.wz.length?'WZ: '+esc(D.wz.join(', ')):'',D.rej?'Sprzedawca: '+esc(D.rej):''].filter(Boolean).join('<br>')}</p>`:''}
+  ${D.opis.length||D.uwagi?`<p style="white-space:pre-line">${esc(D.opis.concat(D.uwagi||[]).join('\n'))}</p>`:''}
+  ${o.ksef?`<div style="margin-top:14px">${o.qr?`<img src="${o.qr}" width="130" height="130" alt="Kod QR do sprawdzenia faktury w KSeF"><br>`:''}<b style="font-size:12px">${esc(o.ksef)}</b>${o.link?`<div style="font-size:10px;color:#667085;margin-top:4px">Sprawdź fakturę w KSeF: <a href="${esc(o.link)}" target="_blank">${esc(o.link)}</a></div>`:''}</div>`:o.podglad?'<p style="'+L+'">Podgląd. Faktura nie została jeszcze wysłana do KSeF.</p>':''}</div>`;
+}
+
+/* ===== Aplikacja ===== */
+const $=s=>document.querySelector(s);
+const WERSJA='1.8.0';
+let ses='';
+const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
+/* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
+async function serwer(co,dane){for(;;)try{return await wolaj(co,dane)}catch(e){if(!/ZABLOKOWANE/.test(e.message))throw e;await zablokuj()}}
+const p2=n=>String(n).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()), dzis=()=>iso(new Date()), plusDni=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+const MIES=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+const nowId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let ust={},sekretInfo=null,wys=[],kl=[],K=null,tab='faktury',zajete=false;
+let L={strona:'zakup',mies:dzis().slice(0,7),wlasny:false,od:'',do:'',typ:'Issue',szukaj:''},cache={},xmlCache={},F=null,pw=null;
+const env=()=>ust.env==='test'?'test':'prod';
+
+let toastT; function toast(t,zle){const e=$('#toast');e.textContent=t;e.className=zle?'zle':'';e.style.display=t?'block':'none';clearTimeout(toastT);if(t)toastT=setTimeout(()=>e.style.display='none',zle?9000:5000)}
+/* jedna czynność naraz: drugie dotknięcie przycisku nic nie robi, dopóki trwa pierwsza */
+async function rob(f){
+  if(zajete)return toast('Poczekaj, poprzednia czynność jeszcze trwa.');
+  zajete=true;$('#prac').hidden=false;
+  try{return await f()}catch(e){toast(e.message||'Nie udało się.',true)}finally{zajete=false;$('#prac').hidden=true}
+}
+function okno(html,przyciski){return new Promise(ok=>{
+  const d=$('#okno');d.innerHTML=html+`<div class="akcje">${przyciski.map((p,i)=>`<button type="button" class="${i?'s':'p'}" data-okno="${i}">${p}</button>`).join('')}</div>`;
+  const z=w=>{const v={};d.querySelectorAll('input,textarea').forEach(e=>v[e.id]=e.value);d.onclick=d.oncancel=null;d.close();ok({w,v})};
+  d.oncancel=e=>{e.preventDefault();z(-1)};d.onclick=e=>{const b=e.target.closest('[data-okno]');if(b)z(+b.dataset.okno)};d.showModal();d.scrollTop=0})}
+
+/* ---------- blokada aplikacji ---------- */
+let blokada=false,bio={},zamekP=null,ukryto=0,koniecBio=null;
+const zeStart=()=>przodkowie.includes(START);
+const doStart=o=>{if(zeStart())try{window.top.postMessage({f:'faktury-ksef',...o},START)}catch(e){}};
+const klawiatura=`<div class="klaw">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-z="${n}">${n}</button>`).join('')}<button type="button" data-z="usun" aria-label="Usuń cyfrę">⌫</button><button type="button" data-z="0">0</button><button type="button" class="ok" data-z="ok">OK</button></div>`;
+function zablokuj(){
+  if(zamekP)return zamekP; blokada=true;ses='';toast('');
+  return zamekP=new Promise(ok=>{
+    const d=$('#zamek');let kod='',trwa=false;
+    d.innerHTML=`<img src="${$('.gora img').src}" alt="Dach Deker Wąsik"><b>Podaj kod</b><output aria-label="Wpisane cyfry"></output><p role="alert"></p>${klawiatura}<button type="button" id="z-palec" ${bio.jest?'':'hidden'}>Użyj odcisku palca</button>`;
+    const pisz=t=>d.querySelector('p').textContent=t,pokaz=()=>{d.querySelector('output').textContent='•'.repeat(kod.length)};
+    const proba=async q=>{
+      if(trwa)return;trwa=true;pisz('Sprawdzam…');
+      try{const r=await wolaj('odblokuj',q);if(r.blad){pisz(r.blad);if(r.zapomnij){bio.jest=false;$('#z-palec').hidden=true;doStart({co:'zapomnij'})}}
+        else{ses=r.ses;zamekP=null;d.onclose=d.onclick=d.onkeydown=null;d.close();document.documentElement.classList.remove('zamk');ukryto=0;ok()}}
+      catch(e){pisz(e.message)}
+      kod='';pokaz();trwa=false;
+    };
+    const klaw=z=>{if(trwa)return;if(z==='ok'){if(kod.length<4)pisz('Kod ma co najmniej 4 cyfry.');else proba({kod})}else{kod=z==='usun'?kod.slice(0,-1):(kod+z).slice(0,8);pisz('')}pokaz()};
+    d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='z-palec')doStart({co:'odcisk'});else klaw(b.dataset.z)};
+    d.onkeydown=e=>{if(/^\d$/.test(e.key))klaw(e.key);else if(e.key==='Backspace')klaw('usun');else if(e.key==='Enter'&&e.target.dataset.z===undefined)klaw('ok')};
+    d.oncancel=e=>e.preventDefault();d.onclose=()=>{if(zamekP)d.showModal()};
+    zamekP_proba=proba;document.documentElement.classList.add('zamk');if(d.open)d.close();d.showModal();d.focus();doStart({co:'odcisk'});
+  });
+}
+let zamekP_proba=null;
+const minBlok=()=>+(ust.blokMin||5);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ukryto=Date.now();else if(blokada&&ukryto&&Date.now()-ukryto>=minBlok()*60000)zamknij()});
+/* przepustka przestaje działać także na serwerze */
+function zamknij(){if(zamekP)return;if(ses)wolaj('zamknij').catch(()=>{});zablokuj()}
+addEventListener('message',e=>{
+  const m=e.data; if(e.origin!==START||e.source!==window.top||!m||m.f!=='faktury-ksef')return;
+  if(m.co==='bio'){bio=m;const b=$('#z-palec');if(b)b.hidden=!m.jest;if(tab==='ustawienia'&&!pw&&!zamekP&&wczytane)rysBlok()}
+  if(m.co==='klucz'&&zamekP&&zamekP_proba)zamekP_proba({urz:m.id,klucz:m.klucz});
+  if(m.co==='wlaczone'&&koniecBio)koniecBio(m);
+});
+async function pytajKod(tyt,stary,nowy){
+  let blad='';for(;;){
+    const p=(id,l)=>`<label for="${id}">${l}</label><input id="${id}" type="password" inputmode="numeric" autocomplete="off" maxlength="8">`;
+    const o=await okno(`<h3>${tyt}</h3>${blad?`<p class="zlet">${esc(blad)}</p>`:''}${stary?p('b-s','Obecny kod'):''}${nowy?p('b-1','Nowy kod (od 4 do 8 cyfr)')+p('b-2','Powtórz nowy kod')+'<p class="mut">Nie używaj kodu PIN do banku ani do telefonu.</p>':''}`,[nowy?'Zapisz kod':'Wyłącz blokadę','Anuluj']);
+    if(o.w!==0)return null;
+    if(nowy&&!/^\d{4,8}$/.test(o.v['b-1']))blad='Kod musi mieć od 4 do 8 cyfr.';else if(nowy&&o.v['b-1']!==o.v['b-2'])blad='Kody nie są takie same.';
+    else{const r=await serwer('blokada',{co:nowy?'ustaw':'usun',kod:o.v['b-1'],stary:o.v['b-s']});if(!r.blad)return r;blad=r.blad}
+  }
+}
+async function ustawKod(){
+  const r=await pytajKod(blokada?'Zmień kod blokady':'Ustaw kod blokady',blokada,true);if(!r)return;
+  ses=r.ses;blokada=true;doStart({co:'zapomnij'});bio.jest=false;rys();toast('Kod zapisany.');
+  if(zeStart()&&bio.moze){const o=await okno('<h3>Odblokowywać odciskiem palca?</h3><p>Kod nadal będzie działał, gdy odcisk zawiedzie.</p>',['Włącz odcisk palca','Nie teraz']);if(o.w===0)await wlaczOdcisk()}
+}
+async function wlaczOdcisk(){
+  const id=nowId()+nowId(),k=b64(crypto.getRandomValues(new Uint8Array(32)));
+  const m=await new Promise(ok=>{koniecBio=ok;doStart({co:'wlacz',id,klucz:k});setTimeout(()=>ok({blad:'Brak odpowiedzi. Spróbuj ponownie.'}),90000)});koniecBio=null;
+  if(!m.ok)throw new Error(m.blad||'Nie włączono odcisku palca.');
+  try{await serwer('blokada',{co:'urz',id,klucz:k})}catch(e){doStart({co:'zapomnij'});throw e}
+  bio.jest=true;bio.id=id;rys();toast('Odcisk palca włączony na tym urządzeniu.');
+}
+function vBlok(){
+  if(!blokada)return `<p>Aplikacja nie ma blokady. Kto ma Twój odblokowany telefon, może otworzyć faktury.</p><div class="akcje"><button class="p" data-a="ustawKod">Ustaw kod</button></div>`;
+  return `<p><span class="tag przyjeta">kod włączony</span> ${bio.jest?'<span class="tag przyjeta">odcisk palca włączony</span>':''}</p>
+    ${bio.jest?'':zeStart()?bio.moze?'<div class="akcje"><button class="p" data-a="wlaczOdcisk">Włącz odcisk palca</button></div>':'<p class="mut">To urządzenie nie ma odcisku palca ani innej blokady, której mogłaby użyć aplikacja.</p>':'<p class="mut">Odcisk palca włączysz, gdy otworzysz aplikację z ikony na telefonie.</p>'}
+    <label for="u-blokMin">Zablokuj po wyjściu z aplikacji</label><select id="u-blokMin" data-u="blokMin">${[1,5,15,60].map(n=>`<option value="${n}"${minBlok()===n?' selected':''}>po ${n===60?'godzinie':n===1?'minucie':n+' minutach'}</option>`).join('')}</select><p class="mut">Przy każdym otwarciu od nowa aplikacja zawsze pyta o kod lub odcisk.</p>
+    <div class="akcje"><button class="s" data-a="zamknij">Zablokuj teraz</button><button class="s" data-a="ustawKod">Zmień kod</button>${bio.jest?'<button class="s" data-a="bezOdcisku">Wyłącz odcisk palca</button>':''}<button class="s" data-a="bezKodu">Wyłącz blokadę</button></div>`;
+}
+const rysBlok=()=>{const e=$('#c-blok');if(e)e.innerHTML=vBlok()};
+
+/* ---------- aktualizacja ---------- */
+let akt=null;
+const vAkt=()=>akt&&akt.wersja?`<p><b>Jest nowa wersja ${esc(akt.wersja)}.</b> ${esc(akt.opis)}</p>${akt.wklej?'<p class="zlet">Tę wersję trzeba wkleić w Apps Script na komputerze.</p>':'<div class="akcje"><button class="p" data-a="aktualizuj">Zaktualizuj teraz</button></div>'}`:'';
+async function sprawdzAkt(cicho){akt=await serwer('sprawdzAkt');if(cicho&&akt.wersja&&$('#c-akt'))$('#c-akt').innerHTML=vAkt();else if(!cicho||akt.wersja&&!pw&&tab==='faktury'){const y=scrollY;rys();scrollTo(0,y)}if(!cicho&&!akt.wersja)toast('Masz najnowszą wersję.')}
+async function aktualizuj(){
+  if(F){zapRob();await robKol} toast('Pobieram nową wersję…');const r=await serwer('aktualizuj');if(!r.wersja){akt={};rys();return toast('Masz najnowszą wersję.')}
+  if(zeStart()){toast('Uruchamiam nową wersję…');doStart({co:'odswiez'})}else await okno(`<h3>Wersja ${esc(r.wersja)} jest gotowa</h3><p>Zamknij aplikację i otwórz ją ponownie.</p>`,['Dobrze']);
+}
+/* po otwarciu aplikacji lista bieżącego okresu odświeża się sama, w tle i najwyżej co pół godziny (KSeF ogranicza liczbę zapytań) */
+async function odswiezSam(){
+  if(!sekretInfo||!ust.nip||sekretInfo.zHaslem||L.wlasny||tab!=='faktury'||pw||zajete)return;
+  const [od,d]=okres(),s=L.strona,t=L.typ,k=klucz(s,od,d,t);if(pam[k]&&Date.now()-new Date(pam[k].t)<18e5)return;
+  $('#prac').hidden=false;
+  try{await pobierzListe(s,od,d,t,true);await zapamietaj(k);if(tab==='faktury'&&!pw&&!zamekP&&document.activeElement.id!=='l-szukaj'){const y=scrollY;rys();scrollTo(0,y)}toast('')}
+  catch(e){toast('Nie udało się odświeżyć listy: '+e.message,true)}finally{if(!zajete)$('#prac').hidden=true}
+}
+
+/* ---------- połączenie z KSeF ---------- */
+let haslo='';
+let laczenie=null;
+const polacz=()=>K?Promise.resolve(K):laczenie=laczenie||polacz0().finally(()=>laczenie=null);
+async function polacz0(){
+  if(!sekretInfo||!nipOk(ust.nip)){tab='ustawienia';rys();throw new Error('Najpierw ustaw NIP i sposób logowania do KSeF.')}
+  const s=await serwer('sekret'); if(!s)throw new Error('Brak zapisanego tokena lub certyfikatu.');
+  if(s.typ==='cert'&&!s.haslo){
+    if(!haslo){const o=await okno('<h3>Hasło certyfikatu</h3><label for="o-h">Hasło klucza prywatnego</label><input id="o-h" type="password" autocomplete="off">',['Zaloguj','Anuluj']);if(o.w!==0)throw new Error('Logowanie przerwane.');haslo=o.v['o-h']}
+    s.haslo=haslo;
+  }
+  const k=ksef(q=>serwer('http',q),env(),ust.nip,s,toast);
+  try{await k.zaloguj()}catch(e){haslo='';throw e}
+  return K=k;
+}
+/* numery własnych faktur poznane w tej sesji: KSeF pozwala na 20 zapytań o listę na godzinę, więc o ten sam okres pytamy raz */
+let znane={okresy:new Set(),numery:new Set()};
+/* pamięć list: na koncie Google, wspólna dla telefonu i komputera; n = NIP, t = kiedy pobrano z KSeF, A = faktury */
+let pam={},swieze=new Set();
+const zPam=()=>{cache={};for(const k in pam)if(pam[k].n===ust.nip)cache[k]=pam[k].A};
+const skrot=x=>({ksefNumber:x.ksefNumber,invoiceNumber:x.invoiceNumber,issueDate:x.issueDate,seller:{nip:x.seller.nip,name:x.seller.name},buyer:{name:x.buyer.name,identifier:x.buyer.identifier?{value:x.buyer.identifier.value}:null},netAmount:x.netAmount,vatAmount:x.vatAmount,grossAmount:x.grossAmount,currency:x.currency,invoiceType:x.invoiceType});
+function zapamietaj(k,t){pam[k]={n:ust.nip,t:t||new Date().toISOString(),A:cache[k].map(skrot)};return serwer('lista',{k,v:pam[k]}).catch(()=>{})}
+/* nowo wystawiona faktura od razu trafia na zapamiętane listy, bez ponownego pytania KSeF */
+function dopisz(nr,D){
+  const s=n=>r2(D.S.reduce((a,x)=>a+x[n],0)),x={ksefNumber:nr,invoiceNumber:D.nr,issueDate:D.data,seller:{nip:D.sp.nip,name:D.sp.nazwa},buyer:{name:D.nab.nazwa,identifier:D.nab.nip?{value:D.nab.nip}:null},netAmount:s('netto'),vatAmount:s('vat'),grossAmount:D.brutto,currency:D.waluta,invoiceType:D.rodzaj.split('_').map(c=>c[0]+c.slice(1).toLowerCase()).join('')};
+  for(const k in cache){const [e,st,od,d,typ]=k.split('|'),data=typ==='Issue'?D.data:dzis();if(e!==env()||st!=='sprzedaz'||data<od||data>d)continue;
+    cache[k]=uloz(cache[k].filter(y=>y.ksefNumber!==nr).concat(x));if(pam[k])zapamietaj(k,pam[k].t)}
+}
+const uloz=A=>A.sort((a,b)=>b.issueDate.localeCompare(a.issueDate)||b.ksefNumber.localeCompare(a.ksefNumber));
+/* pamięć treści faktur: w przeglądarce tego urządzenia; gdy jej nie ma, faktura po prostu pobiera się z KSeF */
+let bazaP=null;
+const baza=()=>bazaP=bazaP||new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('brak')),2000);const r=indexedDB.open('faktury-ksef',1);r.onupgradeneeded=()=>r.result.createObjectStore('xml');r.onsuccess=()=>ok(r.result);r.onerror=()=>zle(r.error)});
+const xmlZap=async(nr,u)=>{xmlCache[nr]=u;try{(await baza()).transaction('xml','readwrite').objectStore('xml').put(new Uint8Array(u),nr)}catch(e){}};
+async function xmlDaj(nr){
+  if(xmlCache[nr])return xmlCache[nr];
+  try{const b=await baza(),u=await new Promise((ok,zle)=>{const q=b.transaction('xml').objectStore('xml').get(nr);q.onsuccess=()=>ok(q.result);q.onerror=()=>zle(q.error)});if(u)return xmlCache[nr]=u}catch(e){}
+  const c=await polacz();toast('Pobieram fakturę…');const u=await c.faktura(nr);xmlZap(nr,u);return u;
+}
+const rozlacz=()=>{K=null;zalKs=null;zPam();swieze.clear();xmlCache={};znane={okresy:new Set(),numery:new Set()}};
+
+/* ---------- lista faktur ---------- */
+function okres(){if(L.wlasny)return [L.od,L.do];const [y,m]=L.mies.split('-').map(Number);return [L.mies+'-01',iso(new Date(y,m,0))]}
+const zCzasem=(d,kon)=>{const t=new Date(d+(kon?'T23:59:59.999':'T00:00:00'));return t.toISOString()};
+const klucz=(s,od,d,t)=>[env(),s,od,d,t].join('|');
+/* KSeF przyjmuje najwyżej 3 miesiące w jednym zapytaniu, dłuższy okres dzielimy */
+function kawalki(od,d){const w=[];for(let a=od;a<=d;){const b=plusDni(a,88);w.push([a,b<d?b:d]);a=plusDni(b,1)}return w}
+async function pobierzListe(strona,od,d,typ,od_nowa){
+  const k=klucz(strona,od,d,typ); if(cache[k]&&!od_nowa&&swieze.has(k))return cache[k];
+  const c=await polacz(),M=new Map();
+  for(const [a,b] of kawalki(od,d))(await c.lista(strona,zCzasem(a),zCzasem(b,1),typ)).forEach(x=>M.set(x.ksefNumber,x));
+  if(strona==='sprzedaz'){znane.okresy.add(k);M.forEach(x=>znane.numery.add(x.invoiceNumber))}
+  swieze.add(k);cache[k]=uloz([...M.values()]);if(pam[k])zapamietaj(k);return cache[k];
+}
+function sprOkres(){const [od,d]=okres();if(!od||!d||od>d)throw new Error('Podaj poprawny okres.');if(kawalki(od,d).length>6)throw new Error('Wybierz okres do półtora roku.');return [od,d]}
+const druga=x=>L.strona==='zakup'?{n:x.seller.name,nip:x.seller.nip}:{n:x.buyer.name,nip:x.buyer.identifier&&x.buyer.identifier.value};
+function widoczne(){const [od,d]=okres(),A0=cache[klucz(L.strona,od,d,L.typ)];if(!A0)return null;const A=L.pl?A0.filter(x=>czyZap(x)===(L.pl==='tak')):A0,q=L.szukaj.toLowerCase().trim();return q?A.filter(x=>[x.invoiceNumber,x.ksefNumber,x.seller.name,x.seller.nip,x.buyer.name,x.buyer.identifier&&x.buyer.identifier.value,String(x.grossAmount).replace('.',',')].join(' ').toLowerCase().includes(q)):A}
+function stanNa(){const p=pam[klucz(L.strona,...okres(),L.typ)];if(!p)return '';const t=new Date(p.t);return `<p class="mut">Stan z ${iso(t)===dzis()?'dzisiaj':dPl(iso(t))}, godz. ${p2(t.getHours())}:${p2(t.getMinutes())}. Nowsze faktury pokażą się po odświeżeniu.</p>`}
+function vFaktury(){
+  const A=widoczne(),[y,m]=L.mies.split('-').map(Number);
+  let h=(akt&&akt.wersja?`<div class="card uw">${vAkt()}</div>`:'')+(blokada?'':`<div class="card uw">${vBlok()}</div>`)+`<div class="card"><div class="seg"><button data-a="strona" data-v="zakup" class="${L.strona==='zakup'?'on':''}">Zakupowe</button><button data-a="strona" data-v="sprzedaz" class="${L.strona==='sprzedaz'?'on':''}">Wystawione</button></div>
+    ${L.wlasny?`<div class="row"><div><label for="l-od">Od</label><input type="date" id="l-od" data-l="od" value="${L.od}"></div><div><label for="l-do">Do</label><input type="date" id="l-do" data-l="do" value="${L.do}"></div></div>`:`<div class="mies"><button class="s" data-a="mies" data-v="-1" aria-label="Poprzedni miesiąc">‹</button><b>${MIES[m-1]} ${y}</b><button class="s" data-a="mies" data-v="1" aria-label="Następny miesiąc">›</button></div>`}
+    <div class="row"><div><label for="l-typ">Okres według daty</label><select id="l-typ" data-l="typ"><option value="Issue"${L.typ==='Issue'?' selected':''}>wystawienia</option><option value="Invoicing"${L.typ==='Invoicing'?' selected':''}>przyjęcia w KSeF</option></select></div><div><button class="s szer" data-a="wlasny">${L.wlasny?'Wybierz cały miesiąc':'Dowolny okres'}</button></div></div>
+    <div class="akcje"><button class="p" data-a="lista">${A?'Odśwież listę':'Pobierz listę'}</button></div>${A?stanNa():''}</div>`;
+  if(!A)return h+'<p class="pusto">Wybierz okres i pobierz listę faktur z KSeF.</p>';
+  const W={};A.forEach(x=>{const w=W[x.currency]=W[x.currency]||[0,0];w[0]+=x.netAmount;w[1]+=x.grossAmount});
+  h+=`<div class="card"><div class="akcje" style="margin-top:0"><button class="p" data-a="naDysk" ${A.length?'':'disabled'}>Zapisz wszystkie na Dysk</button><button class="s" data-a="csv" ${A.length?'':'disabled'}>Zestawienie do Excela</button><button class="s" data-a="czytajPl">Wczytaj terminy i płatności</button></div><p class="mut" id="dysk">Faktury (XML) trafią do folderu, z którego czytają „Koszty budów”. Zapisane wcześniej są pomijane.</p>
+    <input type="search" id="l-szukaj" placeholder="Szukaj: firma, NIP, numer, kwota" aria-label="Szukaj" value="${esc(L.szukaj)}"><div class="seg" style="margin-top:10px">${[['','Wszystkie'],['nie','Niezapłacone'],['tak','Zapłacone']].map(([k,l])=>`<button data-a="pl" data-v="${k}" class="${(L.pl||'')===k?'on':''}">${l}</button>`).join('')}</div></div><div id="lista">`;
+  return h+vLista(A,W)+'</div>';
+}
+function vLista(A){
+  const W={};A.forEach(x=>{const w=W[x.currency]=W[x.currency]||[0,0];w[0]+=x.netAmount;w[1]+=x.grossAmount});
+  if(!A.length)return '<p class="pusto">Brak faktur.</p>';
+  const nz=r2(A.filter(x=>!czyZap(x)&&x.currency==='PLN').reduce((s,x)=>s+x.grossAmount,0));
+  return `<div class="kafle"><div class="kafel"><small>Liczba faktur</small><b>${A.length}</b></div>${Object.entries(W).map(([w,[n,b]])=>`<div class="kafel"><small>Razem brutto</small><b>${zl(b)} ${w==='PLN'?'zł':esc(w)}</b><small>netto ${zl(n)}</small></div>`).join('')}${L.pl==='tak'?'':`<div class="kafel dz"><small>Nieoznaczone jako zapłacone</small><b>${zl(nz)} zł</b></div>`}</div><div class="card lista">`+A.map(x=>{const d=druga(x);return `<div class="wiersz"><button class="poz" data-a="otworz" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(d.n||d.nip||'osoba prywatna')}</b><small>${dPl(x.issueDate)} · ${esc(x.invoiceNumber)}${/kor/i.test(x.invoiceType)?' · <i>korekta</i>':''}</small>${plTag(x)}</span><span class="kw">${zl(x.grossAmount)}<small>${esc(x.currency==='PLN'?'zł':x.currency)}</small></span></button>${x.grossAmount?`<button class="zap ${czyZap(x)?'on':''}" data-a="zap" data-nr="${esc(x.ksefNumber)}" aria-pressed="${czyZap(x)}" aria-label="Zapłacona: ${esc(x.invoiceNumber)}">✓</button>`:''}</div>`}).join('')+'</div>';
+}
+/* ---------- płatności: z = data zapłaty, t = termin, m = kiedy wysłano e-mailem, c = odczytane z faktury, u = ustawione ręcznie ---------- */
+let fs={};
+const czyZap=x=>!x.grossAmount||!!(fs[x.ksefNumber]||{}).z;
+function plTag(x){const s=fs[x.ksefNumber]||{};return (!x.grossAmount?'':s.z?`<span class="tag przyjeta">zapłacona ${dPl(s.z)}</span>`:s.t?s.t<dzis()?`<span class="tag blad">po terminie, był ${dPl(s.t)}</span>`:`<span class="tag">termin ${dPl(s.t)}</span>`:'')+(s.m?`<span class="tag">e-mail ${dPl(s.m)}</span>`:'')}
+/* termin i zapłata zapisane na fakturze; ręczne oznaczenie zawsze ma pierwszeństwo */
+async function uczStan(P){
+  const q={};
+  for(const [nr,D] of P){const s=fs[nr];if(s&&s.c)continue;const n={...(D.zapl?{z:(D.datZap||D.data).slice(0,10)}:{}),...(D.termin?{t:D.termin}:{}),...s,c:1};if(s&&s.u&&!s.z)delete n.z;q[nr]=n}
+  if(Object.keys(q).length){await serwer('stan',q);Object.assign(fs,q)} return Object.values(q);
+}
+async function ustStan(nr,zm){
+  const s=fs[nr],od=()=>{if(pw)rys();else if($('#lista')){const A=widoczne();if(A)$('#lista').innerHTML=vLista(A)}}; fs[nr]={...s,...zm};od();
+  try{await serwer('stan',{[nr]:fs[nr]})}catch(e){if(s)fs[nr]=s;else delete fs[nr];od();throw e}
+}
+async function pobierzXml(brak,od,d,c){
+  const P=[];
+  if(brak.length<=5)for(const x of brak){toast(`Pobieram ${P.length+1}/${brak.length}…`);P.push({nr:x.ksefNumber,nazwa:x.ksefNumber+'.xml',u:await xmlDaj(x.ksefNumber)})}
+  else{const chce=new Set(brak.map(x=>x.ksefNumber));
+    for(const [a,b] of kawalki(od,d)){const r=await c.paczka(L.strona,zCzasem(a),zCzasem(b,1),L.typ);
+      for(const f of r.pliki){const nr=f.name.split('/').pop().replace(/\.xml$/i,'');if(chce.has(nr)){P.push({nr,nazwa:nr+'.xml',u:f.data});xmlZap(nr,f.data)}}}}
+  return P;
+}
+async function czytajPl(){
+  const [od,d]=sprOkres(),A=cache[klucz(L.strona,od,d,L.typ)],br=A.filter(x=>!(fs[x.ksefNumber]||{}).c);
+  if(!br.length)return toast('Terminy i płatności z tego okresu są już wczytane.');
+  const P=await pobierzXml(br,od,d,await polacz()),W=[];let zle=0;
+  for(const p of P)try{W.push([p.nr,faCzytaj(dec.decode(p.u))])}catch(e){zle++}
+  let z=0;for(let i=0;i<W.length;i+=100){toast(`Zapisuję ${Math.min(i+100,W.length)}/${W.length}…`);z+=(await uczStan(W.slice(i,i+100))).filter(s=>s.z).length}
+  rys();const n=br.length-W.length;toast(`Odczytano faktur: ${W.length}, zapłacone: ${z}.${n?` Nie odczytano: ${n}.`:''}`);
+}
+/* ---------- wysyłka faktury e-mailem ---------- */
+const klientZ=D=>{const n=nabZ(D);return kl.find(k=>n.nip?k.nip===n.nip:!k.nip&&k.nazwa===n.nazwa)};
+const mailOk=t=>{const A=t.split(/[,;]/).map(x=>x.trim()).filter(Boolean);return A.length>0&&A.length<=5&&A.every(x=>/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/i.test(x))};
+async function poczta(){
+  for(;;){const z=await serwer('zgoda',{});if(!z||!z.url)break;
+    const o=await okno(`<h3>Potrzebna zgoda Google</h3><p>Żeby wysyłać faktury e-mailem, zezwól aplikacji na wysyłanie wiadomości z Twojego konta. Robisz to tylko raz.</p><p><a href="${esc(z.url)}" target="_blank" rel="noopener">Otwórz stronę zgody Google</a></p><p class="mut">Po udzieleniu zgody wróć tutaj i naciśnij „Gotowe”.</p>`,['Gotowe','Anuluj']);if(o.w!==0)return}
+  const {D,nr,html}=pw,k=klientZ(D),s=fs[nr]||{},kor=/^KOR/.test(D.rodzaj),test=env()==='test';
+  let a=(k&&k.email)||D.nab.email||'',blad='',t=(test?'TEST: ':'')+(RODZ[D.rodzaj]||'Faktura')+' '+D.nr;
+  let b=`Dzień dobry,\n\nw załączniku przesyłam ${kor?'fakturę korygującą':'fakturę'} ${D.nr} z dnia ${dPl(D.data)}${kor?'':` na kwotę ${zl(D.brutto)} ${D.waluta==='PLN'?'zł':D.waluta} brutto`}.${!kor&&!D.zapl&&!s.z&&D.termin?`\nTermin płatności: ${dPl(D.termin)}`:''}${!kor&&!D.zapl&&!s.z&&D.rach?`\nNumer rachunku: ${D.rach}`:''}\nNumer KSeF: ${nr}\n\nPozdrawiam\n${ust.firma||D.sp.nazwa}${ust.tel?'\ntel. '+ust.tel:''}`;
+  for(;;){
+    const o=await okno(`<h3>Wyślij fakturę e-mailem</h3>${s.m?`<p class="mut">Ta faktura była już wysłana ${dPl(s.m)}.</p>`:''}${blad?`<p class="zlet">${blad}</p>`:''}<label for="m-do">Adres e-mail klienta</label><input id="m-do" type="email" multiple autocomplete="off" value="${esc(a)}"><label for="m-t">Temat</label><input id="m-t" value="${esc(t)}"><label for="m-b">Treść</label><textarea id="m-b" rows="11">${esc(b)}</textarea><p class="mut">Załącznik: faktura w PDF. Wiadomość wyjdzie z Twojego konta Google.</p>`,['Wyślij','Anuluj']);
+    if(o.w!==0)return; a=o.v['m-do'].trim();t=o.v['m-t'].trim();b=o.v['m-b'];
+    blad=!mailOk(a)?'Wpisz poprawny adres e-mail.':!t?'Wpisz temat.':''; if(!blad)break;
+  }
+  toast('Wysyłam e-mail…');
+  await serwer('mail',{do:a.split(/[,;]/).map(x=>x.trim()).filter(Boolean).join(','),temat:t,tresc:b,firma:ust.firma||D.sp.nazwa,nazwa:nazwaPliku(D,true)+'.pdf',html});
+  toast('Wysłano na adres '+a);
+  try{await ustStan(nr,{m:dzis()});if(!k||k.email!==a){const r={...(k||{id:nowId(),...nabZ(D),odb:odbZ(D)}),email:a};await serwer('zapisz',{k:'kl:'+r.id,v:r});kl=kl.filter(x=>x.id!==r.id).concat(r)}}catch(e){}
+}
+/* ---------- „Zapłać”: dane do przelewu; przelew robi się i zatwierdza w banku ---------- */
+const nrb=n=>{n=String(n).replace(/^PL(?=\d{26}$)/,'');if(!/^\d{26}$/.test(n))return '';let r=0;for(const c of n.slice(2)+'2521'+n.slice(0,2))r=(r*10+ +c)%97;return r===1?n:''};
+const kwotaP=D=>r2((D.doZapl!==''?num(D.doZapl):D.nadpl>0?0:D.brutto)-D.wplacono);
+const linkP=D=>/^https:\/\/[^\s"'<>]+$/i.test(D.link)?D.link:'';
+const doZaplaty=()=>!pw.wl&&!pw.D.zapl&&!(fs[pw.nr]||{}).z&&kwotaP(pw.D)>0&&!!(pw.D.konta.length||linkP(pw.D));
+/* kod QR przelewu wg ZBP; kwota ma w nim 6 cyfr, więc od 10 000 zł zostaje pusta i wpisuje się ją w banku */
+const qrTekst=(nip,n,kw,naz,tyt)=>{const c=(s,d)=>String(s).replace(/[|\s„”"]+/g,' ').trim().slice(0,d).trim(),g=Math.round(kw*100);return [nip,'PL',n,g>999999?'000000':String(g).padStart(6,'0'),c(naz,20),tyt,'','',''].join('|')};
+async function kopiuj(t,b){
+  const d=$('#okno').open?$('#okno'):document.body,e=document.createElement('textarea');e.value=t;e.readOnly=true;e.style.cssText='position:fixed;top:0;left:0;opacity:0;height:1px;min-height:0';d.append(e);e.focus({preventScroll:true});e.select();e.setSelectionRange(0,t.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(x){}e.remove();
+  if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(x){}
+  const n=b.dataset.n=b.dataset.n||b.textContent;b.textContent=ok?'Skopiowano ✓':'Przytrzymaj tekst';b.focus({preventScroll:true});clearTimeout(b.zegar);b.zegar=setTimeout(()=>b.textContent=n,2500);
+}
+let kontoI=0;
+function vZaplac(){
+  const {D,nr}=pw,kw=kwotaP(D),k=D.konta[kontoI],n=k?nrb(k.nr):'',pln=D.waluta==='PLN',f=k&&k.f?D.inni.find(p=>p.rola==='1')||null:null,kto=k&&k.f?(f||{nazwa:'',nip:''}):D.sp,ladne=n?n.replace(/^(\d\d)/,'$1 ').replace(/(\d{4})(?=\d)/g,'$1 '):k?k.nr:'';
+  const kwT=kw.toFixed(2).replace('.',','),vat=r2(D.S.reduce((s,x)=>s+x.vat,0)).toFixed(2).replace('.',','),mpp=D.mpp&&pln,tyt=mpp?nr:nr+' '+D.nr.slice(0,100);
+  const w=(l,v,p=v)=>v?`<div class="kop"><span><small>${l}</small><b>${esc(p)}</b></span><button type="button" class="s" data-a="kop" data-v="${esc(v)}" aria-label="Kopiuj: ${l}">Kopiuj</button></div>`:'';
+  const W=[['Numer konta',n||(k?k.nr:''),ladne],['Odbiorca',kto.nazwa],[mpp?'Kwota brutto':'Kwota',k?kwT:'',zl(kw)+' '+(pln?'zł':D.waluta)],...(mpp?[['Kwota VAT',vat,zl(vat.replace(',','.'))+' zł'],['NIP sprzedawcy',D.sp.nip],['Numer faktury (numer KSeF)',nr],['Opis',D.nr.slice(0,33)]]:[[`Tytuł przelewu`,k?tyt:'']])].filter(x=>x[1]);
+  const uw=[];
+  if(D.forma&&D.forma!=='6'||D.formaOpis)uw.push(`Forma płatności na fakturze: <b>${FORMY[D.forma]||esc(D.formaOpis)}</b>. Sprawdź, czy nie jest już zapłacona.`);
+  if(mpp)uw.push('<b>Podzielona płatność.</b> W banku wybierz przelew podzielony (split payment), a nie zwykły.');
+  if(k&&k.f)uw.push('Płatność idzie na konto faktora, a nie sprzedawcy.');
+  if(k&&!n&&/^(PL)?\d{26}$/.test(k.nr))uw.push('<b>Numer konta ma błąd</b> (nie zgadza się suma kontrolna). Zapytaj sprzedawcę o właściwy.');
+  if(!pln)uw.push('Przelew w walucie: '+esc(D.waluta)+'.');
+  if(D.wplacono||D.doZapl!==''&&num(D.doZapl)!==D.brutto)uw.push(`Kwota faktury: ${zl(D.brutto)}. ${D.wplacono?`Wpłacono wcześniej: ${zl(D.wplacono)}. `:''}Pozostaje: ${zl(kw)}.`);
+  const qr=n&&pln&&!mpp&&kto.nazwa?qrObraz(qrTekst(/^\d{10}$/.test(kto.nip)?kto.nip:'',n,kw,kto.nazwa,nr),'L'):'',l=linkP(D),wsz=W.map(([a,b,c])=>a+': '+(a==='Numer konta'?b:c||b)).join('\n');
+  return `${uw.map(u=>`<div class="stan uwaga">${u}</div>`).join('')}${l?`<p><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Otwórz płatność internetową</a><small>Link sprzedawcy z faktury, prowadzi na stronę ${esc(new URL(l).host)}</small></p>`:''}
+    ${D.konta.length>1?`<label for="p-konto">Konto</label><select id="p-konto" data-konto>${D.konta.map((x,i)=>`<option value="${i}"${i===kontoI?' selected':''}>${esc([x.bank,x.opis,'…'+x.nr.slice(-6)].filter(Boolean).join(', '))}</option>`).join('')}</select>`:''}
+    ${n&&pln&&/^\d{10}$/.test(kto.nip)?'<div class="stan" id="p-biala" role="status">Sprawdzam konto na białej liście VAT…</div>':''}
+    ${W.map(x=>w(...x)).join('')}${k?`<div class="akcje"><button type="button" class="s szer" data-a="kop" data-v="${esc(wsz)}">Kopiuj wszystko</button></div>
+    <p class="mut">Od 1 stycznia 2027 r. przelew do firmy na VAT ma zawierać numer KSeF faktury, dlatego jest w danych.</p>`:''}
+    ${qr?`<details><summary>Pokaż kod QR do przelewu</summary><img class="kodqr" src="${qr}" alt="Kod QR z danymi przelewu"><p class="mut">Zeskanuj go w aplikacji banku. Na tym samym telefonie: przytrzymaj kod, zapisz obraz i wczytaj go w banku z galerii. ${kw>=10000?'<b>Kwotę wpisz w banku ręcznie</b>, kod mieści tylko kwoty poniżej 10 000 zł. ':''}Przed zatwierdzeniem sprawdź kwotę i to, czy tytuł ma cały numer KSeF. Niektóre banki go ucinają, wtedy wklej tytuł ręcznie.</p></details>`:''}`;
+}
+async function biala(){
+  const {D,nr}=pw,i=kontoI,k=D.konta[i],e=$('#p-biala');if(!e)return;
+  const nip=(k.f?D.inni.find(p=>p.rola==='1')||{}:D.sp).nip;let c='uwaga',t;
+  try{const r=await serwer('konto',{nip,nrb:nrb(k.nr)});
+    if(r.jest==='TAK'){c='dobrze';t='Konto jest na białej liście VAT.'+(r.id?`<small>Potwierdzenie z ${dPl(dzis())}: ${esc(r.id)}</small>`:'')}
+    else if(r.jest==='NIE'){c='zle';t='Tego konta nie ma na białej liście VAT dla tej firmy. Zadzwoń do sprzedawcy, zanim zapłacisz.'}
+    else t='Nie udało się sprawdzić konta na białej liście'+(r.blad?': '+esc(r.blad):'')+'.'}
+  catch(x){t='Nie udało się sprawdzić konta na białej liście.'}
+  if(pw&&pw.nr===nr&&kontoI===i&&$('#p-biala')===e){e.className='stan '+c;e.innerHTML=t}
+}
+async function zaplac(){
+  const nr=pw.nr;kontoI=0;const p=okno(`<h3>Zapłać fakturę</h3><p class="mut" style="margin:0">${esc(pw.D.sp.nazwa)}, ${esc(pw.D.nr)}${pw.D.termin?`, termin ${dPl(pw.D.termin)}`:''}</p><div id="p-dane">${vZaplac()}</div>`,['Oznacz jako zapłaconą','Zamknij']);
+  biala();const o=await p;if(o.w!==0)return;
+  await ustStan(nr,{z:dzis(),u:1});toast('Oznaczono jako zapłaconą dzisiaj.');
+}
+async function zaplata(){
+  const nr=pw.nr,s=fs[nr]||{};
+  if(s.z){await ustStan(nr,{z:'',u:1});return toast('Faktura jest znowu niezapłacona.')}
+  const o=await okno(`<h3>Kiedy zapłacono?</h3><label for="z-d">Data zapłaty</label><input id="z-d" type="date" value="${dzis()}">`,['Oznacz jako zapłaconą','Anuluj']);
+  if(o.w!==0)return; if(!o.v['z-d'])throw new Error('Podaj datę zapłaty.'); await ustStan(nr,{z:o.v['z-d'],u:1});toast('Oznaczono jako zapłaconą.');
+}
+async function naDysk(){
+  const [od,d]=sprOkres(),c=await polacz(); toast('Sprawdzam folder na Dysku…');
+  const N=await serwer('nazwy',{env:env()}),ma=N.nazwy.filter(n=>/\.xml$/i.test(n)).join('\n').toUpperCase();
+  const brak=cache[klucz(L.strona,od,d,L.typ)].filter(x=>!ma.includes(x.ksefNumber.toUpperCase()));
+  const link=`<a href="${esc(N.folder)}" target="_blank">Otwórz folder</a>`;
+  if(!brak.length){$('#dysk').innerHTML='Wszystkie faktury z tego okresu są już na Dysku. '+link;return toast('Nic nowego do zapisania.')}
+  const P=await pobierzXml(brak,od,d,c);
+  for(let i=0;i<P.length;i+=20){toast(`Zapisuję na Dysk ${Math.min(i+20,P.length)}/${P.length}…`);await serwer('xml',{env:env(),pliki:P.slice(i,i+20).map(p=>({nazwa:p.nazwa,b64:b64(p.u)}))})}
+  const zost=brak.length-P.length;
+  if($('#dysk'))$('#dysk').innerHTML=`Zapisano na Dysk: ${P.length}${N.nazwy.length&&brak.length<cache[klucz(L.strona,od,d,L.typ)].length?', reszta była już zapisana':''}. ${zost?`<b>Nie zapisano ${zost}</b>, naciśnij jeszcze raz. `:''}${link}`;
+  toast(`Zapisano faktur: ${P.length}`);
+}
+async function csv(){
+  const A=widoczne(),[od,d]=okres(),q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&!/^-?[\d,]+$/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},k=n=>String(r2(n)).replace('.',',');
+  const w=[['Data wystawienia','Numer faktury','Sprzedawca','NIP sprzedawcy','Nabywca','NIP nabywcy','Netto','VAT','Brutto','Waluta','Rodzaj','Numer KSeF','Termin płatności','Zapłacono']].concat(A.map(x=>[x.issueDate,x.invoiceNumber,x.seller.name,x.seller.nip,x.buyer.name,x.buyer.identifier&&x.buyer.identifier.value,k(x.netAmount),k(x.vatAmount),k(x.grossAmount),x.currency,x.invoiceType,x.ksefNumber,(fs[x.ksefNumber]||{}).t,(fs[x.ksefNumber]||{}).z]));
+  const r=await serwer('csv',{nazwa:`Faktury ${L.strona==='zakup'?'zakupowe':'wystawione'} ${od} - ${d}${env()==='test'?' TEST':''}.csv`,tekst:w.map(r=>r.map(q).join(';')).join('\r\n')});
+  $('#dysk').innerHTML=`Zestawienie zapisane na Dysku. <a href="${esc(r.url)}" target="_blank">Otwórz zestawienie</a>`; toast('Zestawienie gotowe.');
+}
+
+/* ---------- podgląd faktury ---------- */
+function qrObraz(link,kor='M'){const q=qrcode(0,kor);q.addData(unescape(encodeURIComponent(link)));q.make();const n=q.getModuleCount(),s=6,m=4,c=document.createElement('canvas');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.width);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect((j+m)*s,(i+m)*s,s,s);return c.toDataURL('image/png')}
+async function otworz(nr){
+  const u=await xmlDaj(nr),D=faCzytaj(dec.decode(u)),[y,m,d]=D.data.split('-');
+  const link=`${KS_ENV[env()].qr}/invoice/${D.sp.nip}/${d}-${m}-${y}/${(await sha(u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}`;
+  const wl=D.sp.nip===ust.nip;
+  if(!pw)skrol=scrollY;
+  pw={nr,D,u,wl,html:faHtml(D,{ksef:nr,link,qr:qrObraz(link),test:env()==='test'})}; toast(''); rys(); scrollTo(0,0);
+  uczStan([[nr,D]]).then(q=>{if(q.length&&pw&&pw.nr===nr&&!$('#okno').open)rys()}).catch(()=>{});
+}
+function vPodglad(){
+  return `<div class="pasek"><button class="s" data-a="wroc">← Wróć</button></div><div class="akcje" style="margin:0 0 12px">${doZaplaty()?`<button class="p szer" data-a="zaplac">Zapłać ${zl(kwotaP(pw.D))} ${pw.D.waluta==='PLN'?'zł':esc(pw.D.waluta)}</button>`:''}<button class="${doZaplaty()?'s':'p'}" data-a="pdf">Zapisz PDF</button><button class="s" data-a="xml1">Zapisz XML</button>${pw.wl?'<button class="s" data-a="mail">Wyślij e-mailem</button>':''}${pw.D.brutto?`<button class="s" data-a="zaplata">${(fs[pw.nr]||{}).z?'Cofnij oznaczenie zapłaty':'Oznacz jako zapłaconą'}</button>`:''}${pw.wl?(/^(KOR_)?(ZAL|ROZ)/.test(pw.D.rodzaj)?'':'<button class="s" data-a="podobna">Wystaw podobną</button>')+(pw.D.rodzaj==='ZAL'?'<button class="s" data-a="zUmowy" data-v="ROZ">Wystaw fakturę końcową</button><button class="s" data-a="zUmowy" data-v="ZAL">Kolejna zaliczka</button>':'')+(/^KOR|ZAL|ROZ|UPR/.test(pw.D.rodzaj)?'':'<button class="s" data-a="korekta">Wystaw korektę</button>'):''}</div><p>${plTag({ksefNumber:pw.nr,grossAmount:pw.D.brutto})}</p><p class="mut" id="pw-info"></p><div class="papier">${pw.html}</div>`;
+}
+const nazwaPliku=(D,wl)=>`${D.data} ${wl?D.nab.nazwa:D.sp.nazwa} ${D.nr}`.replace(/\//g,'-');
+
+/* ---------- wystawianie ---------- */
+const nowaPoz=()=>({n:'',jm:'szt.',il:'1',cena:'',vat:ust.vat||'23'});
+function szablonNr(nr){const m=String(nr||'').match(/^(.*?)(\d{1,4})\/(\d\d)\/(\d{4})(.*)$/);if(m)return m[1]+(m[2].length>1?'{nr2}':'{nr}')+'/{mm}/{rrrr}'+m[5];const r=String(nr||'').match(/^(.*?)(\d{1,5})\/(\d{4})(.*)$/);return r?r[1]+'{nr}/{rrrr}'+r[4]:''}
+function numeryZ(sz,data){
+  const re=new RegExp('^'+sz.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{nr2?\}/,'(\\d+)').replace('{mm}',data.slice(5,7)).replace('{rrrr}',data.slice(0,4))+'$');
+  const N=wys.filter(w=>w.env===env()&&w.st!=='szkic'&&w.st!=='blad').map(w=>w.nr);
+  N.push(...znane.numery);
+  return Math.max(0,...N.map(n=>+(String(n).match(re)||[])[1]||0));
+}
+async function dajNumer(data,kor){
+  const sz=(kor?ust.wzorKor||'KOR/{nr}/{mm}/{rrrr}':ust.wzor||'{nr2}/{mm}/{rrrr}'),r=data.slice(0,4),m=sz.includes('{mm}');
+  const od=m?data.slice(0,8)+'01':r+'-01-01',d=m?iso(new Date(+r,+data.slice(5,7),0)):r+'-12-31';
+  let pewny=true;const kon=d<dzis()?d:dzis()<od?od:dzis();try{if(!znane.okresy.has(klucz('sprzedaz',od,kon,'Issue')))await pobierzListe('sprzedaz',od,kon,'Issue')}catch(e){pewny=false}
+  const n=numeryZ(sz,data)+1;
+  return {nr:sz.replace('{nr2}',p2(n)).replace('{nr}',n).replace('{mm}',data.slice(5,7)).replace('{rrrr}',r),pewny};
+}
+async function zapSzkic(){await zapiszWys({id:F.id,env:env(),st:'szkic',nr:F.nr,data:F.data,nab:F.nab.nazwa,brutto:razem(F).brutto,kiedy:new Date().toISOString(),F});F=null;rys();toast('Szkic zapisany.')}
+async function nowa(z={}){
+  if(F&&(cof.length||robJest)){const o=await okno('<h3>Masz niedokończoną fakturę</h3><p>Zapisać ją jako szkic i zacząć nową?</p>',['Zapisz szkic i zacznij nową','Wróć']);if(o.w!==0)throw new Error('Najpierw dokończ albo zamknij rozpoczętą fakturę.');await zapSzkic()}
+  const data=dzis(),dni=num(ust.dni)||14;
+  F={id:nowId(),nr:'',data,miejsce:ust.miejsce||'',dataSp:data,nab:{nip:'',nazwa:'',adr1:'',adr2:'',email:'',osoba:false},poz:[nowaPoz()],zwol:'',forma:'6',termin:plusDni(data,dni),zapl:false,datZap:'',rach:ust.rach||'',mpp:null,uwagi:ust.stopka||'',kor:null,typ:'VAT',zalKw:'',zalw:[],odb:null,...z};
+  tab='wystaw';pw=null;rys();scrollTo(0,0);
+  if(!ust.nip||!sekretInfo)return;
+  toast('Sprawdzam ostatni numer w KSeF…');const n=await dajNumer(data,!!F.kor);F.nr=n.nr;toast(n.pewny?'':'Nie udało się sprawdzić ostatniego numeru w KSeF. Sprawdź numer sam.',!n.pewny);slad(true);rys();
+}
+const zD=D=>(D.poz.length||!D.zam?D.poz:D.zam.poz).filter(p=>!p.przed).map(p=>({n:p.n,jm:p.jm||'szt.',il:p.il,cena:p.cena,vat:STAWKI[p.vat]?p.vat:'23'}));
+const nabZ=D=>({nip:/^\d{10}$/.test(D.nab.nip)?D.nab.nip:'',nazwa:D.nab.nazwa,adr1:D.nab.adr1,adr2:D.nab.adr2,email:D.nab.email,osoba:!D.nab.nip});
+const odbZ=D=>{const p=D.inni.find(x=>x.rola==='2'||x.rola==='8');return p?{rola:p.rola,id:p.nip,nazwa:p.nazwa,adr1:p.adr1,adr2:p.adr2}:null};
+function korekta(){
+  const D=pw.D,P=D.poz.filter(p=>!p.przed);
+  if(D.waluta!=='PLN'||!P.length||P.some(p=>!p.cena||!STAWKI[p.vat]||Math.abs(wart(p)-num(p.netto))>.02))return toast('Tej faktury nie da się poprawić w tej aplikacji (rabaty, ceny brutto, waluta lub nietypowa stawka VAT). Zrób korektę w Aplikacji Podatnika KSeF.',true);
+  const przed=zD(D);
+  return nowa({nab:nabZ(D),odb:odbZ(D),poz:przed.map(p=>({...p})),miejsce:D.miejsce,dataSp:/^\d{4}-\d\d-\d\d$/.test(D.dataSp)?D.dataSp:D.data,zwol:D.zwol,rach:D.rach||ust.rach||'',mpp:D.mpp,uwagi:'',kor:{nr:D.nr,data:D.data,ksef:pw.nr,powod:'',przed}});
+}
+/* ---------- zaliczki ---------- */
+let zalKs=null;
+const tenSam=(n,D)=>n.nip?D.nab.nip===n.nip:!/^\d{10}$/.test(D.nab.nip)&&D.nab.nazwa.trim().toLowerCase()===String(n.nazwa).trim().toLowerCase();
+/* szuka zaliczek klienta z ostatniego roku i sprawdza, które rozliczyła już faktura końcowa */
+async function szukajZal(){
+  const n=F.nab.osoba?{nip:'',nazwa:F.nab.nazwa}:{nip:String(F.nab.nip).replace(/\D/g,''),nazwa:F.nab.nazwa};
+  if(!n.nip&&!n.nazwa.trim())throw new Error('Najpierw wpisz nabywcę.');
+  const c=await polacz(),t=dzis();
+  if(!zalKs){const M=[];for(const [x,y] of kawalki(plusDni(t,-365),t))M.push(...await c.lista('sprzedaz',zCzasem(x),zCzasem(y,1),'Issue',['Zal','Roz','KorZal']));zalKs=M}
+  const A=zalKs.filter(x=>{const i=x.buyer.identifier&&x.buyer.identifier.value;return n.nip?i===n.nip:!i&&String(x.buyer.name||'').trim().toLowerCase()===n.nazwa.trim().toLowerCase()});
+  const Z=[],roz=new Set(),kor=new Set();
+  for(const x of A){toast('Czytam zaliczki…');const nr=x.ksefNumber;xmlCache[nr]=xmlCache[nr]||await c.faktura(nr);const D=faCzytaj(dec.decode(xmlCache[nr]));
+    if(D.rodzaj==='ROZ')D.zal.forEach(z=>roz.add(z));else if(D.kor)kor.add(D.kor.ksef);else if(D.rodzaj==='ZAL'){Z.push({nr:D.nr,ksef:nr,data:D.data,brutto:D.brutto,S:Object.fromEntries(D.S.filter(s=>s.k).map(s=>[s.k,{netto:s.netto,vat:s.vat}])),um:D.zam?D.zam.brutto:0,poz:D.zam?D.zam.poz.map(p=>p.n).join('|'):''});
+      if(D.zam&&D.zal.length)D.zal.concat(nr).forEach(z=>roz.add(z))}}
+  const pel=razem(F).pel,nazwy=F.poz.map(p=>p.n).join('|'),stare=new Map(F.zalw.map(z=>[z.ksef,z.on]));
+  F.zalw=F.zalw.filter(z=>z.reczna).concat(Z.sort((a,b)=>a.data.localeCompare(b.data)).map(({um,poz,...z})=>{const st=roz.has(z.ksef)?'już rozliczona':kor.has(z.ksef)?'ma korektę, rozlicz ją w Aplikacji Podatnika':Math.abs(um-pel)<.02&&poz===nazwy?'':'inna umowa na '+zl(um)+' zł';return {...z,uw:st,on:stare.has(z.ksef)&&!roz.has(z.ksef)&&!kor.has(z.ksef)?stare.get(z.ksef):!st}}));
+  rys();toast(Z.length?'':'Nie znaleziono zaliczek tego klienta z ostatniego roku.');
+}
+async function zUmowy(typ){const D=pw.D;await nowa({typ,nab:nabZ(D),odb:odbZ(D),poz:zD(D),zwol:D.zwol});await szukajZal()}
+const pole=(k,l,v,x='')=>`<div><label for="f-${k}">${l}</label><input id="f-${k}" data-f="${k}" value="${esc(v)}" ${x}></div>`;
+function vWystaw(){
+  if(!F)return `<div class="card"><h2>Wystawianie faktur</h2><div class="akcje"><button class="p" data-a="nowa">Nowa faktura</button></div></div>${vWyslane()}`;
+  const n=F.nab,ch=(k,l,v)=>`<label class="chk"><input type="checkbox" data-f="${k}" ${v?'checked':''}> ${l}</label>`;
+  return `<div class="pasek"><button class="s" data-a="porzuc">← Zamknij</button><button class="s" data-a="cofnij" id="cofnij" disabled>↶ Cofnij zmianę</button></div>${F.kor?`<div class="card uw"><b>Korekta faktury ${esc(F.kor.nr)}</b> z ${dPl(F.kor.data)}<br>Popraw pozycje tak, jak mają wyglądać po korekcie. Żeby anulować całą fakturę, ustaw ilości na 0.<div class="akcje"><button class="s" data-a="korZero">Wyzeruj wszystkie pozycje</button></div>${pole('kor.powod','Przyczyna korekty',F.kor.powod,'placeholder="np. pomyłka w cenie"')}</div>`:''}
+  ${F.kor?'':`<div class="card"><div class="seg">${[['VAT','Zwykła'],['ZAL','Zaliczkowa'],['ROZ','Końcowa']].map(([k,l])=>`<button data-a="typ" data-v="${k}" class="${F.typ===k?'on':''}">${l}</button>`).join('')}</div>${F.typ==='ZAL'?'<p class="mut">Wystawiasz ją po otrzymaniu wpłaty. W pozycjach wpisz całą umowę, a niżej kwotę, która wpłynęła.</p>':F.typ==='ROZ'?'<p class="mut">Rozlicza wcześniejsze zaliczki po zakończeniu prac. W pozycjach wpisz całą umowę, zaliczki odejmą się same.</p>':''}</div>`}
+  <div class="card"><h2>${F.kor?'Dane korekty':{VAT:'Nowa faktura',ZAL:'Faktura zaliczkowa',ROZ:'Faktura końcowa'}[F.typ]}</h2><div class="row">${pole('nr','Numer',F.nr)}${pole('data','Data wystawienia',F.data,`type="date" max="${dzis()}"`)}${pole('dataSp',F.typ==='ZAL'?'Data otrzymania zaliczki':'Data sprzedaży',F.dataSp,'type="date"')}${pole('miejsce','Miejsce wystawienia',F.miejsce)}</div></div>
+  <div class="card"><h2>Nabywca</h2>${kl.length?`<label for="f-kl">Zapisany klient</label><select id="f-kl" data-a="wybKl"><option value="">wybierz…</option>${kl.slice().sort((a,b)=>a.nazwa.localeCompare(b.nazwa,'pl')).map(k=>`<option value="${esc(k.id)}">${esc(k.nazwa)}</option>`).join('')}</select>`:''}
+    ${ch('nab.osoba','Osoba prywatna (bez NIP)',n.osoba)}
+    ${n.osoba?'':`<div class="zprz">${pole('nab.nip','NIP',n.nip,'inputmode="numeric"')}<button class="s" data-a="poNip">Pobierz dane</button></div>`}
+    ${pole('nab.nazwa',n.osoba?'Imię i nazwisko':'Nazwa',n.nazwa)}<div class="row">${pole('nab.adr1','Ulica i numer',n.adr1)}${pole('nab.adr2','Kod i miejscowość',n.adr2)}</div></div>
+  <div class="card"><h2>Odbiorca</h2>${ch('odbJest','Odbiorca jest inny niż nabywca',!!F.odb)}${F.odb?`<label for="f-odb.rola">Kto odbiera</label><select id="f-odb.rola" data-f="odb.rola"><option value="8">szkoła, przedszkole lub inna jednostka gminy albo powiatu</option><option value="2"${F.odb.rola==='2'?' selected':''}>oddział, budowa lub inny odbiorca</option></select><p class="mut">${F.odb.rola==='8'?'Nabywcą jest wtedy gmina albo powiat, a tu wpisujesz jednostkę.':'Nabywca płaci i odlicza VAT, a tu wpisujesz, dla kogo była praca.'}</p>${pole('odb.nazwa','Nazwa odbiorcy',F.odb.nazwa)}${pole('odb.id','NIP lub identyfikator wewnętrzny'+(F.odb.rola==='8'?'':' (jeśli jest)'),F.odb.id)}<div class="row">${pole('odb.adr1','Ulica i numer',F.odb.adr1)}${pole('odb.adr2','Kod i miejscowość',F.odb.adr2)}</div>`:''}</div>
+  <div class="card"><h2>${F.kor?'Pozycje po korekcie':F.typ==='VAT'?'Pozycje':'Cała umowa lub zamówienie'}</h2>${F.poz.map((p,i)=>`<div class="pz"><div class="zprz">${pole(`poz.${i}.n`,`${i+1}. Nazwa towaru lub usługi`,p.n)}${F.kor?'':`<button class="s" data-a="usPoz" data-i="${i}" aria-label="Usuń pozycję ${i+1}">✕</button>`}</div><div class="row m">${pole(`poz.${i}.il`,'Ilość',String(p.il).replace('.',','),'inputmode="decimal"')}${pole(`poz.${i}.jm`,'J.m.',p.jm,'list="jm"')}${pole(`poz.${i}.cena`,'Cena netto',String(p.cena).replace('.',','),'inputmode="decimal"')}<div><label for="f-poz.${i}.vat">VAT</label><select id="f-poz.${i}.vat" data-f="poz.${i}.vat">${Object.entries(STAWKI).map(([k,s])=>`<option value="${k}"${p.vat===k?' selected':''}>${s[0]}</option>`).join('')}</select></div></div><div class="wart" id="w-${i}"></div></div>`).join('')}
+    <datalist id="jm"><option>szt.<option>m²<option>mb<option>godz.<option>kpl.<option>usł.<option>kg<option>t</datalist><div class="akcje"><button class="s" data-a="dodPoz">+ Dodaj pozycję</button></div><div id="zw"></div>${F.typ==='VAT'||F.kor?'<div id="sumy"></div>':'<div id="pel"></div>'}</div>${F.kor||F.typ==='VAT'?'':vZal()}
+  <div class="card"><h2>${F.typ==='ZAL'?'Sposób zapłaty':'Płatność'}</h2><div class="row"><div><label for="f-forma">Forma</label><select id="f-forma" data-f="forma">${['6','1','2'].map(k=>`<option value="${k}"${F.forma===k?' selected':''}>${FORMY[k]}</option>`).join('')}</select></div>${F.typ==='ZAL'?'':F.zapl?pole('datZap','Data zapłaty',F.datZap,'type="date"'):pole('termin','Termin płatności',F.termin,'type="date"')}</div>${F.typ==='ZAL'?'':ch('zapl','Już zapłacona',F.zapl)}${F.forma==='6'&&F.typ!=='ZAL'?pole('rach','Numer rachunku',F.rach,'inputmode="numeric"'):''}<div id="mpp"></div><label for="f-uwagi">Uwagi na fakturze</label><textarea id="f-uwagi" data-f="uwagi" rows="2">${esc(F.uwagi)}</textarea></div>
+  <div class="card"><div class="akcje" style="margin:0"><button class="p" data-a="sprawdz">Podgląd i wysyłka</button><button class="s" data-a="szkic">Zapisz szkic</button><button class="s" data-a="porzuc">Zamknij</button></div><p class="mut">Nic nie zostanie wysłane, dopóki nie potwierdzisz w podglądzie.</p></div>`;
+}
+function vZal(){
+  return `<div class="card"><h2>${F.typ==='ZAL'?'Zaliczka':'Rozliczane zaliczki'}</h2>${F.typ==='ZAL'?pole('zalKw','Otrzymana kwota brutto',String(F.zalKw).replace('.',','),'inputmode="decimal"')+'<h2 style="margin-top:18px">Wcześniejsze zaliczki do tej umowy</h2>':''}
+  ${F.zalw.map((z,i)=>z.reczna?`<div class="pz"><div class="zprz">${pole(`zalw.${i}.nr`,'Numer zaliczki spoza KSeF',z.nr)}<button class="s" data-a="usZal" data-i="${i}" aria-label="Usuń zaliczkę">✕</button></div><div class="row m">${pole(`zalw.${i}.kwota`,'Kwota brutto',String(z.kwota).replace('.',','),'inputmode="decimal"')}<div><label for="f-zalw.${i}.vat">VAT</label><select id="f-zalw.${i}.vat" data-f="zalw.${i}.vat">${Object.entries(STAWKI).map(([k,s])=>`<option value="${k}"${z.vat===k?' selected':''}>${s[0]}</option>`).join('')}</select></div></div></div>`:`<label class="chk"><input type="checkbox" data-f="zalw.${i}.on" ${z.on?'checked':''} ${/^(już|ma kor)/.test(z.uw)?'disabled':''}><span><b>${esc(z.nr)}</b> z ${dPl(z.data)}, ${zl(z.brutto)} zł${z.uw?`<small>${esc(z.uw)}</small>`:''}</span></label>`).join('')||'<p class="mut">Brak wybranych zaliczek.</p>'}
+  <div class="akcje"><button class="s" data-a="szukZal">Znajdź zaliczki tego klienta</button><button class="s" data-a="dodZal">+ Zaliczka spoza KSeF</button></div><div id="sumy"></div></div>`;
+}
+function licz(){
+  if(!F||!$('#sumy'))return; const R=razem(F);
+  F.poz.forEach((p,i)=>{const e=$('#w-'+i);if(e)e.textContent='Netto '+zl(wart(p))+' zł'});
+  $('#sumy').innerHTML=`<table class="sum">${F.kor?'<tr><td colspan="2" class="mut">Różnica względem faktury pierwotnej</td></tr>':F.typ==='ROZ'?`<tr><td>Cała umowa</td><td>${zl(R.pel)} zł</td></tr><tr><td>Zaliczki</td><td>-${zl(R.wcz)} zł</td></tr><tr><td colspan="2" class="mut">Pozostaje do zapłaty</td></tr>`:F.typ==='ZAL'?`<tr><td colspan="2" class="mut">Ta zaliczka${R.pel>0&&R.brutto>0?`: ${ile(r2(R.brutto/R.pel*100))}% umowy`:''}</td></tr>`:''}<tr><td>Netto</td><td>${zl(R.netto)} zł</td></tr><tr><td>VAT</td><td>${zl(R.vat)} zł</td></tr><tr class="r"><td>Brutto</td><td>${zl(R.brutto)} zł</td></tr></table>${F.typ==='ZAL'&&R.brutto>0&&r2(R.wcz+R.brutto)===R.pel?'<p class="mut">Ta zaliczka domyka całą umowę, więc faktura końcowa nie będzie potrzebna.</p>':''}`;
+  if($('#pel'))$('#pel').innerHTML=`<table class="sum"><tr class="r"><td>Umowa brutto</td><td>${zl(R.pel)} zł</td></tr></table>`;
+  const zw=F.poz.some(p=>p.vat==='zw'),e=$('#zw');if(zw&&!e.innerHTML)e.innerHTML=pole('zwol','Podstawa zwolnienia z VAT',F.zwol,'placeholder="np. art. 43 ust. 1 pkt …"');if(!zw)e.innerHTML='';
+  const m=$('#mpp'),t=mppTrzeba(F,R);if(F.kor?F.mpp===true:t){const on=F.mpp!==false;m.innerHTML=`<label class="chk"><input type="checkbox" data-f="mpp" ${on?'checked':''}> Mechanizm podzielonej płatności</label><p class="mut">Kwota przekracza 15 000 zł brutto. Przy robotach budowlanych i dekarskich dla firm ten dopisek jest obowiązkowy. Odznacz tylko, gdy faktura nie dotyczy pozycji z załącznika nr 15 do ustawy o VAT.</p>`}else m.innerHTML='';
+}
+/* faktura w postaci do XML: MPP zaznaczone domyślnie, gdy kwota i nabywca tego wymagają */
+function gotowa(){const G=JSON.parse(JSON.stringify(F)),R=razem(G);G.nr=G.nr.trim();if(G.kor)G.typ='VAT';if(!['ZAL','ROZ'].includes(G.typ))G.zalw=[];if(G.odb)G.odb.id=String(G.odb.id||'').replace(/[^\d-]/g,'');G.nab.nip=G.nab.osoba?'':String(G.nab.nip).replace(/\D/g,'');G.mpp=G.kor?G.mpp===true:mppTrzeba(G,R)&&G.mpp!==false;return G}
+function ustawF(sc,v){const s=sc.split('.');let o=F;while(s.length>1)o=o[s.shift()];o[s[0]]=v}
+async function wyslijF(){
+  const G=gotowa(),B=sprawdz(G,ust); if(G.data>dzis())B.push('Data wystawienia nie może być z przyszłości.');
+  if(wys.some(w=>w.env===env()&&w.nr===G.nr&&['wyslana','przyjeta'].includes(w.st)))B.push('Faktura o tym numerze była już wysłana z tej aplikacji.');
+  if(B.length){await okno(`<h3>Do poprawienia</h3><ul>${B.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`,['Wróć do faktury']);return}
+  const xml=faXml(G,ust),D=faCzytaj(xml),R=razem(G);
+  const o=await okno(`<div class="papier">${faHtml(D,{podglad:true,test:env()==='test'})}</div><p><b>${env()==='test'?'To faktura testowa, bez mocy prawnej.':'Po wysłaniu faktura ma moc prawną i nie da się jej usunąć, można ją tylko skorygować.'}</b></p>`,[`Wyślij do KSeF: ${zl(R.brutto)} zł`,'Wróć i popraw']);
+  if(o.w!==0)return;
+  const c=await polacz(),rec={id:G.id,env:env(),st:'wyslana',nr:G.nr,data:G.data,nab:G.nab.nazwa.slice(0,120),brutto:R.brutto,kiedy:new Date().toISOString(),ses:'',ref:''};
+  await zapiszWys(rec); /* ślad przed wysyłką: gdy zerwie się połączenie, da się sprawdzić, czy faktura dotarła */
+  let r;
+  try{r=await c.wyslij(xml,async x=>{Object.assign(rec,x);await zapiszWys(rec)},null)}
+  catch(e){
+    if(e.status>=400&&e.status<500&&!rec.ref){rec.st='blad';rec.blad=e.message.slice(0,500);rec.F=G;await zapiszWys(rec);await okno(`<h3>Faktura nie została wysłana</h3><p>${esc(e.message)}</p>`,['Wróć do faktury']);return}
+    F=null;rys();throw new Error('Połączenie przerwane. Na liście wysłanych naciśnij „Sprawdź”, zanim wystawisz fakturę ponownie.');
+  }
+  await zapiszKl(G.nab,G.odb); await wynikF(rec,c,G);
+}
+async function wynikF(rec,c,G){
+  const w=await c.wynik(rec.ses,rec.ref);
+  if(w.ok){
+    zalKs=null;Object.assign(rec,{st:'przyjeta',ksef:w.nr});delete rec.F;delete rec.blad;await zapiszWys(rec);F=null;
+    for(const k of [...swieze])if(k.startsWith(env()+'|sprzedaz|'))swieze.delete(k);
+    let dysk='';toast('Zapisuję fakturę na Dysku…');try{for(let i=0;;i++){try{xmlCache[w.nr]=await c.faktura(w.nr);break}catch(e){if(i>=5||e.status===429)throw e;await spij(2000)}}await serwer('xml',{env:env(),pliki:[{nazwa:w.nr+'.xml',b64:b64(xmlCache[w.nr])}]})}catch(e){dysk='<p>Faktura jest w KSeF, ale nie zapisała się na Dysku. Zapiszesz ją później z listy faktur.</p>'}
+    if(xmlCache[w.nr])try{const D=faCzytaj(dec.decode(xmlCache[w.nr]));xmlZap(w.nr,xmlCache[w.nr]);dopisz(w.nr,D);await uczStan([[w.nr,D]])}catch(e){}
+    toast('');rys();const o=await okno(`<h3>Faktura przyjęta przez KSeF</h3><p>Numer <b>${esc(rec.nr)}</b><br><span class="mut">Numer KSeF: ${esc(w.nr)}</span></p>${dysk}`,['Pokaż fakturę','Wyślij e-mailem','Zamknij']);
+    if(o.w===0||o.w===1)await otworz(w.nr); if(o.w===1)await poczta();
+  }else if(w.blad){
+    Object.assign(rec,{st:'blad',blad:w.blad.slice(0,500)});if(G)rec.F=G;await zapiszWys(rec);if(!G)rys();
+    await okno(`<h3>KSeF odrzucił fakturę</h3><p>${esc(w.blad)}</p><p>Ta faktura nie została wystawiona. ${w.kod===440?'Zmień numer, bo taki numer już jest w KSeF.':'Popraw dane i wyślij ponownie.'}</p>`,['Rozumiem']);
+  }else{F=null;rys();toast('KSeF jeszcze sprawdza fakturę. Naciśnij „Sprawdź” na liście wysłanych za kilka minut.')}
+}
+async function sprawdzWys(id){
+  const rec=wys.find(w=>w.id===id),c=await polacz(); if(rec.ref)return wynikF(rec,c);
+  const A=(await c.api({path:'/invoices/query/metadata?pageOffset=0&pageSize=10&sortOrder=Desc',method:'POST',json:{subjectType:'Subject1',dateRange:{dateType:'Issue',from:zCzasem(rec.data),to:zCzasem(rec.data,1)},invoiceNumber:rec.nr}})).invoices.filter(x=>x.invoiceNumber===rec.nr);
+  if(A.length){Object.assign(rec,{st:'przyjeta',ksef:A[0].ksefNumber});await zapiszWys(rec);rys();return toast('Faktura jest w KSeF.')}
+  if(Date.now()-new Date(rec.kiedy)<15*60000)return toast('Tej faktury jeszcze nie ma w KSeF. Sprawdź ponownie po kwadransie od wysyłki.');
+  Object.assign(rec,{st:'blad',blad:'Faktura nie dotarła do KSeF. Możesz wystawić ją ponownie.'});await zapiszWys(rec);rys();
+}
+async function zapiszWys(r){await serwer('zapisz',{k:'wys:'+r.id,v:r});wys=wys.filter(w=>w.id!==r.id).concat({...r})}
+async function zapiszKl(n,odb){if(!n.nazwa)return;const o=kl.find(k=>n.nip?k.nip===n.nip:!k.nip&&k.nazwa===n.nazwa),r={...(o||{}),id:o?o.id:nowId(),nip:n.nip||'',nazwa:n.nazwa,adr1:n.adr1,adr2:n.adr2,osoba:!!n.osoba,odb:odb||null,email:n.email||(o&&o.email)||''};try{await serwer('zapisz',{k:'kl:'+r.id,v:r});kl=kl.filter(k=>k.id!==r.id).concat(r)}catch(e){}}
+const STAN={szkic:'szkic',wyslana:'w trakcie sprawdzania',przyjeta:'przyjęta',blad:'nie wysłano'};
+function vWyslane(){
+  const A=wys.filter(w=>w.env===env()).sort((a,b)=>b.kiedy.localeCompare(a.kiedy)); if(!A.length)return '<p class="pusto">Tu pojawią się szkice i faktury wysłane z tej aplikacji.</p>';
+  return `<h2 class="nag">Szkice i wysłane</h2>`+A.map(w=>`<div class="card"><div class="gl"><span><b>${esc(w.nab||'bez nabywcy')}</b><small>${dPl(w.data)} · ${esc(w.nr||'bez numeru')}</small></span><span class="kw">${zl(w.brutto)}<small>zł</small></span></div><span class="tag ${w.st}">${STAN[w.st]}</span>${w.blad?`<p class="zlet">${esc(w.blad)}</p>`:''}<div class="akcje">${w.st==='przyjeta'?`<button class="s" data-a="otworz" data-nr="${esc(w.ksef)}">Pokaż</button>${w.ref?`<button class="s" data-a="upo" data-id="${w.id}">Zapisz UPO</button>`:''}`:w.st==='wyslana'?`<button class="s" data-a="spr" data-id="${w.id}">Sprawdź</button>`:`${w.F?`<button class="s" data-a="edytuj" data-id="${w.id}">${w.st==='szkic'?'Otwórz':'Popraw'}</button>`:''}<button class="s" data-a="usWys" data-id="${w.id}">Usuń</button>`}</div></div>`).join('');
+}
+
+/* ---------- klienci ---------- */
+let kE=null,kO='',kSz='';
+const kZm=()=>!!kE&&JSON.stringify(kE)!==kO;
+const kAdres=k=>[k.adr1,k.adr2].filter(Boolean).join(', ');
+async function daneNip(nip){
+  const n=String(nip).replace(/\D/g,'');if(!nipOk(n))throw new Error('Wpisz poprawny NIP.');
+  const r=await serwer('nip',{nip:n});if(r.blad)throw new Error(r.blad);const [a,...z]=r.adres.split(',');
+  return {d:{nip:n,nazwa:r.nazwa,adr1:a.trim(),adr2:z.join(',').trim()},vat:'VAT: '+(r.vat||'brak danych')};
+}
+function vListaKl(){
+  const q=kSz.toLowerCase().trim(),A=kl.filter(k=>!q||[k.nazwa,k.nip,kAdres(k),k.email,k.tel,k.notatka].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.nazwa.localeCompare(b.nazwa,'pl'));
+  if(!A.length)return `<p class="pusto">${kl.length?'Nie ma takiego klienta.':'Nie masz jeszcze zapisanych klientów.'}</p>`;
+  return `<div class="card lista">${A.map(k=>`<button class="poz" data-a="klient" data-id="${esc(k.id)}"><span><b>${esc(k.nazwa)}</b><small>${k.nip?'NIP '+esc(k.nip):k.osoba?'osoba prywatna':'bez NIP'}${kAdres(k)?' · '+esc(kAdres(k)):''}</small>${k.email||k.tel?`<small>${[k.email,k.tel].filter(Boolean).map(esc).join(' · ')}</small>`:''}</span></button>`).join('')}</div>`;
+}
+function vKlienci(){
+  if(!kE)return `<div class="card"><h2>Klienci${kl.length?` (${kl.length})`:''}</h2><div class="akcje" style="margin-top:0"><button class="p" data-a="nowyKl">Dodaj klienta</button><button class="s" data-a="klZfaktur">Wczytaj z wystawionych faktur</button></div>${kl.length?`<input type="search" id="k-szukaj" style="margin-top:12px" placeholder="Szukaj: nazwa, NIP, adres" aria-label="Szukaj klienta" value="${esc(kSz)}">`:''}</div><div id="lkl">${vListaKl()}</div>`;
+  const p=(k,l,x='')=>`<div><label for="k-${k}">${l}</label><input id="k-${k}" data-k="${k}" value="${esc(kE[k]||'')}" ${x}></div>`,jest=kl.some(k=>k.id===kE.id);
+  return `<div class="pasek"><button class="s" data-a="zamKl">← Wróć</button></div><div class="card"><h2>${jest?'Dane klienta':'Nowy klient'}</h2>
+    <label class="chk"><input type="checkbox" data-k="osoba" ${kE.osoba?'checked':''}> Osoba prywatna (bez NIP)</label>
+    ${kE.osoba?'':`<div class="zprz">${p('nip','NIP','inputmode="numeric"')}<button class="s" data-a="nipKl">Pobierz dane</button></div>`}
+    ${p('nazwa',kE.osoba?'Imię i nazwisko':'Nazwa')}<div class="row">${p('adr1','Ulica i numer')}${p('adr2','Kod i miejscowość')}</div><div class="row">${p('email','E-mail do wysyłki faktur','type="email" multiple')}${p('tel','Telefon','type="tel"')}</div>${p('notatka','Notatka dla Ciebie')}<p class="mut">E-mail, telefon i notatka nie trafiają na fakturę.</p>
+    <div class="akcje"><button class="p" data-a="zapKl">Zapisz</button>${jest?`<button class="s" data-a="fakKl">Wystaw fakturę</button><button class="s" data-a="usKl" data-id="${esc(kE.id)}">Usuń</button>`:''}</div></div>`;
+}
+function otwKl(k){kE={id:nowId(),nip:'',nazwa:'',adr1:'',adr2:'',osoba:false,odb:null,email:'',tel:'',notatka:'',...JSON.parse(JSON.stringify(k||{}))};kO=JSON.stringify(kE);rys();scrollTo(0,0)}
+async function zapKl(){
+  const k={...kE};for(const p of ['nazwa','adr1','adr2','email','tel','notatka'])k[p]=String(k[p]||'').trim(); k.nip=k.osoba?'':String(k.nip).replace(/\D/g,'');
+  if(!k.osoba&&!nipOk(k.nip))throw new Error('Wpisz poprawny NIP albo zaznacz osobę prywatną.'); if(!k.nazwa)throw new Error(k.osoba?'Wpisz imię i nazwisko.':'Wpisz nazwę.');
+  if(k.email&&!mailOk(k.email))throw new Error('Sprawdź adres e-mail.');
+  if(kl.some(x=>x.id!==k.id&&(k.nip?x.nip===k.nip:!x.nip&&x.nazwa.toLowerCase()===k.nazwa.toLowerCase())))throw new Error('Ten klient jest już zapisany.');
+  await serwer('zapisz',{k:'kl:'+k.id,v:k});kl=kl.filter(x=>x.id!==k.id).concat(k);kE=k;kO=JSON.stringify(k);
+}
+async function zamKl(){
+  if(kZm()){const o=await okno('<h3>Zapisać zmiany?</h3><p>Dane klienta zostały zmienione.</p>',['Zapisz','Nie zapisuj','Wróć do klienta']);if(o.w!==0&&o.w!==1)return;if(o.w===0)await zapKl()}
+  kE=null;zamien=true;rys();
+}
+/* klienci z faktur wystawionych w ostatnim roku; adres jest tylko w treści faktury, więc czytamy najnowszą fakturę każdego klienta */
+async function klZfaktur(){
+  toast('Pobieram listę wystawionych faktur…');const t=dzis(),A=await pobierzListe('sprzedaz',plusDni(t,-365),t,'Issue'),M=new Map();
+  for(const x of A){const i=x.buyer.identifier&&x.buyer.identifier.value||'',n=String(x.buyer.name||'').trim(),k=i||n.toLowerCase()||x.ksefNumber;
+    if(!M.has(k)&&!kl.some(q=>i?q.nip===i:!q.nip&&q.nazwa.trim().toLowerCase()===n.toLowerCase()))M.set(k,x.ksefNumber)}
+  const N=[...M.values()].slice(0,40);let ile=0,zle=0;
+  for(const nr of N){toast(`Czytam klientów ${ile+zle+1}/${N.length}…`);
+    let D;try{D=faCzytaj(dec.decode(await xmlDaj(nr)))}catch(e){if(e.status===429){zle=N.length-ile;break}zle++;continue}
+    const n=nabZ(D);if(!n.nazwa||klientZ(D)){zle+=n.nazwa?0:1;continue}
+    const k={id:nowId(),...n,email:n.email||'',odb:odbZ(D),tel:D.nab.tel||'',notatka:''};await serwer('zapisz',{k:'kl:'+k.id,v:k});kl=kl.concat(k);ile++}
+  rys();const r=M.size-N.length+zle;toast(!M.size?A.length?'Wszyscy klienci z ostatniego roku są już zapisani.':'Brak wystawionych faktur z ostatniego roku.':`Dodano klientów: ${ile}.${r?` Nie wczytano: ${r}, naciśnij jeszcze raz później.`:''}`);
+}
+
+/* ---------- ustawienia ---------- */
+let metoda='';
+function vUst(){
+  const u=ust,s=sekretInfo,m=metoda||(s?s.typ:'token'),p=(k,l,x='')=>`<div><label for="u-${k}">${l}</label><input id="u-${k}" data-u="${k}" value="${esc(u[k]||'')}" ${x}></div>`;
+  return `<div class="card"><h2>Logowanie do KSeF</h2>${p('nip','NIP Twojej firmy','inputmode="numeric"')}
+    <p>${s?`<span class="tag przyjeta">zapisany ${s.typ==='token'?'token':'certyfikat'}</span>${s.waznosc?` <span class="mut">ważny do ${dPl(s.waznosc)}</span>`:''} <button class="s" data-a="usSekret">Usuń z aplikacji</button>`:'<span class="tag blad">brak danych logowania</span>'}</p>
+    <div class="seg"><button data-a="metoda" data-v="token" class="${m==='token'?'on':''}">Token</button><button data-a="metoda" data-v="cert" class="${m==='cert'?'on':''}">Certyfikat</button></div>
+    ${m==='token'?'<label for="u-token">Token z KSeF</label><input id="u-token" type="password" autocomplete="off" placeholder="wklej token"><p class="mut">Token utworzysz w Aplikacji Podatnika KSeF, w menu „Tokeny”. Zaznacz uprawnienia do przeglądania i do wystawiania faktur.</p>'
+    :'<label for="u-crt">Plik certyfikatu (.crt)</label><input id="u-crt" type="file" accept=".crt,.cer,.pem,.der"><label for="u-key">Plik klucza (.key)</label><input id="u-key" type="file" accept=".key,.pem"><label for="u-has">Hasło klucza</label><input id="u-has" type="password" autocomplete="off"><label class="chk"><input type="checkbox" id="u-pam" checked> Zapamiętaj hasło (inaczej zapytam przy każdym otwarciu)</label><p class="mut">Certyfikat utworzysz w Aplikacji Podatnika KSeF, w menu „Certyfikaty”. Wybierz typ do uwierzytelnienia.</p>'}
+    <div class="akcje"><button class="p" data-a="zapSekret">Zapisz i sprawdź połączenie</button></div></div>
+  <div class="card"><h2>Dane na fakturze</h2><div class="akcje" style="margin-top:0"><button class="s" data-a="zOst">Wczytaj z mojej ostatniej faktury w KSeF</button></div>${p('firma','Nazwa firmy')}<div class="row">${p('adr1','Ulica i numer')}${p('adr2','Kod i miejscowość')}${p('email','E-mail','type="email"')}${p('tel','Telefon')}</div><div class="row">${p('rach','Numer rachunku')}${p('bank','Nazwa banku')}</div>
+    <div class="row">${p('miejsce','Miejsce wystawienia')}${p('dni','Termin płatności (dni)','inputmode="numeric" placeholder="14"')}<div><label for="u-vat">Najczęstsza stawka VAT</label><select id="u-vat" data-u="vat">${Object.entries(STAWKI).map(([k,x])=>`<option value="${k}"${(u.vat||'23')===k?' selected':''}>${x[0]}</option>`).join('')}</select></div></div>
+    <div class="row">${p('wzor','Wzór numeru faktury','placeholder="{nr2}/{mm}/{rrrr}"')}${p('wzorKor','Wzór numeru korekty','placeholder="KOR/{nr}/{mm}/{rrrr}"')}</div><p class="mut">{nr} to kolejny numer, {nr2} to samo z zerem na początku, {mm} miesiąc, {rrrr} rok.</p>${p('stopka','Stały dopisek na fakturze')}<label class="chk"><input type="checkbox" data-u="kasowa" ${u.kasowa?'checked':''}> Rozliczam VAT metodą kasową</label></div>
+  <div class="card"><h2>Tryb pracy</h2><label for="u-env">KSeF</label><select id="u-env" data-u="env"><option value="prod">prawdziwy</option><option value="test"${env()==='test'?' selected':''}>testowy (faktury bez mocy prawnej)</option></select><p class="mut">Testowy KSeF jest wspólny dla wszystkich i wymaga osobnego tokena. Nie wpisuj tam prawdziwych danych.</p>
+    <label for="u-motyw">Wygląd</label><select id="u-motyw" data-u="motyw">${[['','jak w telefonie'],['jasny','jasny'],['nocny','nocny']].map(([k,l])=>`<option value="${k}"${(u.motyw||'')===k?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="card"><h2>Blokada aplikacji</h2><div id="c-blok">${vBlok()}</div></div>
+  <div class="card"><h2>Aktualizacja</h2><p>Masz wersję ${WERSJA}.</p><div id="c-akt">${vAkt()||'<div class="akcje"><button class="s" data-a="sprawdzAkt">Aktualizuj do najnowszej wersji</button></div>'}</div></div>
+  <p class="mut" style="text-align:center">Faktury KSeF, wersja ${WERSJA}</p>`;
+}
+const zapUst=()=>serwer('zapisz',{k:'ust',v:ust});
+async function zapSekret(){
+  ust.nip=$('#u-nip').value.replace(/\D/g,''); if(!nipOk(ust.nip))throw new Error('Wpisz poprawny NIP firmy.'); await zapUst();
+  const m=metoda||(sekretInfo?sekretInfo.typ:'token');let s;
+  if(m==='token'){const t=$('#u-token').value.trim();if(t)s={typ:'token',token:t};else if(!sekretInfo||sekretInfo.typ!=='token')throw new Error('Wklej token z KSeF.')}
+  else{const a=$('#u-crt').files[0],b=$('#u-key').files[0],h=$('#u-has').value;
+    if(a&&b){const c=certCzytaj(new Uint8Array(await a.arrayBuffer())),k=await b.text();if(c.do<new Date())throw new Error('Ten certyfikat stracił ważność '+dPl(iso(c.do))+'.');await kluczPodpisu(c,await kluczPkcs8(k,h));s={typ:'cert',cert:'-----BEGIN CERTIFICATE-----\n'+b64(c.u)+'\n-----END CERTIFICATE-----',klucz:k,haslo:$('#u-pam').checked?h:'',waznosc:iso(c.do)};haslo=h}
+    else if(!sekretInfo||sekretInfo.typ!=='cert')throw new Error('Wybierz oba pliki: certyfikat i klucz.')}
+  rozlacz();
+  if(s){const t=ksef(q=>serwer('http',q),env(),ust.nip,{...s,haslo:s.haslo||haslo},toast);await t.zaloguj();await serwer('zapiszSekret',s);sekretInfo={typ:s.typ,zHaslem:s.typ==='cert'&&!s.haslo,waznosc:s.waznosc||''};K=t}else await polacz();
+  rys(); let d='';if(!ust.firma){try{d=await zOst(true)}catch(e){}if(!d)d=' Uzupełnij poniżej dane swojej firmy.'}
+  toast('Połączenie z KSeF działa.'+d);
+}
+async function zOst(cicho){
+  const c=await polacz(),t=dzis(); let A=[];for(const [a,b] of [[plusDni(t,-88),t],[plusDni(t,-177),plusDni(t,-89)]]){A=await pobierzListe('sprzedaz',a,b,'Issue');if(A.length)break}
+  A=A.filter(x=>x.invoiceType==='Vat'); if(!A.length){if(!cicho)toast('Brak Twoich faktur w KSeF z ostatnich 6 miesięcy. Wpisz dane ręcznie.');return}
+  const D=faCzytaj(dec.decode(await c.faktura(A[0].ksefNumber)));
+  Object.assign(ust,{firma:D.sp.nazwa,adr1:D.sp.adr1,adr2:D.sp.adr2,email:D.sp.email||ust.email||'',tel:D.sp.tel||ust.tel||'',rach:D.rach||ust.rach||'',bank:D.bank||ust.bank||'',miejsce:D.miejsce||ust.miejsce||'',wzor:ust.wzor||szablonNr(D.nr)});
+  await zapUst();rys();const t2=` Wczytano dane z faktury ${D.nr}, sprawdź je.`;if(cicho)return t2;toast(t2.trim());
+}
+
+/* ---------- ekran i zdarzenia ---------- */
+const noc=()=>ust.motyw?ust.motyw==='nocny':matchMedia('(prefers-color-scheme:dark)').matches;
+function motyw(){
+  document.documentElement.dataset.motyw=ust.motyw||'';const b=$('#motyw'),n=noc();
+  b.setAttribute('aria-label',n?'Włącz tryb dzienny':'Włącz tryb nocny');b.title=n?'Tryb dzienny':'Tryb nocny';
+  b.innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${n?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'}</svg>`;
+  const s=$('#u-motyw');if(s)s.value=ust.motyw||'';
+}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',motyw);
+$('#motyw').onclick=()=>{ust.motyw=noc()?'jasny':'nocny';motyw();if(wczytane)zapUst().catch(e=>toast(e.message,true))};
+let wczytane=false;
+function rys(){
+  motyw();
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('#test').hidden=env()!=='test';
+  $('main').innerHTML=pw?vPodglad():tab==='faktury'?vFaktury():tab==='wystaw'?vWystaw():tab==='klienci'?vKlienci():vUst(); licz(); slad(); hist();
+}
+/* ---------- cofanie zmian i kopia robocza faktury ---------- */
+let cof=[],ost='',ostId='',robJest=false,robKol=Promise.resolve(),robT;
+function slad(odNowa){
+  const s=F?JSON.stringify(F):'';
+  if(!F||F.id!==ostId||odNowa){cof=[];ostId=F?F.id:''}
+  else if(s!==ost){cof.push(ost);if(cof.length>60)cof.shift();planRob()}
+  ost=s; const b=$('#cofnij');if(b)b.disabled=!cof.length;
+  if(!F){clearTimeout(robT);if(robJest){robJest=false;robKol=robKol.then(()=>serwer('usun',{k:'rob'})).catch(()=>{})}}
+}
+function planRob(){clearTimeout(robT);robT=setTimeout(zapRob,3000)}
+function zapRob(){
+  clearTimeout(robT); if(!F)return; robJest=true; const id=F.id,v={env:env(),F:JSON.parse(JSON.stringify(F))};
+  robKol=robKol.then(()=>F&&F.id===id?serwer('zapisz',{k:'rob',v}):null).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&(cof.length||JSON.stringify(F)!==ost))zapRob()});
+/* ---------- przycisk Wstecz w telefonie i przeglądarce ---------- */
+let ekr=null,zHist=false,zamien=false,ostPw=null,skrol=0;
+function hist(){
+  const n=pw?'f:'+pw.nr:tab==='klienci'&&kE?'klient':tab,H=m=>{try{google.script.history[m]({e:n},{},'')}catch(e){}}; if(pw)ostPw=pw;
+  if(ekr===null||zamien)H('replace');else if(n!==ekr&&!zHist)H('push');
+  ekr=n;zamien=false;
+}
+function wstecz(e){
+  const s=(e&&e.state&&e.state.e)||'faktury',d=$('#okno'),zP=!!pw; if(d.open&&d.oncancel)d.oncancel({preventDefault(){}});
+  if(!pw&&tab==='klienci'&&kZm()){try{google.script.history.push({e:'klient'},{},'')}catch(x){}rob(zamKl);return}
+  if(s.startsWith('f:')&&ostPw&&'f:'+ostPw.nr===s)pw=ostPw;else{pw=null;if(tab==='klienci')kE=null;tab=s==='klient'?'klienci':['wystaw','klienci','ustawienia'].includes(s)?s:'faktury'}
+  zHist=true;rys();zHist=false;scrollTo(0,zP&&!pw?skrol:0);
+}
+const AK={
+  strona:b=>{L.strona=b.dataset.v;L.szukaj='';rys()}, metoda:b=>{metoda=b.dataset.v;rys()},
+  mies:b=>{const [y,m]=L.mies.split('-').map(Number);L.mies=iso(new Date(y,m-1+ +b.dataset.v,1)).slice(0,7);rys()},
+  wlasny:()=>{if(!L.wlasny)[L.od,L.do]=okres();L.wlasny=!L.wlasny;rys()},
+  lista:()=>rob(async()=>{const [od,d]=sprOkres();await pobierzListe(L.strona,od,d,L.typ,true);zapamietaj(klucz(L.strona,od,d,L.typ));toast('');rys()}),
+  naDysk:()=>rob(naDysk), csv:()=>rob(csv), otworz:b=>rob(()=>otworz(b.dataset.nr)), wroc:()=>{pw=null;zamien=true;rys();scrollTo(0,skrol)},
+  pl:b=>{L.pl=b.dataset.v;const y=scrollY;rys();scrollTo(0,y)}, czytajPl:()=>rob(czytajPl), mail:()=>rob(poczta), zaplata:()=>rob(zaplata), zaplac:()=>rob(zaplac), kop:b=>kopiuj(b.dataset.v,b),
+  zap:b=>{const nr=b.dataset.nr,z=(fs[nr]||{}).z;ustStan(nr,{z:z?'':dzis(),u:1}).then(()=>toast(z?'Faktura jest znowu niezapłacona.':'Oznaczono jako zapłaconą dzisiaj.')).catch(e=>toast(e.message,true))},
+  cofnij:()=>{slad();if(!cof.length)return;const s=cof.pop(),y=scrollY;F=JSON.parse(s);ost=s;rys();scrollTo(0,y);planRob();toast('Cofnięto ostatnią zmianę.')},
+  pdf:()=>rob(async()=>{toast('Tworzę PDF…');const r=await serwer('pdf',{env:env(),nazwa:nazwaPliku(pw.D,pw.wl)+'.pdf',html:pw.html});$('#pw-info').innerHTML=`PDF zapisany na Dysku. <a href="${esc(r.url)}" target="_blank">Otwórz PDF</a>`;toast('PDF gotowy.')}),
+  xml1:()=>rob(async()=>{const N=await serwer('nazwy',{env:env()}),n=pw.nr+'.xml',l=`<a href="${esc(N.folder)}" target="_blank">Otwórz folder</a>`;if(!N.nazwy.includes(n))await serwer('xml',{env:env(),pliki:[{nazwa:n,b64:b64(pw.u)}]});$('#pw-info').innerHTML='XML jest na Dysku. '+l}),
+  podobna:()=>rob(()=>nowa({nab:nabZ(pw.D),odb:odbZ(pw.D),poz:zD(pw.D),zwol:pw.D.zwol})), korekta:()=>rob(async()=>korekta()),
+  nowa:()=>rob(()=>nowa()), dodPoz:()=>{const o=F.poz[F.poz.length-1];F.poz.push({...nowaPoz(),...(o?{vat:o.vat,jm:o.jm}:{})});rys()}, usPoz:b=>{F.poz.splice(+b.dataset.i,1);if(!F.poz.length)F.poz.push(nowaPoz());rys()},
+  typ:b=>{F.typ=b.dataset.v;rys()}, szukZal:()=>rob(szukajZal), dodZal:()=>{F.zalw.push({reczna:true,on:true,nr:'',kwota:'',vat:(F.poz[0]||{}).vat||'23'});rys()}, usZal:b=>{F.zalw.splice(+b.dataset.i,1);rys()}, zUmowy:b=>rob(()=>zUmowy(b.dataset.v)),
+  korZero:()=>{F.poz.forEach(p=>p.il='0');rys()}, sprawdz:()=>rob(wyslijF),
+  szkic:()=>rob(zapSzkic),
+  porzuc:async()=>{slad();if(!cof.length&&!robJest){F=null;rys();return}const o=await okno('<h3>Zamknąć fakturę?</h3><p>Masz niezapisane zmiany.</p>',['Zapisz szkic','Zamknij bez zapisania','Wróć do faktury']);if(o.w===0)rob(zapSzkic);else if(o.w===1){F=null;rys()}},
+  edytuj:b=>{F={typ:'VAT',zalKw:'',zalw:[],odb:null,...JSON.parse(JSON.stringify(wys.find(w=>w.id===b.dataset.id).F))};rys();scrollTo(0,0)}, spr:b=>rob(()=>sprawdzWys(b.dataset.id)),
+  usWys:b=>rob(async()=>{const o=await okno('<h3>Usunąć ten wpis?</h3><p>Tego nie da się cofnąć. W KSeF nic się nie zmieni.</p>',['Usuń','Zostaw']);if(o.w!==0)return;await serwer('usun',{k:'wys:'+b.dataset.id});wys=wys.filter(w=>w.id!==b.dataset.id);rys()}), usKl:b=>rob(async()=>{const o=await okno('<h3>Usunąć zapisanego klienta?</h3><p>Wystawione faktury zostaną bez zmian.</p>',['Usuń','Zostaw']);if(o.w!==0)return;await serwer('usun',{k:'kl:'+b.dataset.id});kl=kl.filter(w=>w.id!==b.dataset.id);kE=null;zamien=true;rys();toast('Klient usunięty.')}),
+  klient:b=>otwKl(kl.find(k=>k.id===b.dataset.id)), nowyKl:()=>otwKl(), zamKl:()=>rob(zamKl), klZfaktur:()=>rob(klZfaktur),
+  zapKl:()=>rob(async()=>{await zapKl();kE=null;zamien=true;rys();toast('Klient zapisany.')}),
+  nipKl:()=>rob(async()=>{const r=await daneNip(kE.nip);Object.assign(kE,r.d);rys();toast(r.vat)}),
+  fakKl:()=>rob(async()=>{if(kZm())await zapKl();const k=kE;await nowa({nab:{nip:k.nip,nazwa:k.nazwa,adr1:k.adr1,adr2:k.adr2,email:'',osoba:!!k.osoba},odb:k.odb?{...k.odb}:null});kE=null}),
+  upo:b=>rob(async()=>{const w=wys.find(x=>x.id===b.dataset.id),c=await polacz(),u=await c.upo(w.ses,w.ref);const r=await serwer('csv',{nazwa:'UPO '+w.nr.replace(/\//g,'-')+'.xml',tekst:dec.decode(u).replace(/^\ufeff/,''),xml:true});await okno(`<h3>UPO zapisane</h3><p><a href="${esc(r.url)}" target="_blank">Otwórz plik na Dysku</a></p>`,['Zamknij'])}),
+  poNip:()=>rob(async()=>{const r=await daneNip(F.nab.nip);Object.assign(F.nab,r.d);rys();toast(r.vat)}),
+  ustawKod:()=>rob(ustawKod), wlaczOdcisk:()=>rob(wlaczOdcisk), zamknij:()=>zamknij(),
+  bezOdcisku:()=>rob(async()=>{if(bio.id)await serwer('blokada',{co:'bezUrz',id:bio.id});doStart({co:'zapomnij'});bio.jest=false;rys();toast('Odcisk palca wyłączony na tym urządzeniu.')}),
+  bezKodu:()=>rob(async()=>{const r=await pytajKod('Wyłącz blokadę',true,false);if(!r)return;blokada=false;ses='';bio.jest=false;doStart({co:'zapomnij'});rys();toast('Blokada wyłączona.')}),
+  sprawdzAkt:()=>rob(async()=>{await sprawdzAkt();if(akt.wersja&&!akt.wklej)await aktualizuj()}), aktualizuj:()=>rob(aktualizuj),
+  zapSekret:()=>rob(zapSekret), zOst:()=>rob(()=>zOst()),
+  usSekret:()=>rob(async()=>{const o=await okno('<h3>Usunąć dane logowania?</h3><p>Token lub certyfikat zniknie z aplikacji. W KSeF pozostanie ważny, dopóki go tam nie unieważnisz.</p>',['Usuń','Zostaw']);if(o.w===0){await serwer('usun',{k:'sekret'});sekretInfo=null;haslo='';rozlacz();rys()}})
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.t){tab=b.dataset.t;pw=null;rys();scrollTo(0,0)} else if(AK[b.dataset.a])AK[b.dataset.a](b);
+});
+document.addEventListener('input',e=>{
+  const t=e.target; if(t.id==='l-szukaj'){L.szukaj=t.value;$('#lista').innerHTML=vLista(widoczne());return}
+  if(t.id==='k-szukaj'){kSz=t.value;$('#lkl').innerHTML=vListaKl();return}
+  if(t.dataset.k&&kE&&t.type!=='checkbox'){kE[t.dataset.k]=t.value;return}
+  if(t.dataset.f&&F&&t.type!=='checkbox'){ustawF(t.dataset.f,t.value);licz();planRob()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if('konto' in t.dataset){kontoI=+t.value;$('#p-dane').innerHTML=vZaplac();biala();return}
+  if(t.dataset.l){L[t.dataset.l]=t.value;rys()}
+  else if(t.dataset.k&&kE){kE[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;if(t.type==='checkbox')rys()}
+  else if(t.dataset.a==='wybKl'){const k=kl.find(x=>x.id===t.value);if(k){F.nab={nip:k.nip,nazwa:k.nazwa,adr1:k.adr1,adr2:k.adr2,email:'',osoba:!!k.osoba};F.odb=k.odb?{...k.odb}:null;rys()}}
+  else if(t.dataset.f&&F){
+    if(t.dataset.f==='odbJest'){F.odb=t.checked?{rola:'8',id:'',nazwa:'',adr1:'',adr2:''}:null;rys()}
+    else if(t.type==='checkbox'){ustawF(t.dataset.f,t.checked);if(t.dataset.f==='zapl'&&t.checked)F.datZap=F.datZap||dzis();if(t.dataset.f==='mpp'||t.dataset.f.startsWith('zalw'))licz();else rys()}
+    else if(['forma','odb.rola'].includes(t.dataset.f))rys();
+    else if(t.dataset.f==='data'&&F.data&&sekretInfo)rob(async()=>{const n=await dajNumer(F.data,!!F.kor);F.nr=n.nr;toast('');rys()});
+    slad();
+  }
+  else if(t.dataset.u){
+    const k=t.dataset.u;ust[k]=t.type==='checkbox'?t.checked:k==='nip'?t.value.replace(/\D/g,''):t.value.trim();
+    if(k==='env'||k==='nip')rozlacz();
+    zapUst().then(()=>{if(['env','motyw'].includes(k))rys();toast('Zapisano.')}).catch(x=>toast(x.message,true));
+  }
+});
+/* aplikację wolno otworzyć tylko u Google albo na własnej stronie startowej */
+const START='https://dachdekerleszno.github.io';
+const przodkowie=[...(location.ancestorOrigins||[])];
+const obcaStrona=()=>przodkowie.some(o=>o!==START&&o!=='https://script.google.com'&&!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(o));
+(async()=>{
+  if(obcaStrona()){document.body.textContent='Ta strona nie może wyświetlać aplikacji Faktury KSeF.';return}
+  if(przodkowie.includes(START))try{window.top.postMessage('faktury-ksef:gotowe',START)}catch(e){}
+  const st=wolaj('start',{wersja:WERSJA}).then(s=>{blokada=s.blokada;if(!s.blokada)doStart({co:'zapomnij'});return s}).catch(()=>({}));doStart({co:'pytaj'});
+  try{const d=await serwer('wczytaj');const s0=await st;ust=d.ust;sekretInfo=d.sekret;wys=d.wys;kl=d.kl;fs=d.stan||{};pam=d.listy||{};wczytane=true;zPam();
+    if(d.rob){const w=wys.find(x=>x.id===d.rob.F.id);if(w&&['wyslana','przyjeta'].includes(w.st))serwer('usun',{k:'rob'}).catch(()=>{});else if(d.rob.env===env()){F=d.rob.F;robJest=true;tab='wystaw'}}
+    if(!sekretInfo||!ust.nip)tab='ustawienia';
+    try{google.script.history.setChangeHandler(wstecz)}catch(e){}
+    rys();if(F)toast('Przywrócono niedokończoną fakturę.');if(s0.wycofano)toast(`Wersja ${s0.wycofano} nie uruchomiła się, działa poprzednia.`,true);
+    sprawdzAkt(true).catch(()=>{});odswiezSam()}
+  catch(e){$('main').innerHTML=`<p class="pusto">Nie udało się wczytać aplikacji: ${esc(e.message)}</p>`}
+})();
+
+</script></body></html>

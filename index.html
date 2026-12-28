@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Faktury KSeF</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0f1417"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-192.png">
+<meta name="theme-color" content="#1a222b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-v2-192.png"><link rel="apple-touch-icon" href="ikona-v2-192.png">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;height:100%;background:#0f1417;color:#e6ecef;font:17px/1.5 system-ui,Roboto,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:#1a222b;color:#e6ecef;font:17px/1.5 system-ui,Roboto,sans-serif;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-main{position:fixed;inset:0;overflow:auto;background:#0f1417;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+main{position:fixed;inset:0;overflow:auto;background:#1a222b;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
 main>*{max-width:420px;margin:0}img{border-radius:22px}h1{font-size:24px}
-.p{width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:12px;background:#3fbf9f;color:#0f1417;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-.s{background:none;border:1px solid #2a353c;color:#e6ecef}input{width:100%;min-height:50px;padding:10px 14px;border:1px solid #2a353c;border-radius:12px;background:#182025;color:inherit;font:16px system-ui}
+.p{width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:12px;background:#d5303a;color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.s{background:none;border:1px solid #475563;color:#e6ecef}input{width:100%;min-height:50px;padding:10px 14px;border:1px solid #475563;border-radius:12px;background:#10161c;color:inherit;font:16px system-ui}
 #pomoc,#adres{display:flex;flex-direction:column;gap:12px;width:100%}
 </style></head><body>
-<main id="ekran"><img src="ikona-192.png" width="96" height="96" alt=""><h1>Faktury KSeF</h1><p id="stan" role="status">Otwieram…</p>
+<main id="ekran"><img src="ikona-v2-192.png" width="96" height="96" alt=""><h1>Faktury KSeF</h1><p id="stan" role="status">Otwieram…</p>
 <form id="adres" hidden><label for="link">Wklej link do aplikacji (zaczyna się od script.google.com)</label><input id="link" type="url" autocomplete="off"><button class="p">Zapisz i otwórz</button></form>
 <div id="pomoc" hidden><a class="p" href="https://accounts.google.com/" target="_blank" rel="noopener">Zaloguj się do Google</a><button class="p s" id="znowu">Spróbuj ponownie</button><a class="p s" id="wprost" target="_blank" rel="noopener">Otwórz w Chrome</a><button class="p s" id="zmien">Zmień link aplikacji</button></div>
 </main>

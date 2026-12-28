@@ -1,1 +1,1 @@
-{"wersja": "1.8.4", "serwer": 1, "sha256": "3a0c2362dd221d8f332122631f1282ff40899c2b46c9c159d685c4948db1cc2e", "opis": "„Zamknij i wyloguj” zamyka całą aplikację. Zapis faktur zakupowych i wystawionych do „Kosztów budów”. Pobieranie wielu faktur naraz w PDF."}
+{"wersja": "1.8.5", "serwer": 1, "sha256": "0e89892f3203ec01e2e180180f8f43e9680d6283d217d11d4a043f3737c1f7ff", "opis": "Lista faktur pobiera się sama, górna część ekranu jest niższa."}

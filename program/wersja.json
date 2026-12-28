@@ -1,1 +1,1 @@
-{"wersja": "1.8.1", "serwer": 1, "sha256": "de1a0e626c56c5934853602b07d4f58f1437f657dab571e750f315333564dd34", "opis": "Faktury zakupowe i wystawione zapisują się do „Kosztów budów” jednym przyciskiem."}
+{"wersja": "1.8.2", "serwer": 1, "sha256": "d0a14ff35ff028a9f3371425bafdba9a26f5df795b3b0555274489b77af0f573", "opis": "Zapis faktur zakupowych i wystawionych do „Kosztów budów” jednym przyciskiem. Pobieranie wielu faktur naraz w PDF."}

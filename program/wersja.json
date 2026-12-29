@@ -1,1 +1,1 @@
-{"wersja": "1.9.2", "serwer": 1, "sha256": "a4fb10a9255144232889249d2ef403ec962143dc34c0be06139434cb97a77810", "opis": "Księgowość: delegacje doliczane do kosztów, z kontrolą dni i dat. Zakładka Księgowość czyta je z PDF."}
+{"wersja": "1.10.0", "serwer": 1, "sha256": "9415a3dd5a74d1497a067e16f582ab4eff78c10571d45f42cd6698162224e994", "opis": "Faktury papierowe i paragony ze zdjęciem, tabela zgodności z biurem miesiąc po miesiącu, dane od biura same z poczty."}

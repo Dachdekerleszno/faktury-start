@@ -20,7 +20,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .akcje{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--tx);cursor:pointer}.seg button.on{background:var(--gr);color:#fff;font-weight:600}
 .kst{overflow-x:auto}.kst table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.kst th{font-size:12px;font-weight:400;color:var(--mut)}.kst th,.kst td{text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}.kst td:first-child{text-align:left;padding-left:0;white-space:normal}.kst .r td{font-weight:700}.kst .traf{font-weight:700;color:var(--ok)}
-.ksp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}.ksp:last-child{border:0}.ksp>span{min-width:0;overflow-wrap:anywhere}.ksp>b{white-space:nowrap;font-variant-numeric:tabular-nums}.ksn{display:flex;justify-content:space-between;padding:12px 14px;background:var(--pole);border-bottom:1px solid var(--bd);border-radius:14px 14px 0 0}.ksm>summary{justify-content:space-between;color:var(--tx)}.ksm>summary b{text-align:right;font-variant-numeric:tabular-nums}.ksm h4{margin:14px 0 0;font-size:14px}.card>h3{margin:0 0 6px;font-size:17px}.ksh{margin:12px 4px 6px}.opisk{margin:0 4px 12px}.seg4 button{font-size:15px;padding:0 2px}.ile{display:inline-block;min-width:20px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;padding:1px 5px}@media(max-width:380px){nav button{font-size:11.5px;padding-left:1px;padding-right:1px}.seg4 button{font-size:13.5px}.kst table{font-size:13px}.kst th,.kst td{padding-left:5px}}
+.ksp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}.ksp:last-child{border:0}.ksp>span{min-width:0;overflow-wrap:anywhere}.ksp>b{white-space:nowrap;font-variant-numeric:tabular-nums}.ksn{display:flex;justify-content:space-between;padding:12px 14px;background:var(--pole);border-bottom:1px solid var(--bd);border-radius:14px 14px 0 0}.ksm>summary{justify-content:space-between;color:var(--tx)}.ksm>summary b{text-align:right;font-variant-numeric:tabular-nums}.ksm h4{margin:14px 0 0;font-size:14px}.card>h3{margin:0 0 6px;font-size:17px}.ksh{margin:12px 4px 6px}.kpw{display:none}#okno:has(#kp-v option[value="x"]:checked) .kpw{display:block}#okno:has(#kp-r option[value="s"]:checked) .kpk{display:none}.opisk{margin:0 4px 12px}.seg4 button{font-size:15px;padding:0 2px}.ile{display:inline-block;min-width:20px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;padding:1px 5px}@media(max-width:380px){nav button{font-size:11.5px;padding-left:1px;padding-right:1px}.seg4 button{font-size:13.5px}.kst table{font-size:13px}.kst th,.kst td{padding-left:5px}}
 .sroda{text-align:center;line-height:1.25}.mies button.stanl,button.stanl{display:block;min-width:0;margin:0 auto;border:0;background:none;color:var(--mut);font-size:13px;padding:4px 14px;min-height:30px;cursor:pointer}.okr{margin:2px 0 -8px}.card .okr summary{font-size:13px;font-weight:400;color:var(--mut);min-height:34px}.akcje4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.akcje4 button{padding:6px 8px;font-size:15px;line-height:1.2}#dysk{margin:0 0 10px}#dysk:empty{display:none}
 .mies{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18px}.mies button{min-width:52px;font-size:20px}
 .mut,small{color:var(--mut);font-size:13px}small{display:block}.pusto{text-align:center;color:var(--mut);padding:24px 0}.suma{margin:14px 4px 8px}
@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.9.2';
+const WERSJA='1.10.0';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1086,13 +1086,18 @@ function ksStawka(x,Z){
 /* koszt = procent od kwoty netto powiększonej o VAT, którego nie wolno odliczyć */
 function ksKwoty(x,Z){const z=ksStawka(x,Z),vat=x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount;z.vo=r2(vat*z.v/100);z.k=r2((x.netAmount+vat-z.vo)*z.c/100);z.n=x.netAmount;return z}
 
+/* faktury papierowe i paragony: wpisane ręcznie, w tym samym kształcie co faktury z KSeF; te, które przyszły też z KSeF, nie liczą się drugi raz */
+const ksPap=Y=>Object.entries(fs).filter(([k,v])=>k.startsWith('papier-')&&v&&v.x.d.slice(0,4)===String(Y)).map(([k,{x,f}])=>{
+  const p={ksefNumber:k,papier:1,sp:!!x.sp,foto:f||'',invoiceNumber:x.n||'',issueDate:x.d,seller:{nip:'',name:x.s},netAmount:r2(x.b-x.v),vatAmount:x.v,grossAmount:x.b,currency:'PLN'};
+  p.dubel=x.m?null:ksTakaSama(ksLista(Y,x.sp?'sprzedaz':'zakup'),p.grossAmount,p.issueDate);return p}).sort((a,b)=>a.issueDate<b.issueDate?1:-1);
+const ksTakaSama=(A,kw,d)=>(A||[]).find(x=>Math.abs(x.grossAmount-kw)<.005&&Math.abs(new Date(x.issueDate.slice(0,10))-new Date(d))<=3*864e5)||null;
 function ksRok(Y){
-  const Z=ksZ(),B=ksR(Y),P0=ksR(Y-1).m['12'],S=ksLista(Y,'sprzedaz'),A=ksLista(Y,'zakup'),W=[],d=dzis(),ost=Y<+d.slice(0,4)?12:Y>+d.slice(0,4)?0:+d.slice(5,7);
+  const Z=ksZ(),B=ksR(Y),BD=fs['ksiega-'+Y+'-del']||{},P0=ksR(Y-1).m['12'],pap=ksPap(Y),dol=(L,q)=>{const D=pap.filter(x=>x.sp===q&&!x.dubel);return L||D.length?[...(L||[]),...D]:L},S=dol(ksLista(Y,'sprzedaz'),true),A=dol(ksLista(Y,'zakup'),false),W=[],d=dzis(),ost=Y<+d.slice(0,4)?12:Y>+d.slice(0,4)?0:+d.slice(5,7);
   const N=Array.from({length:13},()=>({p:0,vn:0,kf:0,vo:0,ile:0,ilS:0,ob:0,pv:0,po:0,pi:0}));
   (S||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}n.p+=x.netAmount;n.vn+=x.vatAmount===undefined||x.vatAmount===null?x.grossAmount-x.netAmount:x.vatAmount;n.ilS++});
   (A||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}const q=ksKwoty(x,Z);n.kf+=q.k;n.vo+=q.vo;n.ile++;if(q.bn){n.pv+=r2(x.grossAmount-x.netAmount);n.po+=q.vo;n.pi++}});
   for(let i=1;i<=ost;i++){
-    const M=B.m[p2(i)]||{},L0=(i===1?P0:B.m[p2(i-1)])||{},k=M.k,n=N[i],w={i,M,b:null,n};
+    const M={...B.m[p2(i)],...(BD[p2(i)]?{del:{...(B.m[p2(i)]||{}).del,...BD[p2(i)]}}:{})},L0=(i===1?P0:B.m[p2(i-1)])||{},k=M.k,n=N[i],w={i,M,b:null,n};
     if(k&&(k[2]||k[3]||k[7]))w.b={p:k[2],k:r2(k[3]+k[4]+k[7]+k[8]),d:k[10],n:k[9]};
     /* wynagrodzenia wchodzą w koszt miesiąca wypłaty, czyli z listy płac za poprzedni miesiąc */
     n.pl=L0.pl?L0.pl[0]:k&&k[5]||0;n.zu=L0.pl?(M.zus?Math.max(0,r2(M.zus-L0.pl[2])):L0.pl[3]):0;
@@ -1105,7 +1110,7 @@ function ksRok(Y){
   if(odl<50)odl=0;
   for(const w of W){c=w.b?w.b.n:r2(c+w.x.d); /* dochód narastająco w księdze uwzględnia remanent */w.pit=Math.max(0,Math.round(Math.max(0,Math.round(c/ws-odl))*.19)-zap);zap+=w.M.pit?w.M.pit[0]||0:w.pit}
   const suma=f=>r2(W.reduce((s,w)=>s+(f(w)||0),0));
-  return {Y,W,Z,odl,ws,A,S,p:suma(w=>w.x.p),k:suma(w=>w.x.k),d:c,rem:r2(c-suma(w=>w.x.d)),rocz:Math.round(Math.max(0,Math.round(c/ws-odl))*.19)};
+  return {Y,W,Z,odl,ws,A,S,pap,p:suma(w=>w.x.p),k:suma(w=>w.x.k),d:c,rem:r2(c-suma(w=>w.x.d)),rocz:Math.round(Math.max(0,Math.round(c/ws-odl))*.19)};
 }
 /* terminy płatności: gdy wypada wolny dzień, następny roboczy */
 function ksTermin(Y,i,dz){
@@ -1143,7 +1148,8 @@ function vKsRazem(R){
   if(poz.length)h+=`<div class="card"><h3>Podatki i składki od biura</h3>${lista(poz)}<div class="ksp"><span><b>Razem</b></span><b>${zl(poz.reduce((s,p)=>s+p[1],0))} zł</b></div></div>`;
   if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. ${w.n.de?'Delegacje są już doliczone. ':'Delegacji za ten miesiąc jeszcze nie ma. '}Paragony i amortyzację dolicza biuro.</p></div>`}
   if(zam.length&&(R.S||R.A)){const s=(A,f)=>r2(A.reduce((a,x)=>a+f(x),0)),v=zam.filter(x=>x.M.vat!==undefined);
-    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(zam)}</p>${ksTab(ksWiersz('Przychód',s(zam,x=>x.b.p),s(zam,x=>x.n.p))+ksWiersz('Koszty',s(zam,x=>x.b.k),s(zam,x=>x.n.k))+ksWiersz('Dochód',s(zam,x=>x.b.d),s(zam,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">W KSeF nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Stąd duża różnica.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
+    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(zam)}</p>${ksTab(ksWiersz('Przychód',s(zam,x=>x.b.p),s(zam,x=>x.n.p))+ksWiersz('Koszty',s(zam,x=>x.b.k),s(zam,x=>x.n.k))+ksWiersz('Dochód',s(zam,x=>x.b.d),s(zam,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">Nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Stąd duża różnica. Faktury papierowe dodasz w „Kosztach”.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
+  h+=vKsZgod(R);
   const T=R.W.filter(x=>x.M.zus!==undefined||x.M.pl);
   if(T.length){const s=f=>T.reduce((a,x)=>a+(f(x.M)||0),0);h+=`<div class="card"><h3>Pracownicy i składki w ${Y}</h3>${[['Wynagrodzenia brutto',s(m=>m.pl&&m.pl[0])],['Do wypłaty',s(m=>m.pl&&m.pl[1])],['ZUS firmy',s(m=>m.zus)],['PIT-4R',s(m=>m.p4)],['ZUS wspólników',s(m=>(m.zusw||[]).reduce((a,b)=>a+b,0))],['VAT do zapłaty',s(m=>m.vat)],['PIT wspólników',s(m=>(m.pit||[]).reduce((a,b)=>a+b,0))]].map(([l,k])=>`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`).join('')}</div>`}
   if(!zam.length&&!T.length)h+=ksDodaj();
@@ -1161,8 +1167,39 @@ function vKsMies(R){
     ${M.k||M.zus!==undefined||M.pl?`<h4>Z biura</h4>${M.k?f('Zakup towarów i materiałów',M.k[3])+f('Wynagrodzenia',M.k[5])+f('Pozostałe wydatki',M.k[6]):''}${f('ZUS firmy',M.zus)}${f('PIT-4R',M.p4)}${(M.zusw||[]).map((p,i)=>f(`ZUS, wspólnik ${i+1}`,p)).join('')}${M.pl?f('Lista płac: brutto',M.pl[0])+f('Lista płac: do wypłaty',M.pl[1]):''}`:''}${vKsDel(M)}</details>`}).join('');
 }
 function ksWybrane(R){return (R.A||[]).filter(x=>x.currency==='PLN'&&(!Q.m||x.issueDate.slice(5,7)===Q.m))}
+function vKsPap(R){
+  const P=R.pap.filter(x=>!Q.m||x.issueDate.slice(5,7)===Q.m);
+  return `<div class="card lista"><div class="ksn"><b>Spoza KSeF</b><span class="mut">${P.length?'dokumentów: '+P.length:''}</span></div>${P.slice(0,Q.pap?999:5).map(x=>`<button class="poz" data-a="ksPap" data-v="${x.ksefNumber}"><span><b>${esc(x.seller.name)}</b><small>${dPl(x.issueDate)}${x.invoiceNumber?' · '+esc(x.invoiceNumber):''}</small>${x.sp?'<span class="tag">sprzedaż</span> ':''}${x.dubel?'<span class="tag blad">jest w KSeF, nie liczę drugi raz</span>':''}</span><span class="kw">${zl(x.grossAmount)}<small>brutto</small></span></button>`).join('')}${P.length>5&&!Q.pap?'<button class="poz" data-a="ksPapW"><span>Pokaż wszystkie</span></button>':''}<div style="padding:12px 14px"><button class="p" data-a="ksPap" data-v="">Dodaj fakturę lub paragon</button></div></div>`;
+}
+async function ksZdjecie(f){
+  if(f.type==='application/pdf'){if(f.size>8e6)throw new Error('Plik PDF jest za duży (do 8 MB).');return {typ:f.type,b64:b64(new Uint8Array(await f.arrayBuffer()))}}
+  let o;try{o=await createImageBitmap(f)}catch(e){throw new Error('Nie da się otworzyć tego zdjęcia. Zrób je jeszcze raz albo wybierz plik JPG.')}
+  const k=Math.min(1,1800/Math.max(o.width,o.height)),c=document.createElement('canvas');c.width=Math.round(o.width*k);c.height=Math.round(o.height*k);c.getContext('2d').drawImage(o,0,0,c.width,c.height);return {typ:'image/jpeg',b64:c.toDataURL('image/jpeg',.8).split(',')[1]};
+}
+async function ksPapier(id){
+  const st=id?fs[id]:null,x=st?st.x:{},k=st&&st.k||{},nowy=!st;let blad='',plik=null,v={'kp-r':x.sp?'s':x.p?'p':'f','kp-s':x.s||'','kp-d':x.d||dzis(),'kp-n':x.n||'','kp-b':x.b?zl(x.b):'','kp-v':x.st||'23','kp-w':x.st==='x'?zl(x.v):'','kp-g':k.g?k.p&&k.g==='auto'?'pal':k.g:'pal','kp-a':k.r||''};
+  const op=(id,O)=>`<select id="${id}">${O.map(([w,l])=>`<option value="${w}"${w===v[id]?' selected':''}>${l}</option>`).join('')}</select>`;
+  for(;;){
+    const o=await okno(`<h3>${nowy?'Dokument spoza KSeF':'Popraw dokument'}</h3>${blad?`<p class="zlet" role="alert">${esc(blad)}</p>`:''}<label for="kp-r">Co to jest</label>${op('kp-r',[['p','Paragon z NIP firmy'],['f','Faktura papierowa, koszt'],['s','Moja faktura sprzedaży']])}
+      <label for="kp-b">Kwota brutto</label><input id="kp-b" inputmode="decimal" value="${esc(v['kp-b'])}"><label for="kp-v">VAT</label>${op('kp-v',[['23','23%'],['8','8%'],['5','5%'],['0','bez VAT'],['x','różne stawki, wpiszę kwotę VAT']])}<div class="kpw"><label for="kp-w">Kwota VAT, tylko przy różnych stawkach</label><input id="kp-w" inputmode="decimal" value="${esc(v['kp-w'])}"></div>
+      <label for="kp-d">Data wystawienia</label><input id="kp-d" type="date" value="${esc(v['kp-d'])}"><label for="kp-s">Sprzedawca, a przy sprzedaży klient</label><input id="kp-s" maxlength="60" value="${esc(v['kp-s'])}"><label for="kp-n">Numer dokumentu (niekonieczny)</label><input id="kp-n" maxlength="40" value="${esc(v['kp-n'])}">
+      <div class="kpk"><label for="kp-g">Rodzaj kosztu</label>${op('kp-g',[['pal','Paliwo'],['auto','Samochód: części, serwis, opony'],...Object.keys(KAT).filter(c=>c!=='auto'&&c!=='spp'&&c!=='nie').map(c=>[c,KAT[c][0]])])}<label for="kp-a">Numer rejestracyjny, jeśli jest</label><input id="kp-a" maxlength="10" autocapitalize="characters" value="${esc(v['kp-a'])}"></div>
+      <label for="kp-f">Zdjęcie albo PDF (niekonieczne)</label><input id="kp-f" type="file" accept="image/*,application/pdf">${plik?`<p class="mut">Wybrane: ${esc(plik.name)}</p>`:''}${st&&st.f?`<p><a href="${esc(st.f)}" target="_blank" rel="noopener">Otwórz zapisane zdjęcie</a></p>`:''}`,nowy?['Zapisz','Anuluj']:['Zapisz','Usuń','Anuluj']);
+    if(!nowy&&o.w===1){const u=await okno('<h3>Usunąć ten dokument?</h3><p>Zniknie z wyliczeń. Zdjęcie zostanie na Dysku.</p>',['Usuń','Zostaw']);if(u.w!==0)return;await ksZapisz(id,null);const y=scrollY;rys();scrollTo(0,y);return toast('Usunięto.')}
+    if(o.w!==0)return;v=o.v;plik=$('#kp-f').files[0]||plik;
+    const b=r2(num(v['kp-b'])),sv=v['kp-v'],vat=sv==='x'?r2(num(v['kp-w'])):r2(b*sv/(100+ +sv)),d=v['kp-d'],r=v['kp-a'].toUpperCase().replace(/[^A-Z0-9]/g,''),sp=v['kp-r']==='s',par=v['kp-r']==='p',nz=v['kp-s'].trim();
+    blad=!(b>0)?'Wpisz kwotę brutto.':sv==='x'&&!(vat>0&&vat<b*.19)?'Kwota VAT nie pasuje do kwoty brutto.':!/^20\d\d-\d\d-\d\d$/.test(d)||d>dzis()?'Popraw datę.':!nz?'Wpisz nazwę firmy.':par&&b>450?'Paragon z NIP zastępuje fakturę tylko do 450 zł brutto. Poproś sprzedawcę o fakturę.':par&&d>='2027-01-01'?'Od 1 stycznia 2027 r. paragon z NIP nie zastępuje już faktury. Poproś sprzedawcę o fakturę.':'';
+    if(blad)continue;
+    const Y=+d.slice(0,4),t=ksTakaSama(ksLista(Y,sp?'sprzedaz':'zakup'),b,d)||(nowy?ksTakaSama(ksPap(Y).filter(p=>p.sp===sp),b,d):null);let m=x.m;
+    if(t&&!m){const u=await okno(`<h3>Taka kwota już jest</h3><p>${esc(t.papier?'Dodany wcześniej dokument':'Faktura z KSeF')}: ${esc(t.seller.name||t.invoiceNumber)}, ${dPl(t.issueDate)}, ${zl(t.grossAmount)} zł brutto.</p><p>Jeśli to ten sam zakup, nie dodawaj go drugi raz.</p>`,['Nie dodawaj','To inny zakup, zapisz']);if(u.w!==1)return;m=1}
+    let f=st&&st.f||'',info='';
+    if(plik){const Z=await ksZdjecie(plik);toast('Zapisuję zdjęcie…');try{f=(await serwer('foto',{...Z,nazwa:`${d} ${nz} ${zl(b).replace(/\s/g,'')}`.replace(/[\\/:*?"<>|]/g,'-')+(Z.typ==='application/pdf'?'.pdf':'.jpg')})).url}catch(e){if(!/Nieznana czynno/.test(e.message))throw e;info=' Zdjęcie zapisze się dopiero, gdy wkleisz nowy kod w Apps Script.'}}
+    const g=v['kp-g'],n={x:{d,s:nz,b,v:vat,st:sv,...(v['kp-n'].trim()?{n:v['kp-n'].trim()}:{}),...(sp?{sp:1}:{}),...(par?{p:1}:{}),...(m?{m:1}:{})},...(sp?{}:{k:{w:KSW,u:1,g:g==='pal'?'auto':g,...(g==='pal'?{p:1}:{}),...(r&&(g==='pal'||g==='auto')?{r}:{}),o:(g==='pal'?'Paliwo':KAT[g][0])+(par?', paragon':'')}}),...(f?{f}:{})};
+    await ksZapisz(id||'papier-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n);const y=scrollY;rys();scrollTo(0,y);return toast('Zapisano.'+info,!!info);
+  }
+}
 function vKsKoszty(R){
-  if(!R.A)return ksTrwa?'<p class="pusto">Pobieram faktury…</p>':'<p class="pusto">Nie ma jeszcze faktur zakupowych z tego roku.</p>';
+  if(!R.A)return vKsPap(R)+(ksTrwa?'<p class="pusto">Pobieram faktury…</p>':'<p class="pusto">Nie ma jeszcze faktur zakupowych z tego roku.</p>');
   const A=ksWybrane(R).map(x=>[x,ksKwoty(x,R.Z)]),G={};let spr=0,now=0;
   A.forEach(([,q])=>{const g=G[q.g]=G[q.g]||{n:0,vo:0,k:0,i:0};g.n+=q.n;g.vo+=q.vo;g.k+=q.k;g.i++;if(q.spr)spr++;if(q.nowa)now++});
   let h=`<div class="card"><label for="ks-m" style="margin-top:0">Okres</label><select id="ks-m" data-ks="m"><option value="">cały ${R.Y}</option>${R.W.map(w=>`<option value="${p2(w.i)}"${Q.m===p2(w.i)?' selected':''}>${ksM(w.i)}</option>`).join('')}</select>${now?`<p class="mut">Jeszcze nieprzejrzane faktury: ${now}.${ksTrwa?' Trwa pobieranie…':''}</p>`:''}</div>`;
@@ -1170,12 +1207,26 @@ function vKsKoszty(R){
     const B=A.filter(([,q])=>Q.g==='spr'?q.spr:q.g===Q.g);
     return h+`<div class="pasek"><button class="s" data-a="ksG" data-v="">← Wszystkie koszty</button></div><h3 class="ksh">${Q.g==='spr'?'Do sprawdzenia':KAT[Q.g][0]}</h3>${Q.g==='spr'?'<p class="mut opisk">Nie wiadomo, co to za koszt. Dotknij faktury i wybierz rodzaj.</p>':''}<div class="card lista">${B.map(([x,q])=>`<button class="poz" data-a="ksFak" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(x.seller.name||x.seller.nip)}</b><small>${dPl(x.issueDate)} · ${esc(q.o||x.invoiceNumber)}</small>${q.r?`<span class="tag">${esc(q.r)}</span> `:q.bn?'<span class="tag">bez numeru</span> ':''}<span class="tag${q.spr?' blad':''}">VAT ${q.v}% · koszt ${q.c}%</span></span><span class="kw">${zl(q.n)}<small>netto</small></span></button>`).join('')||'<p class="pusto">Nie ma takich faktur.</p>'}</div>`;
   }
+  h+=vKsPap(R);
   if(spr)h+=`<div class="card uw"><p><b>Do sprawdzenia: ${spr}</b></p><p class="mut">Na razie liczę je jako pozostałe koszty firmy: VAT 100%, koszt 100%.</p><div class="akcje"><button class="p" data-a="ksG" data-v="spr">Sprawdź</button></div></div>`;
   for(const gr in GRUPY){const K=Object.keys(KAT).filter(k=>KAT[k][1]===gr&&G[k]);if(!K.length)continue;const s=f=>K.reduce((a,k)=>a+G[k][f],0);
     h+=`<div class="card lista"><div class="ksn"><b>${GRUPY[gr]}</b><b>${zl0(s('k'))}</b></div>${K.map(k=>`<button class="poz" data-a="ksG" data-v="${k}"><span>${KAT[k][0]}<small>faktur: ${G[k].i} · netto ${zl0(G[k].n)} · VAT odliczony ${zl0(G[k].vo)}</small></span><span class="kw">${zl0(G[k].k)}<small>koszt</small></span></button>`).join('')}</div>`}
   return A.length?h:h+'<p class="pusto">Brak faktur w tym okresie.</p>';
 }
-function ksDodaj(){return `<div class="card"><h3>Dane z biura rachunkowego</h3><p class="mut">${ksStary?'Aplikacja nie umie jeszcze sama czytać poczty. Potrzebne jest jedno ponowne wklejenie kodu w Apps Script. Do tego czasu dodaj plik z maila albo wklej jego treść.':ksZ().t&&!ksZ().d?'Dane z biura wczytują się same. Delegacje z Twoich maili do biura też będą, po ponownym wklejeniu kodu w Apps Script. Możesz też od razu wybrać ich pliki PDF.':'Zestawienia, podatki, ZUS, listy płac i delegacje wysłane do biura wczytują się same z poczty.'}</p><div class="akcje">${ksStary?'':'<button class="p" data-a="ksPoczta">Wczytaj z poczty</button>'}<button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></div>`}
+function ksDodaj(){
+  const Z=ksZ();return `<div class="card"><h3>Dane z biura rachunkowego</h3><p class="mut">${ksStary?'Podatki, zestawienia, ZUS, listy płac i delegacje mogą wczytywać się same z poczty. Trzeba tylko raz wkleić nowy kod w Apps Script i wyrazić zgodę na odczyt poczty. Potem niczego nie załączasz.':
+    'Podatki, zestawienia, ZUS, listy płac i delegacje wczytują się same z poczty, gdy otwierasz tę zakładkę.'+(Z.t?` Ostatnie sprawdzenie: ${new Date(Z.t).toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}.`:'')+(Z.o?` Ostatni mail od biura: ${dPl(Z.o)}.`:'')+(Z.t&&!Z.d?' Delegacje dojdą po ponownym wklejeniu kodu w Apps Script.':'')}</p>${ksStary?'':'<div class="akcje"><button class="s" data-a="ksPoczta">Sprawdź pocztę teraz</button></div>'}
+    <details style="margin-top:12px"><summary>Dodaj ręcznie, gdy czegoś brakuje</summary><div class="akcje"><button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></details></div>`;
+}
+/* miesiąc po miesiącu: różnica między wyliczeniem aplikacji a biurem */
+function vKsZgod(R){
+  const T=R.W.filter(w=>w.b||w.M.vat!==undefined);if(!T.length||!R.S||!R.A)return '';
+  const ok=(b,n)=>Math.abs(n-b)<=Math.max(20,Math.abs(b)*.02),L={p:0,k:0,v:0,t:0},I={p:0,k:0,v:0,t:0},SB={p:0,k:0,v:0,t:0},SN={p:0,k:0,v:0,t:0};
+  const c=(x,b,n)=>{if(b===undefined||n===undefined)return '<td>–</td>';I[x]++;SB[x]+=b;SN[x]+=n;if(ok(b,n)){L[x]++;return '<td class="traf" aria-label="zgadza się">✓</td>'}return `<td>${n>b?'+':''}${ksL(n-b)}</td>`};
+  const H=T.map(w=>{const br=w.b&&w.b.p>0&&!w.n.ilS;return `<tr><td>${ksM(w.i).slice(0,3)}</td>${br?'<td>brak</td>':c('p',w.b?w.b.p:undefined,w.n.p)}${c('k',w.b?w.b.k:undefined,w.n.k)}${br?'<td>brak</td>':c('v',w.M.vat,w.n.vat)}${c('t',w.M.pit?w.M.pit[0]||0:undefined,w.pit)}</tr>`}).join('');
+  const r=x=>I[x]?ok(SB[x],SN[x])?'<td class="traf" aria-label="zgadza się">✓</td>':`<td>${SN[x]>SB[x]?'+':''}${ksL(SN[x]-SB[x])}</td>`:'<td>–</td>',il=x=>`${L[x]} z ${I[x]}`;
+  return `<div class="card"><h3>Czy zgadza się z biurem</h3><div class="kst"><table><tr><th style="text-align:left">mies.</th><th>Przychód</th><th>Koszty</th><th>VAT</th><th>PIT</th></tr>${H}<tr class="r"><td>rok</td>${['p','k','v','t'].map(r).join('')}</tr></table></div><p class="mut">✓ to zgodność do 2% albo 20 zł. Liczba to o ile złotych aplikacja ma więcej (+) lub mniej (-) niż biuro. „Brak” oznacza miesiąc bez Twoich faktur sprzedaży w aplikacji. PIT jest na jednego wspólnika.</p><p>Zgodne miesiące: przychód ${il('p')}, koszty ${il('k')}, VAT ${il('v')}, PIT ${il('t')}.</p></div>`;
+}
 /* paliwo bez numeru: VAT policzony na oba sposoby obok kwoty z biura */
 function vKsPaliwo(R){
   const T=R.W.filter(w=>w.n.pi&&w.M.vat!==undefined);if(!T.length)return '';
@@ -1194,6 +1245,7 @@ function vKsZasady(R){
 async function ksZapisz(k,v){const s=fs[k];fs[k]=v;try{await serwer('stan',{[k]:v})}catch(e){if(s)fs[k]=s;else delete fs[k];throw e}}
 const ksZas=zm=>ksZapisz('ksiega-zasady',{...ksZ(),...zm});
 async function ksFaktura(nr){
+  if(nr.startsWith('papier-'))return ksPapier(nr);
   const x=(ksLista(Q.rok,'zakup')||[]).find(y=>y.ksefNumber===nr),Z=ksZ(),q=ksKwoty(x,Z),k=(fs[nr]||{}).k||{w:KSW,g:'inne',o:''},P=[['','według rodzaju i samochodu'],['100,100','VAT 100%, koszt 100%'],['50,75','VAT 50%, koszt 75%'],['50,100','VAT 50%, koszt 100%'],['0,100','VAT 0%, koszt 100%'],['0,0','nie odliczam']],ust0=k.u&&k.v!==undefined?k.v+','+k.c:'';
   const o=await okno(`<h3>${esc(x.seller.name)}</h3><p>${esc(q.o||x.invoiceNumber)}<br><span class="mut">${dPl(x.issueDate)} · netto ${zl(x.netAmount)} zł · brutto ${zl(x.grossAmount)} zł${q.r?' · '+esc(q.r):''}</span></p><p class="mut">Teraz: VAT odliczony ${zl(q.vo)} zł, koszt ${zl(q.k)} zł.</p><label for="kf-g">Rodzaj kosztu</label><select id="kf-g">${Object.keys(GRUPY).map(g=>`<optgroup label="${GRUPY[g]}">${Object.keys(KAT).filter(c=>KAT[c][1]===g).map(c=>`<option value="${c}"${c===q.g?' selected':''}>${KAT[c][0]}</option>`).join('')}</optgroup>`).join('')}</select><label for="kf-s">Odliczenie</label><select id="kf-s">${P.map(([v,l])=>`<option value="${v}"${v===ust0?' selected':''}>${l}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="kf-z"> Tak samo dla wszystkich faktur tego sprzedawcy</label>`,['Zapisz','Pokaż fakturę','Anuluj']);
   if(o.w===1)return otworz(nr); if(o.w!==0)return;
@@ -1274,21 +1326,21 @@ function ksMail(temat,tresc,data){
   }
   return Object.keys(zm).length?[{Y,i,zm}]:null;
 }
-async function ksWstaw(W,znak){
-  const N={};for(const {Y,i,zm} of W){delete zm.n;const r=N[Y]=N[Y]||JSON.parse(JSON.stringify(ksR(Y))),m=r.m[p2(i)]=r.m[p2(i)]||{};for(const k in zm)if(zm[k]!==undefined)m[k]=k==='del'?{...m.del,...zm.del}:zm[k]}
-  const q={};for(const Y in N)q['ksiega-'+Y]=N[Y];if(znak)q['ksiega-zasady']={...ksZ(),t:znak,...(ksWys?{d:1}:{})};
+async function ksWstaw(W,znak,ost){
+  const N={},ND={};for(const {Y,i,zm} of W){delete zm.n;const r=N[Y]=N[Y]||JSON.parse(JSON.stringify(ksR(Y))),m=r.m[p2(i)]=r.m[p2(i)]||{};for(const k in zm)if(k==='del'){const D=ND[Y]=ND[Y]||{...fs['ksiega-'+Y+'-del']};D[p2(i)]={...D[p2(i)],...zm.del}}else if(zm[k]!==undefined)m[k]=zm[k]}
+  const q={};for(const Y in N)q['ksiega-'+Y]=N[Y];for(const Y in ND)q['ksiega-'+Y+'-del']=ND[Y];if(znak)q['ksiega-zasady']={...ksZ(),t:znak,...(ksWys?{d:1}:{}),...(ost?{o:ost}:{})};
   if(Object.keys(q).length){await serwer('stan',q);Object.assign(fs,q)}
 }
 /* maile z biura czyta serwer; ekran wyciąga z nich tylko kwoty zbiorcze, bez nazwisk pracowników */
 async function ksPoczta(recznie){
-  const t=ksZ().t,teraz=new Date().toISOString(),Y=+dzis().slice(0,4),wst=Q.rok<Y&&!fs['ksiega-'+Q.rok]&&!ksLata.has(Q.rok);if(!recznie&&!wst&&t&&Date.now()-new Date(t)<216e5)return 0;
+  const t=ksZ().t,teraz=new Date().toISOString(),Y=+dzis().slice(0,4),wst=Q.rok<Y&&!fs['ksiega-'+Q.rok]&&!ksLata.has(Q.rok);if(!recznie&&!wst&&t&&Date.now()-new Date(t)<72e5)return 0;
   let od=t?plusDni(t.slice(0,10),-3):'';if(!od||wst)od=(Math.min(Q.rok,Y)-1)+'-12-20';
-  let r;try{r=await serwer('ksiega',{od})}catch(e){if(/Nieznana czynno/.test(e.message)){ksStary=true;return 0}throw e}
+  let r;try{r=await serwer('ksiega',{od});ksStary=false}catch(e){if(/Nieznana czynno/.test(e.message)){ksStary=true;return 0}throw e}
   /* serwer umie już delegacje, a poczta była czytana bez nich: raz od początku */
   const pocz=(Math.min(Q.rok,Y)-1)+'-12-20';ksWys=!!r.del;if(r.del&&!ksZ().d&&od>pocz)r=await serwer('ksiega',{od:pocz});
-  ksLata.add(Q.rok);const W=[];let zle=0;
-  for(const l of r.listy){const a=ksMail(l.temat,l.tresc,l.data);if(a)W.push(...a);for(const b of l.pdf)try{const p=await ksPdf(unb64(b));if(p)W.push(...p)}catch(e){zle++}}
-  await ksWstaw(W,teraz);if(zle)throw new Error('Nie udało się odczytać plików od biura: '+zle+'. Układ mógł się zmienić.');return W.length;
+  ksLata.add(Q.rok);const W=[];let zle=0,ost=ksZ().o||'';
+  for(const l of r.listy){const a=ksMail(l.temat,l.tresc,l.data);if(a)W.push(...a);if(l.temat&&l.data.slice(0,10)>ost)ost=l.data.slice(0,10);for(const b of l.pdf)try{const p=await ksPdf(unb64(b));if(p)W.push(...p)}catch(e){zle++}}
+  await ksWstaw(W,teraz,ost);if(zle)throw new Error('Nie udało się odczytać plików od biura: '+zle+'. Układ mógł się zmienić.');return W.length;
 }
 async function ksPlik(){
   const e=document.createElement('input');e.type='file';e.accept='.pdf,application/pdf';e.multiple=true;
@@ -1310,7 +1362,7 @@ async function ksOdswiez(recznie){
   if(zajete||samTrwa){ksT=setTimeout(()=>ksOdswiez(recznie),1500);return}
   ksTrwa=true;ksBlad='';$('#prac').hidden=false;const Y=Q.rok,d0=dzis(),rysuj=()=>{if(tab==='ksiega'&&!pw&&!zamekP&&!$('#okno').open){const y=scrollY;rys();scrollTo(0,y)}};
   try{
-    if(await ksPoczta(recznie))rysuj();
+    let zlaP='';try{if(await ksPoczta(recznie))rysuj()}catch(e){zlaP=e.message}
     if(mozeSam()&&Y<=+d0.slice(0,4)&&Y>=2026){
       for(const s of ['sprzedaz','zakup']){const k=ksKl(Y).replace('@',s),p=cache[k]&&pam[k];
         if(p&&(Date.now()-new Date(p.t)<(recznie?6e4:36e5)||p.t.slice(0,10)>Y+1+'-02-15'))continue;
@@ -1323,12 +1375,13 @@ async function ksOdswiez(recznie){
         for(const p of P){try{q[p.nr]={...fs[p.nr],k:ksRozpoznaj(faCzytaj(dec.decode(p.u)))}}catch(e){}if(Object.keys(q).length>=100)await zap()}
         await zap();if(P.blad)ksBlad=`Przejrzano ${P.length} z ${br.length} nowych faktur. ${P.blad}`}
     }
+    if(zlaP&&!ksBlad)ksBlad='Poczta od biura: '+zlaP;
     toast('');
   }catch(e){ksBlad=e.message;toast('')}
   finally{ksTrwa=false;if(!zajete)$('#prac').hidden=true;rysuj();if(Q.rok!==Y)ksZaraz()}
 }
 const AK={
-  ksRok:b=>{Q.rok+=+b.dataset.v;Q.m='';Q.g='';ksBlad='';rys();ksZaraz()}, ksV:b=>{Q.v=b.dataset.v;Q.g='';rys()}, ksG:b=>{Q.g=b.dataset.v;rys();scrollTo(0,0)}, ksFak:b=>rob(()=>ksFaktura(b.dataset.nr)), ksOdsw:()=>ksOdswiez(true), ksPlik, ksWklej:()=>rob(ksWklej), ksPoczta:()=>rob(async()=>{toast('Czytam pocztę od biura…');const n=await ksPoczta(true);rys();toast(ksStary?'Najpierw trzeba wkleić nowy kod w Apps Script.':n?'Dane z biura wczytane.':'Nie ma nowych maili z biura.')}),
+  ksRok:b=>{Q.rok+=+b.dataset.v;Q.m='';Q.g='';ksBlad='';rys();ksZaraz()}, ksV:b=>{Q.v=b.dataset.v;Q.g='';rys()}, ksG:b=>{Q.g=b.dataset.v;rys();scrollTo(0,0)}, ksFak:b=>rob(()=>ksFaktura(b.dataset.nr)), ksPap:b=>rob(()=>ksPapier(b.dataset.v)), ksPapW:()=>{Q.pap=1;const y=scrollY;rys();scrollTo(0,y)}, ksOdsw:()=>ksOdswiez(true), ksPlik, ksWklej:()=>rob(ksWklej), ksPoczta:()=>rob(async()=>{toast('Czytam pocztę od biura…');const n=await ksPoczta(true);rys();toast(ksStary?'Najpierw trzeba wkleić nowy kod w Apps Script.':n?'Dane z biura wczytane.':'Nie ma nowych maili z biura.')}),
   ksZap:b=>{const sp={...ksZ().sp};delete sp[b.dataset.v];ksZas({sp}).then(rys).catch(e=>toast(e.message,true))},
   strona:b=>{L.strona=b.dataset.v;L.szukaj='';rys();samZaraz()}, metoda:b=>{metoda=b.dataset.v;rys()},
   mies:b=>{const [y,m]=L.mies.split('-').map(Number);L.mies=iso(new Date(y,m-1+ +b.dataset.v,1)).slice(0,7);rys();samZaraz()},

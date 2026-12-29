@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.9.1';
+const WERSJA='1.9.2';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1053,7 +1053,7 @@ const GRUPY={budowa:'Koszty budów',firma:'Koszty firmy',auto:'Samochody',nie:'N
 const AUTA={osob:['Osobowe, także prywatnie','VAT 50%, koszt 75%',50,75],dost:['Dostawcze lub ciężarowe','VAT 50%, koszt 100%',50,100],firm:['Tylko do firmy, zgłoszone na VAT-26','VAT 100%, koszt 100%',100,100],pryw:['Prywatne auto wspólnika','VAT 50%, koszt 20%',50,20]};
 const KSW=1; /* rośnie, gdy zmienia się rozpoznawanie i faktury trzeba przejrzeć od nowa */
 const ksLata=new Set();
-let Q={v:'razem',rok:+dzis().slice(0,4),m:'',g:''},ksTrwa=false,ksBlad='',ksStary=false,ksT=0;
+let Q={v:'razem',rok:+dzis().slice(0,4),m:'',g:''},ksTrwa=false,ksBlad='',ksStary=false,ksWys=false,ksT=0;
 const ksR=Y=>fs['ksiega-'+Y]||{m:{}}, ksZ=()=>({pal:'sprz',auta:{},sp:{},wsp:2,...fs['ksiega-zasady']}), ksKl=Y=>klucz('zakup',Y+'-01-01',Y+'-12-31','Issue').replace('|zakup|','|@|');
 const ksLista=(Y,s)=>cache[ksKl(Y).replace('@',s)];
 const bezOg=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').toLowerCase();
@@ -1096,7 +1096,7 @@ function ksRok(Y){
     if(k&&(k[2]||k[3]||k[7]))w.b={p:k[2],k:r2(k[3]+k[4]+k[7]+k[8]),d:k[10],n:k[9]};
     /* wynagrodzenia wchodzą w koszt miesiąca wypłaty, czyli z listy płac za poprzedni miesiąc */
     n.pl=L0.pl?L0.pl[0]:k&&k[5]||0;n.zu=L0.pl?(M.zus?Math.max(0,r2(M.zus-L0.pl[2])):L0.pl[3]):0;
-    n.k=r2(n.kf+n.pl+n.zu);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.v50=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv/2);n.v100=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
+    n.de=r2(ksDel(M).reduce((a,x)=>a+x[1],0));n.k=r2(n.kf+n.pl+n.zu+n.de);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.v50=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv/2);n.v100=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
     w.x=w.b||n;W.push(w);
   }
   /* podatek liniowy 19% narastająco, po równo na wspólników; odliczenia przyjmujemy takie, jakie wynikają z zaliczek policzonych przez biuro */
@@ -1141,20 +1141,24 @@ function vKsRazem(R){
     (M.zusw||[]).forEach((p,j)=>{if(p)poz.push([`ZUS za ${ksM(i)}, wspólnik ${j+1}`,p,ksTermin(Y,i,20)])});}
   const w=otw.at(-1),lista=P=>P.map(([l,k,d])=>`<div class="ksp"><span>${l}<small>${d<dzis()?'termin minął':'termin'} ${dPl(d)}</small></span><b>${zl(k)} zł</b></div>`).join('');
   if(poz.length)h+=`<div class="card"><h3>Podatki i składki od biura</h3>${lista(poz)}<div class="ksp"><span><b>Razem</b></span><b>${zl(poz.reduce((s,p)=>s+p[1],0))} zł</b></div></div>`;
-  if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. Delegacje, paragony i amortyzację dolicza biuro.</p></div>`}
+  if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. ${w.n.de?'Delegacje są już doliczone. ':'Delegacji za ten miesiąc jeszcze nie ma. '}Paragony i amortyzację dolicza biuro.</p></div>`}
   if(zam.length&&(R.S||R.A)){const s=(A,f)=>r2(A.reduce((a,x)=>a+f(x),0)),v=zam.filter(x=>x.M.vat!==undefined);
-    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(zam)}</p>${ksTab(ksWiersz('Przychód',s(zam,x=>x.b.p),s(zam,x=>x.n.p))+ksWiersz('Koszty',s(zam,x=>x.b.k),s(zam,x=>x.n.k))+ksWiersz('Dochód',s(zam,x=>x.b.d),s(zam,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">W KSeF nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Stąd duża różnica.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
+    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(zam)}</p>${ksTab(ksWiersz('Przychód',s(zam,x=>x.b.p),s(zam,x=>x.n.p))+ksWiersz('Koszty',s(zam,x=>x.b.k),s(zam,x=>x.n.k))+ksWiersz('Dochód',s(zam,x=>x.b.d),s(zam,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">W KSeF nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Stąd duża różnica.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
   const T=R.W.filter(x=>x.M.zus!==undefined||x.M.pl);
   if(T.length){const s=f=>T.reduce((a,x)=>a+(f(x.M)||0),0);h+=`<div class="card"><h3>Pracownicy i składki w ${Y}</h3>${[['Wynagrodzenia brutto',s(m=>m.pl&&m.pl[0])],['Do wypłaty',s(m=>m.pl&&m.pl[1])],['ZUS firmy',s(m=>m.zus)],['PIT-4R',s(m=>m.p4)],['ZUS wspólników',s(m=>(m.zusw||[]).reduce((a,b)=>a+b,0))],['VAT do zapłaty',s(m=>m.vat)],['PIT wspólników',s(m=>(m.pit||[]).reduce((a,b)=>a+b,0))]].map(([l,k])=>`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`).join('')}</div>`}
   if(!zam.length&&!T.length)h+=ksDodaj();
   return h;
 }
+function vKsDel(M){
+  const D=ksDel(M);if(!D.length)return '';const ile=n=>String(n).replace('.',',');
+  return `<h4>Delegacje</h4>${D.map(([kto,k,d,n,dm,nm,zd])=>`<div class="ksp"><span>${esc(kto)}<small>diety: ${ile(d)}, noclegi: ${ile(n)}</small>${nm!==null&&(n>nm||d>dm)?`<small class="zlet">Z dat wyjazdów wychodzi ${[n>nm?'noclegów: '+ile(nm):'',d>dm?'diet: '+ile(dm):''].filter(Boolean).join(', ')}</small>`:''}${zd?`<small class="zlet">Powrót ${zd.split('|')[0]} jest przed wyjazdem ${zd.split('|')[1]}</small>`:''}</span><b>${zl(k)} zł</b></div>`).join('')}`;
+}
 function vKsMies(R){
   return [...R.W].reverse().map((w,j)=>{const M=w.M,b=w.b,n=w.n,m=R.S||R.A,f=(l,k)=>k===undefined||k===null?'':`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`;
     return `<details class="card ksm"${j?'':' open'}><summary><span>${ksM(w.i)}<small>${b?'z księgi biura':'wstępnie, z KSeF'}</small></span><b>${zl0(w.x.d)}<small>dochód</small></b></summary>
     ${ksTab(ksWiersz('Przychód',b?b.p:null,m?n.p:null)+ksWiersz('Koszty',b?b.k:null,m?n.k:null)+ksWiersz('Dochód',b?b.d:null,m?n.d:null,1)+ksWiersz('VAT',M.vat===undefined?null:M.vat,m?n.vat:null)+ksWiersz('PIT na wspólnika',M.pit?M.pit[0]||0:null,w.pit))}
-    ${m?`<h4>Z KSeF</h4>${f(`VAT od sprzedaży (faktur: ${n.ilS})`,n.vn)}${f(`VAT odliczony (faktur: ${n.ile})`,n.vo)}${f('Koszty z faktur',n.kf)}${f('Wynagrodzenia wypłacone w tym miesiącu',n.pl)}${f('Składki ZUS firmy',n.zu)}${n.ob?`<p class="zlet">Faktury w obcej walucie: ${n.ob}. Nie są doliczone.</p>`:''}`:''}
-    ${M.k||M.zus!==undefined||M.pl?`<h4>Z biura</h4>${M.k?f('Zakup towarów i materiałów',M.k[3])+f('Wynagrodzenia',M.k[5])+f('Pozostałe wydatki',M.k[6]):''}${f('ZUS firmy',M.zus)}${f('PIT-4R',M.p4)}${(M.zusw||[]).map((p,i)=>f(`ZUS, wspólnik ${i+1}`,p)).join('')}${M.pl?f('Lista płac: brutto',M.pl[0])+f('Lista płac: do wypłaty',M.pl[1]):''}`:''}</details>`}).join('');
+    ${m?`<h4>Z KSeF</h4>${f(`VAT od sprzedaży (faktur: ${n.ilS})`,n.vn)}${f(`VAT odliczony (faktur: ${n.ile})`,n.vo)}${f('Koszty z faktur',n.kf)}${f('Wynagrodzenia wypłacone w tym miesiącu',n.pl)}${f('Składki ZUS firmy',n.zu)}${n.de?f('Delegacje',n.de):''}${n.ob?`<p class="zlet">Faktury w obcej walucie: ${n.ob}. Nie są doliczone.</p>`:''}`:''}
+    ${M.k||M.zus!==undefined||M.pl?`<h4>Z biura</h4>${M.k?f('Zakup towarów i materiałów',M.k[3])+f('Wynagrodzenia',M.k[5])+f('Pozostałe wydatki',M.k[6]):''}${f('ZUS firmy',M.zus)}${f('PIT-4R',M.p4)}${(M.zusw||[]).map((p,i)=>f(`ZUS, wspólnik ${i+1}`,p)).join('')}${M.pl?f('Lista płac: brutto',M.pl[0])+f('Lista płac: do wypłaty',M.pl[1]):''}`:''}${vKsDel(M)}</details>`}).join('');
 }
 function ksWybrane(R){return (R.A||[]).filter(x=>x.currency==='PLN'&&(!Q.m||x.issueDate.slice(5,7)===Q.m))}
 function vKsKoszty(R){
@@ -1171,7 +1175,7 @@ function vKsKoszty(R){
     h+=`<div class="card lista"><div class="ksn"><b>${GRUPY[gr]}</b><b>${zl0(s('k'))}</b></div>${K.map(k=>`<button class="poz" data-a="ksG" data-v="${k}"><span>${KAT[k][0]}<small>faktur: ${G[k].i} · netto ${zl0(G[k].n)} · VAT odliczony ${zl0(G[k].vo)}</small></span><span class="kw">${zl0(G[k].k)}<small>koszt</small></span></button>`).join('')}</div>`}
   return A.length?h:h+'<p class="pusto">Brak faktur w tym okresie.</p>';
 }
-function ksDodaj(){return `<div class="card"><h3>Dane z biura rachunkowego</h3><p class="mut">${ksStary?'Aplikacja nie umie jeszcze sama czytać poczty. Potrzebne jest jedno ponowne wklejenie kodu w Apps Script. Do tego czasu dodaj plik z maila albo wklej jego treść.':'Zestawienia, podatki, ZUS i listy płac wczytują się same z poczty od biura.'}</p><div class="akcje">${ksStary?'':'<button class="p" data-a="ksPoczta">Wczytaj z poczty</button>'}<button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></div>`}
+function ksDodaj(){return `<div class="card"><h3>Dane z biura rachunkowego</h3><p class="mut">${ksStary?'Aplikacja nie umie jeszcze sama czytać poczty. Potrzebne jest jedno ponowne wklejenie kodu w Apps Script. Do tego czasu dodaj plik z maila albo wklej jego treść.':ksZ().t&&!ksZ().d?'Dane z biura wczytują się same. Delegacje z Twoich maili do biura też będą, po ponownym wklejeniu kodu w Apps Script. Możesz też od razu wybrać ich pliki PDF.':'Zestawienia, podatki, ZUS, listy płac i delegacje wysłane do biura wczytują się same z poczty.'}</p><div class="akcje">${ksStary?'':'<button class="p" data-a="ksPoczta">Wczytaj z poczty</button>'}<button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></div>`}
 /* paliwo bez numeru: VAT policzony na oba sposoby obok kwoty z biura */
 function vKsPaliwo(R){
   const T=R.W.filter(w=>w.n.pi&&w.M.vat!==undefined);if(!T.length)return '';
@@ -1201,24 +1205,32 @@ async function ksFaktura(nr){
 
 /* ---------- dane z biura: tekst z PDF, treść maili ---------- */
 async function pdfWiersze(u){
-  const s=Array.from(u,c=>String.fromCharCode(c)).join(''),T=[],M={};let p=0;
+  const s=Array.from(u,c=>String.fromCharCode(c)).join(''),T=[],M={},O={};let p=0;
   for(;;){
     const a=s.indexOf('stream',p);if(a<0)break;const b=a+6+(s[a+6]==='\r'?2:1),e=s.indexOf('endstream',b);if(e<0)break;p=e+9;
     const gl=s.slice(Math.max(0,s.lastIndexOf('obj',a)),a),dl=gl.match(/\/Length (\d+)(?! \d+ R)/);let d=u.subarray(b,dl&&b+ +dl[1]<=e?b+ +dl[1]:e);if(!dl)while(d.length&&(d[d.length-1]===10||d[d.length-1]===13))d=d.subarray(0,d.length-1);
     if(/FlateDecode/.test(gl))try{d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}catch(x){continue}
-    T.push(Array.from(d,c=>String.fromCharCode(c)).join(''));
+    T.push(Array.from(d,c=>String.fromCharCode(c)).join(''));const nr=s.slice(Math.max(0,a-3000),a).match(/(\d+) 0 obj(?![\s\S]*\d 0 obj)/);if(nr)O[nr[1]]=T.at(-1);
   }
-  for(const t of T){const n=t.match(/\/CMapName \/(\w+)\+/);if(!n)continue;const m=M[n[1]]={};for(const b of t.matchAll(/beginbfchar([\s\S]*?)endbfchar/g))for(const x of b[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]{4})>/g))m[parseInt(x[1],16)]=String.fromCharCode(parseInt(x[2],16))}
+  const mapa=t=>{const m={},h=x=>parseInt(x,16);
+    for(const b of t.matchAll(/beginbfchar([\s\S]*?)endbfchar/g))for(const x of b[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]{4})>/g))m[h(x[1])]=String.fromCharCode(h(x[2]));
+    for(const b of t.matchAll(/beginbfrange([\s\S]*?)endbfrange/g))for(const x of b[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]{4})>/g))for(let i=h(x[1]);i<=Math.min(h(x[2]),65535);i++)m[i]=String.fromCharCode(h(x[3])+i-h(x[1]));
+    return m};
+  for(const t of T){const n=t.match(/\/CMapName \/(\w+)\+/);if(n)M[n[1]]=mapa(t)}
+  /* pliki z Excela: nazwa czcionki prowadzi do jej obiektu, a ten do tabeli znaków */
+  for(const x of s.matchAll(/\/(F\d+) (\d+) 0 R/g)){if(M[x[1]])continue;const i=s.search(new RegExp('(^|[^0-9])'+x[2]+' 0 obj')),u=i<0?null:s.slice(i,s.indexOf('endobj',i)).match(/\/ToUnicode (\d+) 0 R/);if(u&&O[u[1]])M[x[1]]=mapa(O[u[1]])}
   const cp=new TextDecoder('windows-1252'),W=[];
-  for(const t of T){if(!/\bBT\b/.test(t))continue;let f='',x=0,y=0,b='';
-    for(const m of t.matchAll(/\/(\w+) [\d.]+ Tf|(-?[\d.]+) (-?[\d.]+) Td|\(((?:\\[\s\S]|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f]*)>\s*Tj|\b(BT|ET)\b/g)){
+  const lit=x=>cp.decode(Uint8Array.from(x.replace(/\\([0-7]{3}|[\s\S])/g,(q,c)=>c.length===3?String.fromCharCode(parseInt(c,8)):({n:'\n',r:'\r',t:'\t'})[c]||c),c=>c.charCodeAt(0))),
+    hex=(x,f)=>{let b='';for(let i=0;i<x.length;i+=4)b+=(M[f]||{})[parseInt(x.slice(i,i+4),16)]||'?';return b},L=[];
+  for(const t of T){if(!/\bBT\b/.test(t))continue;let f='',x=0,y=0,b='';W.length=0;
+    for(const m of t.matchAll(/\/(\w+) [\d.]+ Tf|(-?[\d.]+) (-?[\d.]+) (?:Td|Tm)\b|\(((?:\\[\s\S]|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f]*)>\s*Tj|\b(BT|ET)\b|\[((?:\((?:\\[\s\S]|[^\\)])*\)|[^\]()])*)\]\s*TJ/g)){
       if(m[1])f=m[1];else if(m[2]!==undefined){x=+m[2];y=+m[3]}
-      else if(m[4]!==undefined)b+=cp.decode(Uint8Array.from(m[4].replace(/\\([0-7]{3}|[\s\S])/g,(q,c)=>c.length===3?String.fromCharCode(parseInt(c,8)):({n:'\n',r:'\r',t:'\t'})[c]||c),c=>c.charCodeAt(0)));
-      else if(m[5]!==undefined)for(let i=0;i<m[5].length;i+=4)b+=(M[f]||{})[parseInt(m[5].slice(i,i+4),16)]||'?';
+      else if(m[4]!==undefined)b+=lit(m[4]);else if(m[5]!==undefined)b+=hex(m[5],f);
+      else if(m[7]!==undefined)for(const q of m[7].matchAll(/\(((?:\\[\s\S]|[^\\)])*)\)|<([0-9A-Fa-f]*)>/g))b+=q[1]!==undefined?lit(q[1]):hex(q[2],f);
       else if(m[6]==='BT')b='';else if(b.trim())W.push([y,x,b.trim()]);
-    }}
-  /* podpis i kwoty tego samego wiersza potrafią leżeć o ułamek punktu od siebie */
-  const L=[];W.sort((a,b)=>b[0]-a[0]).forEach(w=>{const l=L.at(-1);if(l&&l[0][0]-w[0]<=1.5)l.push(w);else L.push([w])});
+    }
+    /* podpis i kwoty tego samego wiersza potrafią leżeć o ułamek punktu od siebie */
+    let l=null;W.sort((a,b)=>b[0]-a[0]).forEach(w=>{if(l&&l[0][0]-w[0]<=1.5)l.push(w);else L.push(l=[w])})}
   return L.map(l=>l.sort((a,b)=>a[1]-b[1]).map(w=>w[2]));
 }
 const kwPl=t=>{t=String(t).replace(/[\s\u00a0]/g,'');if(/,-$/.test(t))t=t.slice(0,-2);if(/^-?\d{1,3}(\.\d{3})+(,|$)/.test(t))t=t.replace(/\./g,'');return num(t)};
@@ -1232,8 +1244,19 @@ async function ksPdf(u){
     const n=w.filter(x=>x.zm.k).length;w.forEach(x=>x.zm.n=n);if(w.length===12)return w}
   if((m=t.match(/Lista p\S*ac za miesi\S*c\s+(\S+)\s+(\d{4})/))){const i=ksKtory(m[1]),r=W.find(x=>/^NARASTAJ/.test(x[0]));if(i&&r&&r.length===16){const n=r.slice(1).map(kwPl);
     return [{Y:+m[2],i,zm:{pl:[r2(n[0]+n[1]+n[2]+n[11]),n[14],r2(n[3]+n[4]+n[5]+n[10]),r2(n[3]+n[13]+n[6]+n[0]*.0255),n[9]]}}]}}
+  if(/POLECENIE\s*WYJAZDU/.test(t))return ksDelegacja(W);
   return null;
 }
+/* polecenie wyjazdu z arkusza Excel: [kto, do wypłaty, diety, noclegi, ile diet i ile nocy wychodzi z dat wyjazdów, błędna data] */
+function ksDelegacja(W){
+  const t=W.map(w=>w.join(' ')).join('\n'),c=W.map(w=>w.join('').replace(/\s/g,'')).join('\n'),g=(x,r)=>(x.match(r)||[])[1],
+    od=t.match(/na czas od\s+\d+\.(\d+)\.(\d{4})/),kw=g(c,/WYPŁATY(\d+,\d\d)zł/),nr=g(c,/SŁUŻBOWEGONr(\d+\/\d+\/\d{4})/),kto=(g(t,/^\s*dla\s+(.+)$/m)||'').trim();
+  if(!od||!kw||!nr||!kto)throw new Error('Delegacja ma inny układ niż dotąd.');
+  const P=[...c.matchAll(/(\d+)\.(\d+)\.(\d{4})(\d+):(\d\d)\D+?(\d+)\.(\d+)\.(\d{4})(\d+):(\d\d)/g)].map(m=>m.slice(1).map(Number)).map(m=>[Date.UTC(m[2],m[1]-1,m[0],m[3],m[4]),Date.UTC(m[7],m[6]-1,m[5],m[8],m[9])]);
+  let di=0,no=0,zd='';for(let i=0;i+1<P.length;i+=2){if(P[i+1][1]<P[i][0]){zd=[P[i+1][0],P[i][0]].map(x=>dPl(new Date(x).toISOString().slice(0,10))).join('|');di++;continue}const h=(P[i+1][1]-P[i][0])/36e5,r=h%24;di+=Math.floor(h/24)+(r>8?1:r>0?.5:0);no+=Math.floor(P[i+1][1]/864e5)-Math.floor(P[i][0]/864e5)}
+  return [{Y:+od[2],i:+od[1],zm:{del:{[nr.replace(/\//g,'-')]:[kto,kwPl(kw),+g(c,/podróży(\d+)dni/)||0,+g(c,/noclegów(\d+)dni/)||0,P.length&&P.length%2===0?di:null,P.length&&P.length%2===0?no:null,...(zd?[zd]:[])]}}}];
+}
+const ksDel=M=>Object.entries(M.del||{}).sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]);
 /* treść maila: „ZUS za…” od kadr albo podatki od księgowej; data maila rozstrzyga o roku */
 function ksMail(temat,tresc,data){
   const c=String(tresc).split(/\n\s*(?:From:|Od:|-----|>|\d{1,2}[.\s]\S+[.\s]\d{4}.*napisa)/)[0].replace(/\u00a0/g,' '),t=c.replace(/\s+/g,' ');if(/zeznani/i.test(temat))return null;
@@ -1252,8 +1275,8 @@ function ksMail(temat,tresc,data){
   return Object.keys(zm).length?[{Y,i,zm}]:null;
 }
 async function ksWstaw(W,znak){
-  const N={};for(const {Y,i,zm} of W){delete zm.n;const r=N[Y]=N[Y]||JSON.parse(JSON.stringify(ksR(Y))),m=r.m[p2(i)]=r.m[p2(i)]||{};for(const k in zm)if(zm[k]!==undefined)m[k]=zm[k]}
-  const q={};for(const Y in N)q['ksiega-'+Y]=N[Y];if(znak)q['ksiega-zasady']={...ksZ(),t:znak};
+  const N={};for(const {Y,i,zm} of W){delete zm.n;const r=N[Y]=N[Y]||JSON.parse(JSON.stringify(ksR(Y))),m=r.m[p2(i)]=r.m[p2(i)]||{};for(const k in zm)if(zm[k]!==undefined)m[k]=k==='del'?{...m.del,...zm.del}:zm[k]}
+  const q={};for(const Y in N)q['ksiega-'+Y]=N[Y];if(znak)q['ksiega-zasady']={...ksZ(),t:znak,...(ksWys?{d:1}:{})};
   if(Object.keys(q).length){await serwer('stan',q);Object.assign(fs,q)}
 }
 /* maile z biura czyta serwer; ekran wyciąga z nich tylko kwoty zbiorcze, bez nazwisk pracowników */
@@ -1261,6 +1284,8 @@ async function ksPoczta(recznie){
   const t=ksZ().t,teraz=new Date().toISOString(),Y=+dzis().slice(0,4),wst=Q.rok<Y&&!fs['ksiega-'+Q.rok]&&!ksLata.has(Q.rok);if(!recznie&&!wst&&t&&Date.now()-new Date(t)<216e5)return 0;
   let od=t?plusDni(t.slice(0,10),-3):'';if(!od||wst)od=(Math.min(Q.rok,Y)-1)+'-12-20';
   let r;try{r=await serwer('ksiega',{od})}catch(e){if(/Nieznana czynno/.test(e.message)){ksStary=true;return 0}throw e}
+  /* serwer umie już delegacje, a poczta była czytana bez nich: raz od początku */
+  const pocz=(Math.min(Q.rok,Y)-1)+'-12-20';ksWys=!!r.del;if(r.del&&!ksZ().d&&od>pocz)r=await serwer('ksiega',{od:pocz});
   ksLata.add(Q.rok);const W=[];let zle=0;
   for(const l of r.listy){const a=ksMail(l.temat,l.tresc,l.data);if(a)W.push(...a);for(const b of l.pdf)try{const p=await ksPdf(unb64(b));if(p)W.push(...p)}catch(e){zle++}}
   await ksWstaw(W,teraz);if(zle)throw new Error('Nie udało się odczytać plików od biura: '+zle+'. Układ mógł się zmienić.');return W.length;
@@ -1271,7 +1296,7 @@ async function ksPlik(){
   await rob(async()=>{const W=[],zle=[];
     for(const f of F){const u=new Uint8Array(await f.arrayBuffer());
       const p=await ksPdf(u);if(p)W.push(...p);else zle.push(f.name)}
-    W.sort((a,b)=>(a.zm.k?a.zm.n:0)-(b.zm.k?b.zm.n:0));await ksWstaw(W);rys();if(zle.length)await okno(`<h3>Nie rozpoznano</h3><p>${zle.map(esc).join('<br>')}</p><p class="mut">Pasuje zestawienie roczne z księgi i lista płac w PDF, prosto z maila.</p>`,['Dobrze']);else toast('Dane z biura wczytane.')});
+    W.sort((a,b)=>(a.zm.k?a.zm.n:0)-(b.zm.k?b.zm.n:0));await ksWstaw(W);rys();if(zle.length)await okno(`<h3>Nie rozpoznano</h3><p>${zle.map(esc).join('<br>')}</p><p class="mut">Pasuje zestawienie roczne z księgi, lista płac i delegacja w PDF.</p>`,['Dobrze']);else toast('Dane z biura wczytane.')});
 }
 async function ksWklej(){
   let blad='',tx='';for(;;){const o=await okno(`<h3>Wklej treść maila od biura</h3>${blad?`<p class="zlet">${blad}</p>`:''}<label for="kw-m">Za jaki miesiąc</label><select id="kw-m">${MIES.map((m,i)=>`<option value="${i+1}"${i===(new Date().getMonth()+11)%12?' selected':''}>${m}</option>`).join('')}</select><label for="kw-t">Treść</label><textarea id="kw-t" rows="9">${esc(tx)}</textarea>`,['Wczytaj','Anuluj']);if(o.w!==0)return;

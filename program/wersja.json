@@ -1,1 +1,1 @@
-{"wersja": "1.9.1", "serwer": 1, "sha256": "5c3e635ce01804ef2f2fa4f1a3e66fcf6a59c0d311b5331d6ad3cea1dd1b09b5", "opis": "Księgowość: paliwo bez numeru rejestracyjnego liczone w 100%, z porównaniem do VAT z biura."}
+{"wersja": "1.9.2", "serwer": 1, "sha256": "a4fb10a9255144232889249d2ef403ec962143dc34c0be06139434cb97a77810", "opis": "Księgowość: delegacje doliczane do kosztów, z kontrolą dni i dat. Zakładka Księgowość czyta je z PDF."}

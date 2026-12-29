@@ -1,1 +1,1 @@
-{"wersja": "1.10.0", "serwer": 1, "sha256": "9415a3dd5a74d1497a067e16f582ab4eff78c10571d45f42cd6698162224e994", "opis": "Faktury papierowe i paragony ze zdjęciem, tabela zgodności z biurem miesiąc po miesiącu, dane od biura same z poczty."}
+{"wersja": "1.10.1", "serwer": 1, "sha256": "a33f38b78ee237c0dc1fa52c6c3e1e8c17de6caf98c994e379ac04b436487aa7", "opis": "Korekty trafiają do miesiąca, w którym rozliczyło je biuro, a VAT z nich nie liczy się drugi raz. Pod tabelą widać, skąd są różnice."}

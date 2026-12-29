@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.10.0';
+const WERSJA='1.10.1';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1104,13 +1104,29 @@ function ksRok(Y){
     n.de=r2(ksDel(M).reduce((a,x)=>a+x[1],0));n.k=r2(n.kf+n.pl+n.zu+n.de);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.v50=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv/2);n.v100=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
     w.x=w.b||n;W.push(w);
   }
+  /* korekta wystawiona później niż faktura: biuro często cofa ją do miesiąca faktury; przenosimy tylko wtedy, gdy wyraźnie zbliża to do kwot biura */
+  const kory=[],lepiej=(kw,a,b)=>Math.abs(a)-Math.abs(a+kw)>=.7*Math.abs(kw)&&(b===null||Math.abs(b)-Math.abs(b-kw)>=.7*Math.abs(kw));
+  for(const x of S||[]){
+    if(x.currency!=='PLN'||!(/kor/i.test(x.invoiceType||'')||x.netAmount<0))continue;
+    const i=+x.issueDate.slice(5,7),b=W[i-1],kv=x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount,kp=x.netAmount;if(!b)continue;let mv=0,mp=0;
+    for(let j=i-1;j>=Math.max(1,i-3);j--){
+      const a=W[j-1];if(!a.n.ilS)continue;
+      if(!mv&&Math.abs(kv)>=50&&a.M.vat!==undefined&&lepiej(kv,a.n.vat-a.M.vat,b.M.vat===undefined?null:b.n.vat-b.M.vat)){mv=j;for(const [n,q] of [[a.n,kv],[b.n,-kv]]){const d=Math.round(r2(n.vn+q))-Math.round(n.vn);n.vn=r2(n.vn+q);n.vat+=d;n.v50+=d;n.v100+=d}}
+      if(!mp&&Math.abs(kp)>=50&&a.b&&lepiej(kp,a.n.p-a.b.p,b.b?b.n.p-b.b.p:null)){mp=j;for(const [n,q] of [[a.n,kp],[b.n,-kp]]){n.p=r2(n.p+q);n.d=r2(n.p-n.k)}}
+    }
+    if(mv||mp)kory.push({nr:x.invoiceNumber,i,j:mv||mp,v:mv?kv:0,p:mp?kp:0});
+  }
   /* podatek liniowy 19% narastająco, po równo na wspólników; odliczenia przyjmujemy takie, jakie wynikają z zaliczek policzonych przez biuro */
-  const ws=Z.wsp||1;let c=0,zap=0,odl=0,cb=0,zb=0,ok=true;
-  for(const w of W){if(!w.b||!w.M.pit){ok=false}if(!ok)continue;cb=w.b.n;const p=w.M.pit[0]||0;zb+=p;if(p)odl=Math.max(0,Math.round(cb/ws-zb/.19))}
-  if(odl<50)odl=0;
-  for(const w of W){c=w.b?w.b.n:r2(c+w.x.d); /* dochód narastająco w księdze uwzględnia remanent */w.pit=Math.max(0,Math.round(Math.max(0,Math.round(c/ws-odl))*.19)-zap);zap+=w.M.pit?w.M.pit[0]||0:w.pit}
+  const ws=Z.wsp||1,odn=[];let c=0,zap=0,odl=0,cb=0,zb=0,ok=true;
+  for(const w of W){
+    c=w.b?w.b.n:r2(c+w.x.d); /* dochód narastająco w księdze uwzględnia remanent */
+    w.pit=Math.max(0,Math.round(Math.max(0,Math.round(c/ws-odl))*.19)-zap);zap+=w.M.pit?w.M.pit[0]||0:w.pit;
+    if(!w.b||!w.M.pit)ok=false;if(!ok)continue;
+    const p=w.M.pit[0]||0;cb=w.b.n;zb+=p;if(!p)continue;
+    let o=Math.max(0,Math.round(cb/ws-zb/.19));if(o<50)o=0;if(Math.abs(o-odl)>200)odn.push([w.i,o]);odl=o;
+  }
   const suma=f=>r2(W.reduce((s,w)=>s+(f(w)||0),0));
-  return {Y,W,Z,odl,ws,A,S,pap,p:suma(w=>w.x.p),k:suma(w=>w.x.k),d:c,rem:r2(c-suma(w=>w.x.d)),rocz:Math.round(Math.max(0,Math.round(c/ws-odl))*.19)};
+  return {Y,W,Z,odl,odn,kory,ws,A,S,pap,p:suma(w=>w.x.p),k:suma(w=>w.x.k),d:c,rem:r2(c-suma(w=>w.x.d)),rocz:Math.round(Math.max(0,Math.round(c/ws-odl))*.19)};
 }
 /* terminy płatności: gdy wypada wolny dzień, następny roboczy */
 function ksTermin(Y,i,dz){
@@ -1132,8 +1148,9 @@ function vKsiega(){
   if(!R.W.length)return h+`<p class="pusto">Rok ${Y} jeszcze się nie zaczął.</p>`;
   return h+(Q.v==='mies'?vKsMies(R):vKsRazem(R));
 }
+const ksKor=k=>`Korektę ${esc(k.nr)} (${ksM(k.i)}) biuro rozliczyło w miesiącu: ${ksM(k.j)}. ${[k.v?`VAT ${k.v>0?'+':''}${zl(k.v)} zł`:'',k.p?`przychód ${k.p>0?'+':''}${zl(k.p)} zł`:''].filter(Boolean).join(', ')}.`;
 function vKsRazem(R){
-  const Y=R.Y,zam=R.W.filter(w=>w.b),otw=R.W.filter(w=>!w.b),ostB=[...R.W].reverse().find(w=>w.M.vat!==undefined||w.M.zus!==undefined),bez=R.W.filter(w=>w.b&&w.b.p>0&&R.S&&!w.n.ilS);
+  const Y=R.Y,zam=R.W.filter(w=>w.b),otw=R.W.filter(w=>!w.b),ostB=[...R.W].reverse().find(w=>w.M.vat!==undefined||w.M.zus!==undefined),bez=R.W.filter(w=>w.b&&w.b.p>0&&R.S&&!w.n.ilS),por=zam.filter(w=>!bez.includes(w));
   const lm=A=>A.length?A.length===1?ksM(A[0].i):A.every((w,j)=>!j||w.i===A[j-1].i+1)?`${ksM(A[0].i)} – ${ksM(A.at(-1).i)}`:A.map(w=>ksM(w.i)).join(', '):'';
   let h=`<div class="kafle"><div class="kafel"><small>Przychód</small><b>${zl0(R.p)}</b></div><div class="kafel"><small>Koszty</small><b>${zl0(R.k)}</b></div><div class="kafel dz"><small>Dochód</small><b>${zl0(R.d)}</b></div><div class="kafel"><small>Podatek od dochodu (19%)</small><b>${zl0(R.rocz*R.ws)}</b><small>${R.ws>1?`po ${zl0(R.rocz)} na wspólnika`:''}</small></div></div>
     <p class="mut opisk">${zam.length?`Z księgi biura: ${lm(zam)}.`:'Nie ma jeszcze danych z biura.'}${otw.length?` Z faktur w KSeF i listy płac: ${lm(otw)}, to wyliczenie wstępne.`:''}${Math.abs(R.rem)>=1?` Dochód uwzględnia różnicę remanentów: ${zl0(R.rem)}.`:''}</p>`;
@@ -1146,9 +1163,9 @@ function vKsRazem(R){
     (M.zusw||[]).forEach((p,j)=>{if(p)poz.push([`ZUS za ${ksM(i)}, wspólnik ${j+1}`,p,ksTermin(Y,i,20)])});}
   const w=otw.at(-1),lista=P=>P.map(([l,k,d])=>`<div class="ksp"><span>${l}<small>${d<dzis()?'termin minął':'termin'} ${dPl(d)}</small></span><b>${zl(k)} zł</b></div>`).join('');
   if(poz.length)h+=`<div class="card"><h3>Podatki i składki od biura</h3>${lista(poz)}<div class="ksp"><span><b>Razem</b></span><b>${zl(poz.reduce((s,p)=>s+p[1],0))} zł</b></div></div>`;
-  if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. ${w.n.de?'Delegacje są już doliczone. ':'Delegacji za ten miesiąc jeszcze nie ma. '}Paragony i amortyzację dolicza biuro.</p></div>`}
-  if(zam.length&&(R.S||R.A)){const s=(A,f)=>r2(A.reduce((a,x)=>a+f(x),0)),v=zam.filter(x=>x.M.vat!==undefined);
-    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(zam)}</p>${ksTab(ksWiersz('Przychód',s(zam,x=>x.b.p),s(zam,x=>x.n.p))+ksWiersz('Koszty',s(zam,x=>x.b.k),s(zam,x=>x.n.k))+ksWiersz('Dochód',s(zam,x=>x.b.d),s(zam,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">Nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Stąd duża różnica. Faktury papierowe dodasz w „Kosztach”.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
+  if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. ${w.n.de?'Delegacje są już doliczone. ':'Delegacji za ten miesiąc jeszcze nie ma. '}Paragony i amortyzację dolicza biuro.</p>${R.kory.filter(k=>k.i===w.i).map(k=>`<p class="mut">${ksKor(k)} Nie doliczam tego drugi raz.</p>`).join('')}</div>`}
+  if(por.length&&(R.S||R.A)){const s=(A,f)=>r2(A.reduce((a,x)=>a+f(x),0)),v=por.filter(x=>x.M.vat!==undefined);
+    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(por)}</p>${ksTab(ksWiersz('Przychód',s(por,x=>x.b.p),s(por,x=>x.n.p))+ksWiersz('Koszty',s(por,x=>x.b.k),s(por,x=>x.n.k))+ksWiersz('Dochód',s(por,x=>x.b.d),s(por,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">Nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Tych miesięcy nie porównuję. Faktury papierowe dodasz w „Kosztach”.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
   h+=vKsZgod(R);
   const T=R.W.filter(x=>x.M.zus!==undefined||x.M.pl);
   if(T.length){const s=f=>T.reduce((a,x)=>a+(f(x.M)||0),0);h+=`<div class="card"><h3>Pracownicy i składki w ${Y}</h3>${[['Wynagrodzenia brutto',s(m=>m.pl&&m.pl[0])],['Do wypłaty',s(m=>m.pl&&m.pl[1])],['ZUS firmy',s(m=>m.zus)],['PIT-4R',s(m=>m.p4)],['ZUS wspólników',s(m=>(m.zusw||[]).reduce((a,b)=>a+b,0))],['VAT do zapłaty',s(m=>m.vat)],['PIT wspólników',s(m=>(m.pit||[]).reduce((a,b)=>a+b,0))]].map(([l,k])=>`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`).join('')}</div>`}
@@ -1221,11 +1238,14 @@ function ksDodaj(){
 /* miesiąc po miesiącu: różnica między wyliczeniem aplikacji a biurem */
 function vKsZgod(R){
   const T=R.W.filter(w=>w.b||w.M.vat!==undefined);if(!T.length||!R.S||!R.A)return '';
-  const ok=(b,n)=>Math.abs(n-b)<=Math.max(20,Math.abs(b)*.02),L={p:0,k:0,v:0,t:0},I={p:0,k:0,v:0,t:0},SB={p:0,k:0,v:0,t:0},SN={p:0,k:0,v:0,t:0};
+  const ok=(b,n)=>Math.abs(n-b)<=Math.max(50,Math.abs(b)*.05),L={p:0,k:0,v:0,t:0},I={p:0,k:0,v:0,t:0},SB={p:0,k:0,v:0,t:0},SN={p:0,k:0,v:0,t:0};
   const c=(x,b,n)=>{if(b===undefined||n===undefined)return '<td>–</td>';I[x]++;SB[x]+=b;SN[x]+=n;if(ok(b,n)){L[x]++;return '<td class="traf" aria-label="zgadza się">✓</td>'}return `<td>${n>b?'+':''}${ksL(n-b)}</td>`};
   const H=T.map(w=>{const br=w.b&&w.b.p>0&&!w.n.ilS;return `<tr><td>${ksM(w.i).slice(0,3)}</td>${br?'<td>brak</td>':c('p',w.b?w.b.p:undefined,w.n.p)}${c('k',w.b?w.b.k:undefined,w.n.k)}${br?'<td>brak</td>':c('v',w.M.vat,w.n.vat)}${c('t',w.M.pit?w.M.pit[0]||0:undefined,w.pit)}</tr>`}).join('');
-  const r=x=>I[x]?ok(SB[x],SN[x])?'<td class="traf" aria-label="zgadza się">✓</td>':`<td>${SN[x]>SB[x]?'+':''}${ksL(SN[x]-SB[x])}</td>`:'<td>–</td>',il=x=>`${L[x]} z ${I[x]}`;
-  return `<div class="card"><h3>Czy zgadza się z biurem</h3><div class="kst"><table><tr><th style="text-align:left">mies.</th><th>Przychód</th><th>Koszty</th><th>VAT</th><th>PIT</th></tr>${H}<tr class="r"><td>rok</td>${['p','k','v','t'].map(r).join('')}</tr></table></div><p class="mut">✓ to zgodność do 2% albo 20 zł. Liczba to o ile złotych aplikacja ma więcej (+) lub mniej (-) niż biuro. „Brak” oznacza miesiąc bez Twoich faktur sprzedaży w aplikacji. PIT jest na jednego wspólnika.</p><p>Zgodne miesiące: przychód ${il('p')}, koszty ${il('k')}, VAT ${il('v')}, PIT ${il('t')}.</p></div>`;
+  const r=x=>I[x]?ok(SB[x],SN[x])?'<td class="traf" aria-label="zgadza się">✓</td>':`<td>${SN[x]>SB[x]?'+':''}${ksL(SN[x]-SB[x])}</td>`:'<td>–</td>',il=x=>`${L[x]} z ${I[x]}`,uw=R.kory.filter(k=>T.some(w=>w.i===k.i||w.i===k.j)).map(ksKor),mn=w=>w.b&&!ok(w.b.k,w.n.k)&&w.n.k<w.b.k,wcz=T.filter(w=>R.Y===2026&&w.i<4&&mn(w)),bv=T.filter(w=>!(R.Y===2026&&w.i<4)&&mn(w)&&w.n.ilS&&w.M.vat!==undefined&&ok(w.M.vat,w.n.vat)),mies=A=>A.map(w=>ksM(w.i)).join(', ');
+  if(wcz.length)uw.push(`${mies(wcz)}: brakuje kosztów. Do końca marca 2026 r. większość sprzedawców nie musiała jeszcze wystawiać faktur w KSeF, więc biuro ma je na papierze.`);
+  if(bv.length)uw.push(`${mies(bv)}: VAT się zgadza, a kosztów jest mniej niż w księdze. Biuro ma więc koszty bez VAT-u, których nie ma w KSeF, na przykład ubezpieczenie albo umowę zlecenie.`);
+  for(const [i,o] of R.odn)uw.push(`Zaliczka na PIT za ${ksM(i)}: biuro odliczyło łącznie ${zl0(o)} na wspólnika, na przykład składki. Od następnego miesiąca aplikacja też to uwzględnia.`);
+  return `<div class="card"><h3>Czy zgadza się z biurem</h3><div class="kst"><table><tr><th style="text-align:left">mies.</th><th>Przychód</th><th>Koszty</th><th>VAT</th><th>PIT</th></tr>${H}<tr class="r"><td>rok</td>${['p','k','v','t'].map(r).join('')}</tr></table></div><p class="mut">✓ to zgodność do 5% albo 50 zł. Liczba to o ile złotych aplikacja ma więcej (+) lub mniej (-) niż biuro. „Brak” oznacza miesiąc bez Twoich faktur sprzedaży w aplikacji. PIT jest na jednego wspólnika.</p><p>Zgodne miesiące: przychód ${il('p')}, koszty ${il('k')}, VAT ${il('v')}, PIT ${il('t')}.</p>${uw.length?`<h4>Skąd różnice</h4>${uw.map(u=>`<p class="mut">${u}</p>`).join('')}`:''}</div>`;
 }
 /* paliwo bez numeru: VAT policzony na oba sposoby obok kwoty z biura */
 function vKsPaliwo(R){

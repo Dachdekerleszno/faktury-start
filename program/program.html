@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.10.2';
+const WERSJA='1.10.3';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1074,14 +1074,26 @@ function ksRozpoznaj(D){
     /uslug|najem|transport|robocizn|montaz|dzwig|kontener|roboty|prace/.test(t)?'usl':'inne';
   return {w:KSW,g,...(r?{r}:{}),...(spr?{s:1}:{}),...(pal?{p:1}:{}),o:po.replace(/\s+/g,' ').slice(0,70)};
 }
+/* drugie podejście, z zapisanego opisu i nazwy sprzedawcy: „dom” to rzeczy, które mogą być prywatne */
+const ksDom=(t,s)=>/czajnik|sztucc|patelni|garnk|garnek|posciel|recznik|kosmetyk|szampon|perfum|zabawk|traw[ay]( |$)|trawnik|nawoz|wrotycz|roslin|wled|home assistant|telewizor|konsol[ai] (do gier|sony|xbox)|pralk|lodowk|zmywark|ekspres do kaw|new era|mlb|odkurzacz|mebl|sofa|dywan/.test(t)||/drogeri|rossmann|domowe ?zakupy|aptek/.test(s);
+function ksDomysl(o,naz){
+  const t=bezOg(o||''),s=bezOg(naz||'');if(ksDom(t,s))return 'inne';
+  return /exide|varta|\d{2,3} ?ah ?\/ ?\d{3}|rozrusznik|alternator|(^| )obd|zapach sam|wycieraczk|plyn chlodn|do spryskiw/.test(t)?'auto':
+    /kolek|kolki|wpust|pir( |$)|termpir/.test(t)?'mat':
+    /spodni|bluz[ay]|kurtk|koszul|t-shirt|skarpet|polar( |$)|okular|gasnic|apteczk|badani[ae] (profil|lek|okres|wstep|kontrol)|medycyn/.test(t)||/strauss|lekarsk|medycyn/.test(s)?'bhp':
+    /iphone|smartfon|galaxy|laptop|notebook|monitor|tablet|ogloszen|portal|oprogram|subskrypc|dlugopis|segregator|pieczat|certyfikat|notar|prawn|prowizj|oplata/.test(t)||/pracuj|wydawnic|oficyn|reklam/.test(s)?'biuro':
+    /(^|[^a-z])bit(y|s|[^a-z]|$)|torx|(^| )grot|nasadk|redukcja \d|obcinacz|obceg|kombinerk|olowek|miark|poziomnic|smar|lozysk|zwijacz|przedluzacz|brzeszczot|ostrz|(^| )noz(e|yk)?( |$)|tarcz|palnik|opalark|pistolet|klucz (plask|oczk|nasad|dynam|imbus|nastaw)|lipo|dron|druk 3d/.test(t)?'narz':
+    /siatk|attyk|atyk|cynk|ocynk|tarcic|swierk|sosn|piasek|piask|zwir|lak(ier)?[ .]|emako|emali|ral ?\d{4}|rozcien|rozp[ .]|linka|propan|okap|kolano|(^| )rur[aky]|uszczelk|srub|nakretk|podkladk|kotw|zapraw|gips|tynk|listw|profil|krokw|kratownic|lacznik/.test(t)||/(^| )gaz( |$)/.test(s)?'mat':
+    /wynajem|dzierzaw|wywoz|odpad|utylizac|przeglad|naprawa|serwis|projekt|pomiar/.test(t)?'usl':'inne';
+}
 /* ile VAT-u i kosztu wolno odliczyć z tej faktury */
 function ksStawka(x,Z){
   const k=(fs[x.ksefNumber]||{}).k,sp=!k||!k.u?Z.sp[x.seller.nip]:null;if(!k)return {g:'inne',v:100,c:100,nowa:true};
-  const g=sp&&!(k.s&&sp.g==='auto')?sp.g:k.g,z={g,r:k.r||'',o:k.o,u:!!k.u||!!sp};
+  const g=sp&&!(k.s&&sp.g==='auto')?sp.g:k.g==='inne'&&!k.u?ksDomysl(k.o,x.seller.name):k.g,z={g,r:k.r||'',o:k.o,u:!!k.u||!!sp};
   if(k.u&&k.v!==undefined){z.v=k.v;z.c=k.c}else if(sp&&sp.v!==undefined){z.v=sp.v;z.c=sp.c}
   else if(g==='auto'){const a=k.r?AUTA[Z.auta[k.r]||'osob']:k.p&&Z.pal==='sprz'?[0,0,100,100]:AUTA.osob;z.v=a[2];z.c=a[3];z.bn=!k.r&&!!k.p}
   else{z.v=KAT[g][2];z.c=KAT[g][3]}
-  z.spr=!z.u&&g==='inne';return z;
+  z.dom=!z.u&&g==='inne'&&ksDom(bezOg(k.o||''),bezOg(x.seller.name||''));z.spr=z.dom||!z.u&&g==='inne'&&Math.abs(x.netAmount)>=1000;return z;
 }
 /* koszt = procent od kwoty netto powiększonej o VAT, którego nie wolno odliczyć */
 function ksKwoty(x,Z){const z=ksStawka(x,Z),vat=x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount;z.vo=r2(vat*z.v/100);z.k=r2((x.netAmount+vat-z.vo)*z.c/100);z.n=x.netAmount;return z}
@@ -1229,10 +1241,10 @@ function vKsKoszty(R){
   let h=`<div class="card"><label for="ks-m" style="margin-top:0">Okres</label><select id="ks-m" data-ks="m"><option value="">cały ${R.Y}</option>${R.W.map(w=>`<option value="${p2(w.i)}"${Q.m===p2(w.i)?' selected':''}>${ksM(w.i)}</option>`).join('')}</select>${now?`<p class="mut">Jeszcze nieprzejrzane faktury: ${now}.${ksTrwa?' Trwa pobieranie…':''}</p>`:''}</div>`;
   if(Q.g){
     const B=A.filter(([,q])=>Q.g==='spr'?q.spr:q.g===Q.g);
-    return h+`<div class="pasek"><button class="s" data-a="ksG" data-v="">← Wszystkie koszty</button></div><h3 class="ksh">${Q.g==='spr'?'Do sprawdzenia':KAT[Q.g][0]}</h3>${Q.g==='spr'?'<p class="mut opisk">Nie wiadomo, co to za koszt. Dotknij faktury i wybierz rodzaj.</p>':''}<div class="card lista">${B.map(([x,q])=>`<button class="poz" data-a="ksFak" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(x.seller.name||x.seller.nip)}</b><small>${dPl(x.issueDate)} · ${esc(q.o||x.invoiceNumber)}</small>${q.r?`<span class="tag">${esc(q.r)}</span> `:q.bn?'<span class="tag">bez numeru</span> ':''}<span class="tag${q.spr?' blad':''}">VAT ${q.v}% · koszt ${q.c}%</span></span><span class="kw">${zl(q.n)}<small>netto</small></span></button>`).join('')||'<p class="pusto">Nie ma takich faktur.</p>'}</div>`;
+    return h+`<div class="pasek"><button class="s" data-a="ksG" data-v="">← Wszystkie koszty</button></div><h3 class="ksh">${Q.g==='spr'?'Do sprawdzenia':KAT[Q.g][0]}</h3>${Q.g==='spr'?'<p class="mut opisk">Rzeczy, które mogą być do domu, i duże kwoty, których nie rozpoznaję. Na razie liczę je w 100%. Dotknij faktury, żeby zmienić, a prywatne oznacz „Poza firmą”.</p><div class="akcje opisk"><button class="s" data-a="ksFirm">Wszystkie są firmowe</button></div>':''}<div class="card lista">${B.map(([x,q])=>`<button class="poz" data-a="ksFak" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(x.seller.name||x.seller.nip)}</b><small>${dPl(x.issueDate)} · ${esc(q.o||x.invoiceNumber)}</small>${q.r?`<span class="tag">${esc(q.r)}</span> `:q.bn?'<span class="tag">bez numeru</span> ':''}<span class="tag${q.spr?' blad':''}">VAT ${q.v}% · koszt ${q.c}%</span></span><span class="kw">${zl(q.n)}<small>netto</small></span></button>`).join('')||'<p class="pusto">Nie ma takich faktur.</p>'}</div>`;
   }
   h+=vKsPap(R);
-  if(spr)h+=`<div class="card uw"><p><b>Do sprawdzenia: ${spr}</b></p><p class="mut">Na razie liczę je jako pozostałe koszty firmy: VAT 100%, koszt 100%.</p><div class="akcje"><button class="p" data-a="ksG" data-v="spr">Sprawdź</button></div></div>`;
+  if(spr)h+=`<div class="card uw"><p><b>Do sprawdzenia: ${spr}</b></p><p class="mut">Mogą być prywatne albo to duże kwoty, których nie rozpoznaję. Na razie liczę je w 100%.</p><div class="akcje"><button class="p" data-a="ksG" data-v="spr">Sprawdź</button></div></div>`;
   for(const gr in GRUPY){const K=Object.keys(KAT).filter(k=>KAT[k][1]===gr&&G[k]);if(!K.length)continue;const s=f=>K.reduce((a,k)=>a+G[k][f],0);
     h+=`<div class="card lista"><div class="ksn"><b>${GRUPY[gr]}</b><b>${zl0(s('k'))}</b></div>${K.map(k=>`<button class="poz" data-a="ksG" data-v="${k}"><span>${KAT[k][0]}<small>faktur: ${G[k].i} · netto ${zl0(G[k].n)} · VAT odliczony ${zl0(G[k].vo)}</small></span><span class="kw">${zl0(G[k].k)}<small>koszt</small></span></button>`).join('')}</div>`}
   return A.length?h:h+'<p class="pusto">Brak faktur w tym okresie.</p>';
@@ -1409,6 +1421,10 @@ async function ksOdswiez(recznie){
 }
 const AK={
   ksRok:b=>{Q.rok+=+b.dataset.v;Q.m='';Q.g='';ksBlad='';rys();ksZaraz()}, ksV:b=>{Q.v=b.dataset.v;Q.g='';rys()}, ksG:b=>{Q.g=b.dataset.v;rys();scrollTo(0,0)}, ksFak:b=>rob(()=>ksFaktura(b.dataset.nr)), ksPap:b=>rob(()=>ksPapier(b.dataset.v)), ksPapW:()=>{Q.pap=1;const y=scrollY;rys();scrollTo(0,y)}, ksOdsw:()=>ksOdswiez(true), ksPlik, ksWklej:()=>rob(ksWklej), ksPoczta:()=>rob(async()=>{toast('Czytam pocztę od biura…');const n=await ksPoczta(true);rys();toast(ksStary?'Najpierw trzeba wkleić nowy kod w Apps Script.':n?'Dane z biura wczytane.':'Nie ma nowych maili z biura.')}),
+  ksFirm:()=>rob(async()=>{
+    const Z=ksZ(),A=ksWybrane(ksRok(Q.rok)).filter(x=>ksStawka(x,Z).spr);if(!A.length)return;
+    const o=await okno(`<h3>Zaliczyć wszystkie do kosztów?</h3><p>Faktur: ${A.length}, razem ${zl(A.reduce((s,x)=>s+x.netAmount,0))} zł netto. VAT i koszt policzę w 100%.</p><p class="mut">Zakupy na prywatny użytek nie są kosztem firmy. Jeśli któryś jest prywatny, najpierw oznacz go „Poza firmą”.</p>`,['Zalicz','Anuluj']);if(o.w!==0)return;
+    const q={};for(const x of A)q[x.ksefNumber]={...fs[x.ksefNumber],k:{...fs[x.ksefNumber].k,g:'inne',u:1}};await serwer('stan',q);Object.assign(fs,q);Q.g='';rys();toast('Zapisano.')}),
   ksZap:b=>{const sp={...ksZ().sp};delete sp[b.dataset.v];ksZas({sp}).then(rys).catch(e=>toast(e.message,true))},
   strona:b=>{L.strona=b.dataset.v;L.szukaj='';rys();samZaraz()}, metoda:b=>{metoda=b.dataset.v;rys()},
   mies:b=>{const [y,m]=L.mies.split('-').map(Number);L.mies=iso(new Date(y,m-1+ +b.dataset.v,1)).slice(0,7);rys();samZaraz()},

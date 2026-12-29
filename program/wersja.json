@@ -1,1 +1,1 @@
-{"wersja": "1.10.2", "serwer": 1, "sha256": "695006a6459f9c40610d8b54580a27f647dea42bef5d4a622fe382f0e90fbba2", "opis": "Dokładniej widać, skąd są różnice z biurem: także gdy VAT z faktury rozliczono miesiąc później."}
+{"wersja": "1.10.3", "serwer": 1, "sha256": "bd2630dadfad0b19d2754eede18f28ae60e86e558544b71f282cfb00e6208cd4", "opis": "Koszty rozpoznają się same: narzędzia, materiały, odzież, akumulatory. Do sprawdzenia zostają tylko rzeczy domowe i duże nierozpoznane kwoty."}

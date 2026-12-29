@@ -19,7 +19,7 @@ button{font:inherit}button.p,button.s{min-height:44px;padding:9px 14px;border-ra
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--akt);outline-offset:2px}
 .akcje{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--tx);cursor:pointer}.seg button.on{background:var(--gr);color:#fff;font-weight:600}
-.kst{overflow-x:auto}.kst table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.kst th{font-size:12px;font-weight:400;color:var(--mut)}.kst th,.kst td{text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}.kst td:first-child{text-align:left;padding-left:0;white-space:normal}.kst .r td{font-weight:700}
+.kst{overflow-x:auto}.kst table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.kst th{font-size:12px;font-weight:400;color:var(--mut)}.kst th,.kst td{text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}.kst td:first-child{text-align:left;padding-left:0;white-space:normal}.kst .r td{font-weight:700}.kst .traf{font-weight:700;color:var(--ok)}
 .ksp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}.ksp:last-child{border:0}.ksp>span{min-width:0;overflow-wrap:anywhere}.ksp>b{white-space:nowrap;font-variant-numeric:tabular-nums}.ksn{display:flex;justify-content:space-between;padding:12px 14px;background:var(--pole);border-bottom:1px solid var(--bd);border-radius:14px 14px 0 0}.ksm>summary{justify-content:space-between;color:var(--tx)}.ksm>summary b{text-align:right;font-variant-numeric:tabular-nums}.ksm h4{margin:14px 0 0;font-size:14px}.card>h3{margin:0 0 6px;font-size:17px}.ksh{margin:12px 4px 6px}.opisk{margin:0 4px 12px}.seg4 button{font-size:15px;padding:0 2px}.ile{display:inline-block;min-width:20px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;padding:1px 5px}@media(max-width:380px){nav button{font-size:11.5px;padding-left:1px;padding-right:1px}.seg4 button{font-size:13.5px}.kst table{font-size:13px}.kst th,.kst td{padding-left:5px}}
 .sroda{text-align:center;line-height:1.25}.mies button.stanl,button.stanl{display:block;min-width:0;margin:0 auto;border:0;background:none;color:var(--mut);font-size:13px;padding:4px 14px;min-height:30px;cursor:pointer}.okr{margin:2px 0 -8px}.card .okr summary{font-size:13px;font-weight:400;color:var(--mut);min-height:34px}.akcje4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.akcje4 button{padding:6px 8px;font-size:15px;line-height:1.2}#dysk{margin:0 0 10px}#dysk:empty{display:none}
 .mies{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18px}.mies button{min-width:52px;font-size:20px}
@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.9.0';
+const WERSJA='1.9.1';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1054,7 +1054,7 @@ const AUTA={osob:['Osobowe, także prywatnie','VAT 50%, koszt 75%',50,75],dost:[
 const KSW=1; /* rośnie, gdy zmienia się rozpoznawanie i faktury trzeba przejrzeć od nowa */
 const ksLata=new Set();
 let Q={v:'razem',rok:+dzis().slice(0,4),m:'',g:''},ksTrwa=false,ksBlad='',ksStary=false,ksT=0;
-const ksR=Y=>fs['ksiega-'+Y]||{m:{}}, ksZ=()=>({bez:'osob',auta:{},sp:{},wsp:2,...fs['ksiega-zasady']}), ksKl=Y=>klucz('zakup',Y+'-01-01',Y+'-12-31','Issue').replace('|zakup|','|@|');
+const ksR=Y=>fs['ksiega-'+Y]||{m:{}}, ksZ=()=>({pal:'sprz',auta:{},sp:{},wsp:2,...fs['ksiega-zasady']}), ksKl=Y=>klucz('zakup',Y+'-01-01',Y+'-12-31','Issue').replace('|zakup|','|@|');
 const ksLista=(Y,s)=>cache[ksKl(Y).replace('@',s)];
 const bezOg=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').toLowerCase();
 
@@ -1079,24 +1079,24 @@ function ksStawka(x,Z){
   const k=(fs[x.ksefNumber]||{}).k,sp=!k||!k.u?Z.sp[x.seller.nip]:null;if(!k)return {g:'inne',v:100,c:100,nowa:true};
   const g=sp&&!(k.s&&sp.g==='auto')?sp.g:k.g,z={g,r:k.r||'',o:k.o,u:!!k.u||!!sp};
   if(k.u&&k.v!==undefined){z.v=k.v;z.c=k.c}else if(sp&&sp.v!==undefined){z.v=sp.v;z.c=sp.c}
-  else if(g==='auto'){const a=k.r?AUTA[Z.auta[k.r]||'osob']:Z.bez==='sprz'?[0,0,100,100]:AUTA[Z.bez]||AUTA.osob;z.v=a[2];z.c=a[3]}
+  else if(g==='auto'){const a=k.r?AUTA[Z.auta[k.r]||'osob']:k.p&&Z.pal==='sprz'?[0,0,100,100]:AUTA.osob;z.v=a[2];z.c=a[3];z.bn=!k.r&&!!k.p}
   else{z.v=KAT[g][2];z.c=KAT[g][3]}
-  z.spr=!z.u&&(g==='inne'||g==='auto'&&!k.r);return z;
+  z.spr=!z.u&&g==='inne';return z;
 }
 /* koszt = procent od kwoty netto powiększonej o VAT, którego nie wolno odliczyć */
 function ksKwoty(x,Z){const z=ksStawka(x,Z),vat=x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount;z.vo=r2(vat*z.v/100);z.k=r2((x.netAmount+vat-z.vo)*z.c/100);z.n=x.netAmount;return z}
 
 function ksRok(Y){
   const Z=ksZ(),B=ksR(Y),P0=ksR(Y-1).m['12'],S=ksLista(Y,'sprzedaz'),A=ksLista(Y,'zakup'),W=[],d=dzis(),ost=Y<+d.slice(0,4)?12:Y>+d.slice(0,4)?0:+d.slice(5,7);
-  const N=Array.from({length:13},()=>({p:0,vn:0,kf:0,vo:0,ile:0,ilS:0,ob:0}));
+  const N=Array.from({length:13},()=>({p:0,vn:0,kf:0,vo:0,ile:0,ilS:0,ob:0,pv:0,po:0,pi:0}));
   (S||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}n.p+=x.netAmount;n.vn+=x.vatAmount===undefined||x.vatAmount===null?x.grossAmount-x.netAmount:x.vatAmount;n.ilS++});
-  (A||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}const q=ksKwoty(x,Z);n.kf+=q.k;n.vo+=q.vo;n.ile++});
+  (A||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}const q=ksKwoty(x,Z);n.kf+=q.k;n.vo+=q.vo;n.ile++;if(q.bn){n.pv+=r2(x.grossAmount-x.netAmount);n.po+=q.vo;n.pi++}});
   for(let i=1;i<=ost;i++){
     const M=B.m[p2(i)]||{},L0=(i===1?P0:B.m[p2(i-1)])||{},k=M.k,n=N[i],w={i,M,b:null,n};
     if(k&&(k[2]||k[3]||k[7]))w.b={p:k[2],k:r2(k[3]+k[4]+k[7]+k[8]),d:k[10],n:k[9]};
     /* wynagrodzenia wchodzą w koszt miesiąca wypłaty, czyli z listy płac za poprzedni miesiąc */
     n.pl=L0.pl?L0.pl[0]:k&&k[5]||0;n.zu=L0.pl?(M.zus?Math.max(0,r2(M.zus-L0.pl[2])):L0.pl[3]):0;
-    n.k=r2(n.kf+n.pl+n.zu);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
+    n.k=r2(n.kf+n.pl+n.zu);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.v50=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv/2);n.v100=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
     w.x=w.b||n;W.push(w);
   }
   /* podatek liniowy 19% narastająco, po równo na wspólników; odliczenia przyjmujemy takie, jakie wynikają z zaliczek policzonych przez biuro */
@@ -1164,19 +1164,25 @@ function vKsKoszty(R){
   let h=`<div class="card"><label for="ks-m" style="margin-top:0">Okres</label><select id="ks-m" data-ks="m"><option value="">cały ${R.Y}</option>${R.W.map(w=>`<option value="${p2(w.i)}"${Q.m===p2(w.i)?' selected':''}>${ksM(w.i)}</option>`).join('')}</select>${now?`<p class="mut">Jeszcze nieprzejrzane faktury: ${now}.${ksTrwa?' Trwa pobieranie…':''}</p>`:''}</div>`;
   if(Q.g){
     const B=A.filter(([,q])=>Q.g==='spr'?q.spr:q.g===Q.g);
-    return h+`<div class="pasek"><button class="s" data-a="ksG" data-v="">← Wszystkie koszty</button></div><h3 class="ksh">${Q.g==='spr'?'Do sprawdzenia':KAT[Q.g][0]}</h3>${Q.g==='spr'?'<p class="mut opisk">Na tych fakturach za paliwo lub części nie ma numeru rejestracyjnego ani słowa „sprzęt” albo nie wiadomo, co to za koszt. Dotknij faktury i wybierz.</p>':''}<div class="card lista">${B.map(([x,q])=>`<button class="poz" data-a="ksFak" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(x.seller.name||x.seller.nip)}</b><small>${dPl(x.issueDate)} · ${esc(q.o||x.invoiceNumber)}</small>${q.r?`<span class="tag">${esc(q.r)}</span> `:''}<span class="tag${q.spr?' blad':''}">VAT ${q.v}% · koszt ${q.c}%</span></span><span class="kw">${zl(q.n)}<small>netto</small></span></button>`).join('')||'<p class="pusto">Nie ma takich faktur.</p>'}</div>`;
+    return h+`<div class="pasek"><button class="s" data-a="ksG" data-v="">← Wszystkie koszty</button></div><h3 class="ksh">${Q.g==='spr'?'Do sprawdzenia':KAT[Q.g][0]}</h3>${Q.g==='spr'?'<p class="mut opisk">Nie wiadomo, co to za koszt. Dotknij faktury i wybierz rodzaj.</p>':''}<div class="card lista">${B.map(([x,q])=>`<button class="poz" data-a="ksFak" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(x.seller.name||x.seller.nip)}</b><small>${dPl(x.issueDate)} · ${esc(q.o||x.invoiceNumber)}</small>${q.r?`<span class="tag">${esc(q.r)}</span> `:q.bn?'<span class="tag">bez numeru</span> ':''}<span class="tag${q.spr?' blad':''}">VAT ${q.v}% · koszt ${q.c}%</span></span><span class="kw">${zl(q.n)}<small>netto</small></span></button>`).join('')||'<p class="pusto">Nie ma takich faktur.</p>'}</div>`;
   }
-  if(spr)h+=`<div class="card uw"><p><b>Do sprawdzenia: ${spr}</b></p><p class="mut">Bez Twojej decyzji liczę je ostrożnie.</p><div class="akcje"><button class="p" data-a="ksG" data-v="spr">Sprawdź</button></div></div>`;
+  if(spr)h+=`<div class="card uw"><p><b>Do sprawdzenia: ${spr}</b></p><p class="mut">Na razie liczę je jako pozostałe koszty firmy: VAT 100%, koszt 100%.</p><div class="akcje"><button class="p" data-a="ksG" data-v="spr">Sprawdź</button></div></div>`;
   for(const gr in GRUPY){const K=Object.keys(KAT).filter(k=>KAT[k][1]===gr&&G[k]);if(!K.length)continue;const s=f=>K.reduce((a,k)=>a+G[k][f],0);
     h+=`<div class="card lista"><div class="ksn"><b>${GRUPY[gr]}</b><b>${zl0(s('k'))}</b></div>${K.map(k=>`<button class="poz" data-a="ksG" data-v="${k}"><span>${KAT[k][0]}<small>faktur: ${G[k].i} · netto ${zl0(G[k].n)} · VAT odliczony ${zl0(G[k].vo)}</small></span><span class="kw">${zl0(G[k].k)}<small>koszt</small></span></button>`).join('')}</div>`}
   return A.length?h:h+'<p class="pusto">Brak faktur w tym okresie.</p>';
 }
 function ksDodaj(){return `<div class="card"><h3>Dane z biura rachunkowego</h3><p class="mut">${ksStary?'Aplikacja nie umie jeszcze sama czytać poczty. Potrzebne jest jedno ponowne wklejenie kodu w Apps Script. Do tego czasu dodaj plik z maila albo wklej jego treść.':'Zestawienia, podatki, ZUS i listy płac wczytują się same z poczty od biura.'}</p><div class="akcje">${ksStary?'':'<button class="p" data-a="ksPoczta">Wczytaj z poczty</button>'}<button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></div>`}
+/* paliwo bez numeru: VAT policzony na oba sposoby obok kwoty z biura */
+function vKsPaliwo(R){
+  const T=R.W.filter(w=>w.n.pi&&w.M.vat!==undefined);if(!T.length)return '';
+  const l=n=>zl0(n).slice(0,-3),o=w=>{const a=Math.abs(w.n.v50-w.M.vat),b=Math.abs(w.n.v100-w.M.vat),r=w.n.v50-w.n.v100;return Math.min(a,b)<=Math.max(2,r/4)&&a!==b?(b<a?'100%':'50%'):''},P=T.map(o),ile=k=>P.filter(x=>x===k).length;
+  return `<div class="card"><h3>Paliwo bez numeru a VAT z biura</h3><div class="kst"><table><tr><th style="text-align:left">miesiąc</th><th>Biuro</th><th>przy 50%</th><th>przy 100%</th></tr>${T.map((w,i)=>`<tr><td>${ksM(w.i)} (${w.n.pi})</td><td>${l(w.M.vat)}</td><td${P[i]==='50%'?' class="traf"':''}>${l(w.n.v50)}</td><td${P[i]==='100%'?' class="traf"':''}>${l(w.n.v100)}</td></tr>`).join('')}</table></div><p class="mut">VAT do zapłaty w złotych. ${ile('100%')||ile('50%')?`Z kwotą biura zgadza się: przy 100% miesięcy ${ile('100%')}, przy 50% miesięcy ${ile('50%')}.`:'Żaden miesiąc nie rozstrzyga, bo różnica między 50% a 100% jest mniejsza niż różnica z innych faktur, na przykład takich, których nie ma w KSeF.'}</p></div>`;
+}
 function vKsZasady(R){
   const Z=R.Z,rej={};(R.A||[]).forEach(x=>{const k=(fs[x.ksefNumber]||{}).k;if(k&&k.r)rej[k.r]=(rej[k.r]||0)+1});Object.keys(Z.auta).forEach(r=>rej[r]=rej[r]||0);
   const op=(T,v)=>Object.entries(T).map(([k,a])=>`<option value="${k}"${k===v?' selected':''}>${a[0]}: ${a[1]}</option>`).join('');
   return ksDodaj()+`<div class="card"><h3>Samochody</h3>${Object.keys(rej).sort().map(r=>`<label for="ks-${esc(r)}">${esc(r)}${rej[r]?` (faktur: ${rej[r]})`:''}</label><select id="ks-${esc(r)}" data-ks="auto" data-r="${esc(r)}">${op(AUTA,Z.auta[r]||'osob')}</select>`).join('')||'<p class="mut">Numery rejestracyjne pojawią się tu same, gdy znajdą się na fakturach.</p>'}
-    <label for="ks-bez">Paliwo i części bez numeru rejestracyjnego</label><select id="ks-bez" data-ks="bez">${op({osob:['Jak samochód osobowy','VAT 50%, koszt 75%'],dost:['Jak dostawczy','VAT 50%, koszt 100%'],sprz:['Jak sprzęt','VAT 100%, koszt 100%']},Z.bez)}</select><p class="mut">Gdy na fakturze jest dopisane „sprzęt”, odliczam 100% VAT i 100% kosztu.</p></div>
+    <label for="ks-pal">Paliwo bez numeru rejestracyjnego</label><select id="ks-pal" data-ks="pal">${op({sprz:['Jak sprzęt','VAT 100%, koszt 100%'],osob:['Jak samochód','VAT 50%, koszt 75%']},Z.pal)}</select><p class="mut">Gdy na fakturze jest dopisane „sprzęt”, zawsze odliczam 100% VAT i 100% kosztu. Opony, części i serwis bez numeru liczę jak samochód.</p></div>${vKsPaliwo(R)}
     <div class="card"><h3>Podatek dochodowy</h3><label for="ks-wsp" style="margin-top:0">Liczba wspólników (udziały po równo)</label><select id="ks-wsp" data-ks="wsp">${[1,2,3,4].map(n=>`<option${n===+Z.wsp?' selected':''}>${n}</option>`).join('')}</select><p class="mut">Podatek liniowy 19%.${R.odl?` Odliczenia przyjęte tak, jak wynikają z zaliczek biura: ${zl0(R.odl)} na wspólnika.`:''}</p></div>
     ${Object.keys(Z.sp).length?`<div class="card"><h3>Zapamiętani sprzedawcy</h3>${Object.entries(Z.sp).map(([n,s])=>`<div class="ksp"><span>${esc(s.n||n)}<small>${KAT[s.g][0]}</small></span><button class="s" data-a="ksZap" data-v="${esc(n)}">Usuń</button></div>`).join('')}</div>`:''}
     <p class="mut opisk">To zestawienie pomaga pilnować liczb. O podatkach rozstrzygają wyliczenia biura rachunkowego.</p>`;

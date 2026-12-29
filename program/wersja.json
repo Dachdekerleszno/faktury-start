@@ -1,1 +1,1 @@
-{"wersja": "1.9.0", "serwer": 1, "sha256": "4a46b14dcf4f0f084473645d7b8c74c0bf5391309d6c0169b15503ae0557b3c0", "opis": "Nowa zakładka Księgowość: cały rok od 1 stycznia, dane z biura obok faktur z KSeF, podział kosztów, VAT i podatki do zapłaty."}
+{"wersja": "1.9.1", "serwer": 1, "sha256": "5c3e635ce01804ef2f2fa4f1a3e66fcf6a59c0d311b5331d6ad3cea1dd1b09b5", "opis": "Księgowość: paliwo bez numeru rejestracyjnego liczone w 100%, z porównaniem do VAT z biura."}

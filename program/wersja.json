@@ -1,1 +1,1 @@
-{"wersja": "1.10.1", "serwer": 1, "sha256": "a33f38b78ee237c0dc1fa52c6c3e1e8c17de6caf98c994e379ac04b436487aa7", "opis": "Korekty trafiają do miesiąca, w którym rozliczyło je biuro, a VAT z nich nie liczy się drugi raz. Pod tabelą widać, skąd są różnice."}
+{"wersja": "1.10.2", "serwer": 1, "sha256": "695006a6459f9c40610d8b54580a27f647dea42bef5d4a622fe382f0e90fbba2", "opis": "Dokładniej widać, skąd są różnice z biurem: także gdy VAT z faktury rozliczono miesiąc później."}

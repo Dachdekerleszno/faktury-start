@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.10.1';
+const WERSJA='1.10.2';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1104,17 +1104,24 @@ function ksRok(Y){
     n.de=r2(ksDel(M).reduce((a,x)=>a+x[1],0));n.k=r2(n.kf+n.pl+n.zu+n.de);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.v50=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv/2);n.v100=Math.round(n.vn)-Math.round(n.vo-n.po+n.pv);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
     w.x=w.b||n;W.push(w);
   }
-  /* korekta wystawiona później niż faktura: biuro często cofa ją do miesiąca faktury; przenosimy tylko wtedy, gdy wyraźnie zbliża to do kwot biura */
-  const kory=[],lepiej=(kw,a,b)=>Math.abs(a)-Math.abs(a+kw)>=.7*Math.abs(kw)&&(b===null||Math.abs(b)-Math.abs(b-kw)>=.7*Math.abs(kw));
+  /* korekta wystawiona później niż faktura: biuro często cofa ją do miesiąca faktury; przenosimy tylko wtedy, gdy tłumaczy to prawie całą różnicę wobec biura */
+  const kory=[],lepiej=(kw,a,b)=>Math.abs(a+kw)<=.25*Math.abs(kw)&&(b===null||Math.abs(b-kw)<=.25*Math.abs(kw)),przVat=(n,q)=>{const d=Math.round(r2(n.vn+q))-Math.round(n.vn);n.vn=r2(n.vn+q);n.vat+=d;n.v50+=d;n.v100+=d};
   for(const x of S||[]){
     if(x.currency!=='PLN'||!(/kor/i.test(x.invoiceType||'')||x.netAmount<0))continue;
     const i=+x.issueDate.slice(5,7),b=W[i-1],kv=x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount,kp=x.netAmount;if(!b)continue;let mv=0,mp=0;
     for(let j=i-1;j>=Math.max(1,i-3);j--){
       const a=W[j-1];if(!a.n.ilS)continue;
-      if(!mv&&Math.abs(kv)>=50&&a.M.vat!==undefined&&lepiej(kv,a.n.vat-a.M.vat,b.M.vat===undefined?null:b.n.vat-b.M.vat)){mv=j;for(const [n,q] of [[a.n,kv],[b.n,-kv]]){const d=Math.round(r2(n.vn+q))-Math.round(n.vn);n.vn=r2(n.vn+q);n.vat+=d;n.v50+=d;n.v100+=d}}
+      if(!mv&&Math.abs(kv)>=50&&a.M.vat!==undefined&&lepiej(kv,a.n.vat-a.M.vat,b.M.vat===undefined?null:b.n.vat-b.M.vat)){mv=j;przVat(a.n,kv);przVat(b.n,-kv)}
       if(!mp&&Math.abs(kp)>=50&&a.b&&lepiej(kp,a.n.p-a.b.p,b.b?b.n.p-b.b.p:null)){mp=j;for(const [n,q] of [[a.n,kp],[b.n,-kp]]){n.p=r2(n.p+q);n.d=r2(n.p-n.k)}}
     }
     if(mv||mp)kory.push({nr:x.invoiceNumber,i,j:mv||mp,v:mv?kv:0,p:mp?kp:0});
+  }
+  /* VAT z jednej faktury rozliczony przez biuro miesiąc później: nadwyżka w jednym miesiącu i taki sam brak w następnym */
+  for(let i=1;i<W.length;i++){
+    const a=W[i-1],b=W[i];if(!a.n.ilS||!b.n.ilS||a.M.vat===undefined||b.M.vat===undefined)continue;
+    const da=a.n.vat-a.M.vat,db=b.n.vat-b.M.vat,ile=v=>Math.abs(da-v)+Math.abs(db+v);
+    const x=S.filter(x=>x.currency==='PLN'&&+x.issueDate.slice(5,7)===i&&x.vatAmount>=500&&Math.abs(da-x.vatAmount)<=.05*x.vatAmount&&Math.abs(db+x.vatAmount)<=.05*x.vatAmount).sort((x,y)=>ile(x.vatAmount)-ile(y.vatAmount))[0];
+    if(x){przVat(a.n,-x.vatAmount);przVat(b.n,x.vatAmount);kory.push({f:1,nr:x.invoiceNumber,i,j:i+1,v:x.vatAmount,p:0})}
   }
   /* podatek liniowy 19% narastająco, po równo na wspólników; odliczenia przyjmujemy takie, jakie wynikają z zaliczek policzonych przez biuro */
   const ws=Z.wsp||1,odn=[];let c=0,zap=0,odl=0,cb=0,zb=0,ok=true;
@@ -1148,7 +1155,7 @@ function vKsiega(){
   if(!R.W.length)return h+`<p class="pusto">Rok ${Y} jeszcze się nie zaczął.</p>`;
   return h+(Q.v==='mies'?vKsMies(R):vKsRazem(R));
 }
-const ksKor=k=>`Korektę ${esc(k.nr)} (${ksM(k.i)}) biuro rozliczyło w miesiącu: ${ksM(k.j)}. ${[k.v?`VAT ${k.v>0?'+':''}${zl(k.v)} zł`:'',k.p?`przychód ${k.p>0?'+':''}${zl(k.p)} zł`:''].filter(Boolean).join(', ')}.`;
+const ksKor=k=>k.f?`Z kwot biura wynika, że VAT z faktury ${esc(k.nr)} (${ksM(k.i)}, ${zl(k.v)} zł) rozliczono w miesiącu: ${ksM(k.j)}.`:`Z kwot biura wynika, że korektę ${esc(k.nr)} (${ksM(k.i)}) rozliczono w miesiącu: ${ksM(k.j)}. ${[k.v?`VAT ${k.v>0?'+':''}${zl(k.v)} zł`:'',k.p?`przychód ${k.p>0?'+':''}${zl(k.p)} zł`:''].filter(Boolean).join(', ')}.`;
 function vKsRazem(R){
   const Y=R.Y,zam=R.W.filter(w=>w.b),otw=R.W.filter(w=>!w.b),ostB=[...R.W].reverse().find(w=>w.M.vat!==undefined||w.M.zus!==undefined),bez=R.W.filter(w=>w.b&&w.b.p>0&&R.S&&!w.n.ilS),por=zam.filter(w=>!bez.includes(w));
   const lm=A=>A.length?A.length===1?ksM(A[0].i):A.every((w,j)=>!j||w.i===A[j-1].i+1)?`${ksM(A[0].i)} – ${ksM(A.at(-1).i)}`:A.map(w=>ksM(w.i)).join(', '):'';

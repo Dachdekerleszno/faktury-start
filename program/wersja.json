@@ -1,1 +1,1 @@
-{"wersja": "1.8.5", "serwer": 1, "sha256": "0e89892f3203ec01e2e180180f8f43e9680d6283d217d11d4a043f3737c1f7ff", "opis": "Lista faktur pobiera się sama, górna część ekranu jest niższa."}
+{"wersja": "1.9.0", "serwer": 1, "sha256": "4a46b14dcf4f0f084473645d7b8c74c0bf5391309d6c0169b15503ae0557b3c0", "opis": "Nowa zakładka Księgowość: cały rok od 1 stycznia, dane z biura obok faktur z KSeF, podział kosztów, VAT i podatki do zapłaty."}

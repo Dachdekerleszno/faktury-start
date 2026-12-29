@@ -19,6 +19,8 @@ button{font:inherit}button.p,button.s{min-height:44px;padding:9px 14px;border-ra
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--akt);outline-offset:2px}
 .akcje{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--tx);cursor:pointer}.seg button.on{background:var(--gr);color:#fff;font-weight:600}
+.kst{overflow-x:auto}.kst table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.kst th{font-size:12px;font-weight:400;color:var(--mut)}.kst th,.kst td{text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}.kst td:first-child{text-align:left;padding-left:0;white-space:normal}.kst .r td{font-weight:700}
+.ksp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)}.ksp:last-child{border:0}.ksp>span{min-width:0;overflow-wrap:anywhere}.ksp>b{white-space:nowrap;font-variant-numeric:tabular-nums}.ksn{display:flex;justify-content:space-between;padding:12px 14px;background:var(--pole);border-bottom:1px solid var(--bd);border-radius:14px 14px 0 0}.ksm>summary{justify-content:space-between;color:var(--tx)}.ksm>summary b{text-align:right;font-variant-numeric:tabular-nums}.ksm h4{margin:14px 0 0;font-size:14px}.card>h3{margin:0 0 6px;font-size:17px}.ksh{margin:12px 4px 6px}.opisk{margin:0 4px 12px}.seg4 button{font-size:15px;padding:0 2px}.ile{display:inline-block;min-width:20px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;padding:1px 5px}@media(max-width:380px){nav button{font-size:11.5px;padding-left:1px;padding-right:1px}.seg4 button{font-size:13.5px}.kst table{font-size:13px}.kst th,.kst td{padding-left:5px}}
 .sroda{text-align:center;line-height:1.25}.mies button.stanl,button.stanl{display:block;min-width:0;margin:0 auto;border:0;background:none;color:var(--mut);font-size:13px;padding:4px 14px;min-height:30px;cursor:pointer}.okr{margin:2px 0 -8px}.card .okr summary{font-size:13px;font-weight:400;color:var(--mut);min-height:34px}.akcje4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.akcje4 button{padding:6px 8px;font-size:15px;line-height:1.2}#dysk{margin:0 0 10px}#dysk:empty{display:none}
 .mies{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:18px}.mies button{min-width:52px;font-size:20px}
 .mut,small{color:var(--mut);font-size:13px}small{display:block}.pusto{text-align:center;color:var(--mut);padding:24px 0}.suma{margin:14px 4px 8px}
@@ -46,7 +48,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <div id="test" hidden>TRYB TESTOWY: faktury bez mocy prawnej</div>
 <header><div class="gora"><img src="data:image/png;base64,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" alt="Dach Deker Wąsik" width="92" height="68"><div><h1>Faktury KSeF</h1><small id="prac" role="status" hidden>pracuję…</small></div><button id="motyw" type="button"></button><button id="wyloguj" type="button" aria-label="Zamknij i wyloguj" title="Zamknij i wyloguj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></div></header>
 <main><p class="pusto">Wczytuję…</p></main>
-<nav><button data-t="faktury"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h3"/></svg>Faktury</button><button data-t="wystaw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Wystaw</button><button data-t="klienci"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/></svg>Klienci</button><button data-t="ustawienia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Ustawienia</button></nav>
+<nav><button data-t="faktury"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h3"/></svg>Faktury</button><button data-t="wystaw"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Wystaw</button><button data-t="klienci"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/></svg>Klienci</button><button data-t="ksiega"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18.5h6"/></svg>Księgowość</button><button data-t="ustawienia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Ustawienia</button></nav>
 <dialog id="okno"></dialog><dialog id="zamek" aria-label="Aplikacja zablokowana"></dialog><div id="toast" role="alert"></div>
 <script>/* Kod QR: qrcode-generator 2.0.4, Kazuhiko Arase, licencja MIT */
 var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
@@ -396,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.8.5';
+const WERSJA='1.9.0';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -417,7 +419,7 @@ async function rob(f){
 }
 function okno(html,przyciski){return new Promise(ok=>{
   const d=$('#okno');d.innerHTML=html+`<div class="akcje">${przyciski.map((p,i)=>`<button type="button" class="${i?'s':'p'}" data-okno="${i}">${p}</button>`).join('')}</div>`;
-  const z=w=>{const v={};d.querySelectorAll('input,textarea').forEach(e=>v[e.id]=e.type==='checkbox'?e.checked:e.value);d.onclick=d.oncancel=null;d.close();ok({w,v})};
+  const z=w=>{const v={};d.querySelectorAll('input,textarea,select').forEach(e=>v[e.id]=e.type==='checkbox'?e.checked:e.value);d.onclick=d.oncancel=null;d.close();ok({w,v})};
   d.oncancel=e=>{e.preventDefault();z(-1)};d.onclick=e=>{const b=e.target.closest('[data-okno]');if(b)z(+b.dataset.okno)};d.showModal();d.scrollTop=0})}
 
 /* ---------- blokada aplikacji ---------- */
@@ -434,7 +436,7 @@ function zablokuj(){
     const proba=async q=>{
       if(trwa)return;trwa=true;pisz('Sprawdzam…');
       try{const r=await wolaj('odblokuj',q);if(r.blad){pisz(r.blad);if(r.zapomnij){bio.jest=false;$('#z-palec').hidden=true;doStart({co:'zapomnij'})}}
-        else{ses=r.ses;zamekP=null;d.onclose=d.onclick=d.onkeydown=null;d.close();document.documentElement.classList.remove('zamk');ukryto=0;ok();samZaraz()}}
+        else{ses=r.ses;zamekP=null;d.onclose=d.onclick=d.onkeydown=null;d.close();document.documentElement.classList.remove('zamk');ukryto=0;ok();samZaraz();ksZaraz()}}
       catch(e){pisz(e.message)}
       kod='';pokaz();trwa=false;
     };
@@ -447,7 +449,7 @@ function zablokuj(){
 }
 let zamekP_proba=null;
 const minBlok=()=>+(ust.blokMin||5);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)ukryto=Date.now();else if(blokada&&ukryto&&Date.now()-ukryto>=minBlok()*60000)zamknij();else{samBlad='';samZaraz()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ukryto=Date.now();else if(blokada&&ukryto&&Date.now()-ukryto>=minBlok()*60000)zamknij();else{samBlad='';samZaraz();ksZaraz()}});
 /* przepustka przestaje działać także na serwerze */
 function zamknij(){if(zamekP)return;if(ses)wolaj('zamknij').catch(()=>{});zablokuj()}
 /* „Zamknij i wyloguj”: zapisuje szkic, kasuje przepustkę, a strona startowa usuwa aplikację z ekranu */
@@ -504,7 +506,6 @@ async function aktualizuj(){
   if(F){zapRob();await robKol} toast('Pobieram nową wersję…');const r=await serwer('aktualizuj');if(!r.wersja){akt={};rys();return toast('Masz najnowszą wersję.')}
   if(zeStart()){toast('Uruchamiam nową wersję…');doStart({co:'odswiez'})}else await okno(`<h3>Wersja ${esc(r.wersja)} jest gotowa</h3><p>Zamknij aplikację i otwórz ją ponownie.</p>`,['Dobrze']);
 }
-/* po otwarciu aplikacji lista bieżącego okresu odświeża się sama, w tle i najwyżej co pół godziny (KSeF ogranicza liczbę zapytań) */
 /* lista pobiera się sama: po otwarciu, odblokowaniu i powrocie do aplikacji oraz po zmianie zakładki lub okresu.
    Pobrana przed chwilą nie jest pobierana drugi raz, bo KSeF pozwala tylko na kilkanaście takich zapytań na godzinę. */
 let samTrwa=false,samT=0,samBlad='';
@@ -614,11 +615,11 @@ async function ustStan(nr,zm){
   const s=fs[nr],od=()=>{if(pw)rys();else if($('#lista')){const A=widoczne();if(A)$('#lista').innerHTML=vLista(A)}}; fs[nr]={...s,...zm};od();
   try{await serwer('stan',{[nr]:fs[nr]})}catch(e){if(s)fs[nr]=s;else delete fs[nr];od();throw e}
 }
-async function pobierzXml(brak,od,d,c,strona=L.strona){
+async function pobierzXml(brak,od,d,c,strona=L.strona,typ=L.typ){
   const P=[],ma=new Set();
   for(const x of brak){const nr=x.ksefNumber,u=await xmlMam(nr);if(u){ma.add(nr);P.push({nr,nazwa:nr+'.xml',u})}}
   if(brak.length-ma.size>5)try{const chce=new Set(brak.map(x=>x.ksefNumber));
-    for(const [a,b] of kawalki(od,d)){const r=await c.paczka(strona,zCzasem(a),zCzasem(b,1),L.typ);
+    for(const [a,b] of kawalki(od,d)){const r=await c.paczka(strona,zCzasem(a),zCzasem(b,1),typ);
       for(const f of r.pliki){const nr=f.name.split('/').pop().replace(/\.xml$/i,'');if(chce.has(nr)&&!ma.has(nr)){ma.add(nr);P.push({nr,nazwa:nr+'.xml',u:f.data});xmlZap(nr,f.data)}}}}
   catch(e){P.blad=e.message}
   /* czego nie dała paczka, pobieramy po jednej, aż do limitu KSeF */
@@ -1006,7 +1007,7 @@ function rys(){
   motyw();
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   $('#test').hidden=env()!=='test';
-  $('main').innerHTML=pw?vPodglad():tab==='faktury'?vFaktury():tab==='wystaw'?vWystaw():tab==='klienci'?vKlienci():vUst(); licz(); slad(); hist();
+  $('main').innerHTML=pw?vPodglad():tab==='faktury'?vFaktury():tab==='wystaw'?vWystaw():tab==='klienci'?vKlienci():tab==='ksiega'?vKsiega():vUst(); licz(); slad(); hist();
 }
 /* ---------- cofanie zmian i kopia robocza faktury ---------- */
 let cof=[],ost='',ostId='',robJest=false,robKol=Promise.resolve(),robT;
@@ -1040,10 +1041,264 @@ function hist(){
 function wstecz(e){
   const s=(e&&e.state&&e.state.e)||'faktury',d=$('#okno'),zP=!!pw; if(d.open&&d.oncancel)d.oncancel({preventDefault(){}});
   if(!pw&&tab==='klienci'&&kZm()){if(wlasnyWstecz())stos.push(s);else try{google.script.history.push({e:'klient'},{},'')}catch(x){}rob(zamKl);return}
-  if(s.startsWith('f:')&&ostPw&&'f:'+ostPw.nr===s)pw=ostPw;else{pw=null;if(tab==='klienci')kE=null;tab=s==='klient'?'klienci':['wystaw','klienci','ustawienia'].includes(s)?s:'faktury'}
+  if(s.startsWith('f:')&&ostPw&&'f:'+ostPw.nr===s)pw=ostPw;else{pw=null;if(tab==='klienci')kE=null;tab=s==='klient'?'klienci':['wystaw','klienci','ksiega','ustawienia'].includes(s)?s:'faktury'}
   zHist=true;rys();zHist=false;scrollTo(0,zP&&!pw?skrol:0);
 }
+/* ---------- Księgowość: dane z biura rachunkowego obok wyliczenia z faktur w KSeF ----------
+   Dane biura leżą w fs['ksiega-ROK'] = {m:{'01':{k:[kolumny księgi],vat,pit:[na wspólnika],zus,zusw,p4,pl:[brutto,netto,składki pracowników,składki firmy,zaliczki]}},z,t},
+   zasady w fs['ksiega-zasady'], a rozpoznanie faktury w fs[numer KSeF].k = {w,g,r,s,p,o} i po ręcznej zmianie u,v,c. */
+const KAT={mat:['Materiały budowlane','budowa',100,100],usl:['Podwykonawcy, najem, transport','budowa',100,100],noc:['Noclegi i wyżywienie','budowa',0,100],
+  auto:['Samochody: paliwo, części, serwis','auto',50,75],spp:['Paliwo do sprzętu','firma',100,100],narz:['Narzędzia i sprzęt','firma',100,100],bhp:['Odzież robocza i BHP','firma',100,100],biuro:['Biuro, telefon, księgowość','firma',100,100],inne:['Pozostałe','firma',100,100],nie:['Poza firmą','nie',0,0]};
+const GRUPY={budowa:'Koszty budów',firma:'Koszty firmy',auto:'Samochody',nie:'Nie rozliczam'};
+const AUTA={osob:['Osobowe, także prywatnie','VAT 50%, koszt 75%',50,75],dost:['Dostawcze lub ciężarowe','VAT 50%, koszt 100%',50,100],firm:['Tylko do firmy, zgłoszone na VAT-26','VAT 100%, koszt 100%',100,100],pryw:['Prywatne auto wspólnika','VAT 50%, koszt 20%',50,20]};
+const KSW=1; /* rośnie, gdy zmienia się rozpoznawanie i faktury trzeba przejrzeć od nowa */
+const ksLata=new Set();
+let Q={v:'razem',rok:+dzis().slice(0,4),m:'',g:''},ksTrwa=false,ksBlad='',ksStary=false,ksT=0;
+const ksR=Y=>fs['ksiega-'+Y]||{m:{}}, ksZ=()=>({bez:'osob',auta:{},sp:{},wsp:2,...fs['ksiega-zasady']}), ksKl=Y=>klucz('zakup',Y+'-01-01',Y+'-12-31','Issue').replace('|zakup|','|@|');
+const ksLista=(Y,s)=>cache[ksKl(Y).replace('@',s)];
+const bezOg=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').toLowerCase();
+
+/* co jest na fakturze: rodzaj kosztu, numer rejestracyjny albo dopisek „sprzęt” */
+function ksRozpoznaj(D){
+  const po=D.poz.map(p=>p.n).join(' ; '),t=bezOg(po),s=bezOg(D.sp.nazwa),dop=[...D.opis,D.uwagi].join(' ; '),u=bezOg(dop);
+  let r='';for(const m of dop.toUpperCase().matchAll(/(?<![A-Z0-9])([BCDEFGKLNOPRSTWZ][A-Z]{1,2})[ -]?([0-9][0-9A-Z]{3,4})(?![A-Z0-9])/g))if(!/^(FS|FV|FA|WZ|ZK|PZ|ZS|NR|ZW|ZL|GTU|KOR)$/.test(m[1])){r=m[1]+m[2];break}
+  if(!r){const m=(po+' ; '+dop).toUpperCase().match(/REJ[A-Z.]*[\s:.]*([A-Z]{2,3})[ -]?([0-9][0-9A-Z]{3,4})(?![A-Z0-9])/);if(m)r=m[1]+m[2]}
+  const spr=!r&&/sprzet|agregat|zageszczark|pilark|kosiark|kanister|maszyn/.test(u);
+  const pal=/olej nap|oleju nap|diesel|benzyn|etylin|(^|[^a-z])on( act|$|[^a-z])|pb ?9[58]|lpg|efecta|verva|v-power|fuelsave|adblue|cn ?2710/.test(t)&&!/filtr/.test(t);
+  const narz=/hilti|pilark|wkretark|wiertark|wiertl|mlot|szlifierk|narzedz|li-ion|bosch|makita|milwaukee|dewalt|drabin|rusztow|walizka/;
+  let g=pal?(spr?'spp':'auto'):/nocleg|hotel|pokoj|wyzywien|gastronom|restaurac|obiad|catering/.test(t)?'noc':narz.test(t)?'narz':
+    r||/opon|akcel|akumulator.*(12 ?v|\d ?ah)|filtr|klock|hamul|olej siln|spryskiw|wulkaniz|przeglad tech|lakiernicz|myjni|parking|autostrad|zarowk/.test(t)||/auto ?czesc|motoryz|tyres|opony|wulkan|mechanik/.test(s)?'auto':
+    /obuwi|buty|odziez|rekawic|kask|bhp|ochronn|maska|ffp|kombinezon|szelk/.test(t)?'bhp':
+    /telekom|abonament|internet|telefon|ksiegow|toner|papier|kurier|paczk|przesylk|hosting|domen|licencj|mysz|drukark|energi[ai] el|reklam|ubezpiecz|backup/.test(t)?'biuro':
+    /weln|lat[ay]( |$)|kontrlat|membran|blach|dachowk|gont|pap[aey]( |$)|rynn|pian[ay]|wkret|gwozdz|tasm|klej|silikon|styropian|cement|drewn|desk|osb|plyt|okn[oa]|obrobk|farb|grunt|foli[ai]|plandek|komin/.test(t)||/budowl|dachow|hurtown/.test(s)?'mat':
+    /uslug|najem|transport|robocizn|montaz|dzwig|kontener|roboty|prace/.test(t)?'usl':'inne';
+  return {w:KSW,g,...(r?{r}:{}),...(spr?{s:1}:{}),...(pal?{p:1}:{}),o:po.replace(/\s+/g,' ').slice(0,70)};
+}
+/* ile VAT-u i kosztu wolno odliczyć z tej faktury */
+function ksStawka(x,Z){
+  const k=(fs[x.ksefNumber]||{}).k,sp=!k||!k.u?Z.sp[x.seller.nip]:null;if(!k)return {g:'inne',v:100,c:100,nowa:true};
+  const g=sp&&!(k.s&&sp.g==='auto')?sp.g:k.g,z={g,r:k.r||'',o:k.o,u:!!k.u||!!sp};
+  if(k.u&&k.v!==undefined){z.v=k.v;z.c=k.c}else if(sp&&sp.v!==undefined){z.v=sp.v;z.c=sp.c}
+  else if(g==='auto'){const a=k.r?AUTA[Z.auta[k.r]||'osob']:Z.bez==='sprz'?[0,0,100,100]:AUTA[Z.bez]||AUTA.osob;z.v=a[2];z.c=a[3]}
+  else{z.v=KAT[g][2];z.c=KAT[g][3]}
+  z.spr=!z.u&&(g==='inne'||g==='auto'&&!k.r);return z;
+}
+/* koszt = procent od kwoty netto powiększonej o VAT, którego nie wolno odliczyć */
+function ksKwoty(x,Z){const z=ksStawka(x,Z),vat=x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount;z.vo=r2(vat*z.v/100);z.k=r2((x.netAmount+vat-z.vo)*z.c/100);z.n=x.netAmount;return z}
+
+function ksRok(Y){
+  const Z=ksZ(),B=ksR(Y),P0=ksR(Y-1).m['12'],S=ksLista(Y,'sprzedaz'),A=ksLista(Y,'zakup'),W=[],d=dzis(),ost=Y<+d.slice(0,4)?12:Y>+d.slice(0,4)?0:+d.slice(5,7);
+  const N=Array.from({length:13},()=>({p:0,vn:0,kf:0,vo:0,ile:0,ilS:0,ob:0}));
+  (S||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}n.p+=x.netAmount;n.vn+=x.vatAmount===undefined||x.vatAmount===null?x.grossAmount-x.netAmount:x.vatAmount;n.ilS++});
+  (A||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}const q=ksKwoty(x,Z);n.kf+=q.k;n.vo+=q.vo;n.ile++});
+  for(let i=1;i<=ost;i++){
+    const M=B.m[p2(i)]||{},L0=(i===1?P0:B.m[p2(i-1)])||{},k=M.k,n=N[i],w={i,M,b:null,n};
+    if(k&&(k[2]||k[3]||k[7]))w.b={p:k[2],k:r2(k[3]+k[4]+k[7]+k[8]),d:k[10],n:k[9]};
+    /* wynagrodzenia wchodzą w koszt miesiąca wypłaty, czyli z listy płac za poprzedni miesiąc */
+    n.pl=L0.pl?L0.pl[0]:k&&k[5]||0;n.zu=L0.pl?(M.zus?Math.max(0,r2(M.zus-L0.pl[2])):L0.pl[3]):0;
+    n.k=r2(n.kf+n.pl+n.zu);n.p=r2(n.p);n.d=r2(n.p-n.k);n.vat=Math.round(n.vn)-Math.round(n.vo);n.kf=r2(n.kf);n.vo=r2(n.vo);n.vn=r2(n.vn);
+    w.x=w.b||n;W.push(w);
+  }
+  /* podatek liniowy 19% narastająco, po równo na wspólników; odliczenia przyjmujemy takie, jakie wynikają z zaliczek policzonych przez biuro */
+  const ws=Z.wsp||1;let c=0,zap=0,odl=0,cb=0,zb=0,ok=true;
+  for(const w of W){if(!w.b||!w.M.pit){ok=false}if(!ok)continue;cb=w.b.n;const p=w.M.pit[0]||0;zb+=p;if(p)odl=Math.max(0,Math.round(cb/ws-zb/.19))}
+  if(odl<50)odl=0;
+  for(const w of W){c=w.b?w.b.n:r2(c+w.x.d); /* dochód narastająco w księdze uwzględnia remanent */w.pit=Math.max(0,Math.round(Math.max(0,Math.round(c/ws-odl))*.19)-zap);zap+=w.M.pit?w.M.pit[0]||0:w.pit}
+  const suma=f=>r2(W.reduce((s,w)=>s+(f(w)||0),0));
+  return {Y,W,Z,odl,ws,A,S,p:suma(w=>w.x.p),k:suma(w=>w.x.k),d:c,rem:r2(c-suma(w=>w.x.d)),rocz:Math.round(Math.max(0,Math.round(c/ws-odl))*.19)};
+}
+/* terminy płatności: gdy wypada wolny dzień, następny roboczy */
+function ksTermin(Y,i,dz){
+  let d=iso(new Date(Y,i,dz));const sw=['01-01','01-06','05-01','05-03','08-15','11-01','11-11','12-24','12-25','12-26'];
+  while([0,6].includes(new Date(d+'T12:00').getDay())||sw.includes(d.slice(5)))d=plusDni(d,1);return d;
+}
+const zl0=n=>Math.round(num(n)).toLocaleString('pl-PL',{useGrouping:'always'})+' zł', ksM=(i,Y)=>MIES[i-1]+(Y?' '+Y:'');
+const ksL=n=>zl0(n).slice(0,-3);
+const ksWiersz=(l,b,n,o)=>`<tr${o?' class="r"':''}><td>${l}</td><td>${b===null?'–':ksL(b)}</td><td>${n===null?'–':ksL(n)}</td><td>${b===null||n===null?'–':ksL(r2(n-b))}</td></tr>`;
+const ksTab=t=>`<div class="kst"><table><tr><th style="text-align:left">w złotych</th><th>Biuro</th><th>KSeF</th><th>Różnica</th></tr>${t}</table></div>`;
+
+function vKsiega(){
+  const R=ksRok(Q.rok),Y=Q.rok,akt=Y===+dzis().slice(0,4),B=ksR(Y),spr=(R.A||[]).filter(x=>x.currency==='PLN'&&ksStawka(x,R.Z).spr).length;
+  let h=`<div class="card"><div class="mies" style="margin:0 0 10px"><button class="s" data-a="ksRok" data-v="-1" aria-label="Poprzedni rok">‹</button><div class="sroda"><b>${Y}</b><button type="button" class="stanl" data-a="ksOdsw" aria-label="Odśwież dane">${akt?'od 1 stycznia do dziś':'cały rok'} <span aria-hidden="true">↻</span></button></div><button class="s" data-a="ksRok" data-v="1" ${Y>+dzis().slice(0,4)?'disabled':''} aria-label="Następny rok">›</button></div>
+    <div class="seg seg4">${[['razem','Razem'],['mies','Miesiące'],['koszty','Koszty'],['zasady','Zasady']].map(([k,l])=>`<button data-a="ksV" data-v="${k}" class="${Q.v===k?'on':''}">${l}${k==='koszty'&&spr?` <span class="ile">${spr}</span>`:''}</button>`).join('')}</div></div>`;
+  if(ksBlad)h+=`<div class="card uw"><p>${esc(ksBlad)}</p><div class="akcje"><button class="s" data-a="ksOdsw">Spróbuj ponownie</button></div></div>`;
+  if(Q.v==='zasady')return h+vKsZasady(R);
+  if(Q.v==='koszty')return h+vKsKoszty(R);
+  if(!R.W.length)return h+`<p class="pusto">Rok ${Y} jeszcze się nie zaczął.</p>`;
+  return h+(Q.v==='mies'?vKsMies(R):vKsRazem(R));
+}
+function vKsRazem(R){
+  const Y=R.Y,zam=R.W.filter(w=>w.b),otw=R.W.filter(w=>!w.b),ostB=[...R.W].reverse().find(w=>w.M.vat!==undefined||w.M.zus!==undefined),bez=R.W.filter(w=>w.b&&w.b.p>0&&R.S&&!w.n.ilS);
+  const lm=A=>A.length?A.length===1?ksM(A[0].i):A.every((w,j)=>!j||w.i===A[j-1].i+1)?`${ksM(A[0].i)} – ${ksM(A.at(-1).i)}`:A.map(w=>ksM(w.i)).join(', '):'';
+  let h=`<div class="kafle"><div class="kafel"><small>Przychód</small><b>${zl0(R.p)}</b></div><div class="kafel"><small>Koszty</small><b>${zl0(R.k)}</b></div><div class="kafel dz"><small>Dochód</small><b>${zl0(R.d)}</b></div><div class="kafel"><small>Podatek od dochodu (19%)</small><b>${zl0(R.rocz*R.ws)}</b><small>${R.ws>1?`po ${zl0(R.rocz)} na wspólnika`:''}</small></div></div>
+    <p class="mut opisk">${zam.length?`Z księgi biura: ${lm(zam)}.`:'Nie ma jeszcze danych z biura.'}${otw.length?` Z faktur w KSeF i listy płac: ${lm(otw)}, to wyliczenie wstępne.`:''}${Math.abs(R.rem)>=1?` Dochód uwzględnia różnicę remanentów: ${zl0(R.rem)}.`:''}</p>`;
+  const poz=[];
+  if(ostB){const M=ostB.M,i=ostB.i;
+    if(M.vat!==undefined)poz.push([`VAT za ${ksM(i)}`,M.vat,ksTermin(Y,i,25)]);
+    if(M.pit)M.pit.forEach((p,j)=>{if(p)poz.push([`PIT za ${ksM(i)}, wspólnik ${j+1}`,p,ksTermin(Y,i,20)])});
+    if(M.zus!==undefined)poz.push([`ZUS firmy za ${ksM(i)}`,M.zus,ksTermin(Y,i,20)]);
+    if(M.p4)poz.push([`PIT-4R za ${ksM(i)}`,M.p4,ksTermin(Y,i,20)]);
+    (M.zusw||[]).forEach((p,j)=>{if(p)poz.push([`ZUS za ${ksM(i)}, wspólnik ${j+1}`,p,ksTermin(Y,i,20)])});}
+  const w=otw.at(-1),lista=P=>P.map(([l,k,d])=>`<div class="ksp"><span>${l}<small>${d<dzis()?'termin minął':'termin'} ${dPl(d)}</small></span><b>${zl(k)} zł</b></div>`).join('');
+  if(poz.length)h+=`<div class="card"><h3>Podatki i składki od biura</h3>${lista(poz)}<div class="ksp"><span><b>Razem</b></span><b>${zl(poz.reduce((s,p)=>s+p[1],0))} zł</b></div></div>`;
+  if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. Delegacje, paragony i amortyzację dolicza biuro.</p></div>`}
+  if(zam.length&&(R.S||R.A)){const s=(A,f)=>r2(A.reduce((a,x)=>a+f(x),0)),v=zam.filter(x=>x.M.vat!==undefined);
+    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(zam)}</p>${ksTab(ksWiersz('Przychód',s(zam,x=>x.b.p),s(zam,x=>x.n.p))+ksWiersz('Koszty',s(zam,x=>x.b.k),s(zam,x=>x.n.k))+ksWiersz('Dochód',s(zam,x=>x.b.d),s(zam,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">W KSeF nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Stąd duża różnica.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
+  const T=R.W.filter(x=>x.M.zus!==undefined||x.M.pl);
+  if(T.length){const s=f=>T.reduce((a,x)=>a+(f(x.M)||0),0);h+=`<div class="card"><h3>Pracownicy i składki w ${Y}</h3>${[['Wynagrodzenia brutto',s(m=>m.pl&&m.pl[0])],['Do wypłaty',s(m=>m.pl&&m.pl[1])],['ZUS firmy',s(m=>m.zus)],['PIT-4R',s(m=>m.p4)],['ZUS wspólników',s(m=>(m.zusw||[]).reduce((a,b)=>a+b,0))],['VAT do zapłaty',s(m=>m.vat)],['PIT wspólników',s(m=>(m.pit||[]).reduce((a,b)=>a+b,0))]].map(([l,k])=>`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`).join('')}</div>`}
+  if(!zam.length&&!T.length)h+=ksDodaj();
+  return h;
+}
+function vKsMies(R){
+  return [...R.W].reverse().map((w,j)=>{const M=w.M,b=w.b,n=w.n,m=R.S||R.A,f=(l,k)=>k===undefined||k===null?'':`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`;
+    return `<details class="card ksm"${j?'':' open'}><summary><span>${ksM(w.i)}<small>${b?'z księgi biura':'wstępnie, z KSeF'}</small></span><b>${zl0(w.x.d)}<small>dochód</small></b></summary>
+    ${ksTab(ksWiersz('Przychód',b?b.p:null,m?n.p:null)+ksWiersz('Koszty',b?b.k:null,m?n.k:null)+ksWiersz('Dochód',b?b.d:null,m?n.d:null,1)+ksWiersz('VAT',M.vat===undefined?null:M.vat,m?n.vat:null)+ksWiersz('PIT na wspólnika',M.pit?M.pit[0]||0:null,w.pit))}
+    ${m?`<h4>Z KSeF</h4>${f(`VAT od sprzedaży (faktur: ${n.ilS})`,n.vn)}${f(`VAT odliczony (faktur: ${n.ile})`,n.vo)}${f('Koszty z faktur',n.kf)}${f('Wynagrodzenia wypłacone w tym miesiącu',n.pl)}${f('Składki ZUS firmy',n.zu)}${n.ob?`<p class="zlet">Faktury w obcej walucie: ${n.ob}. Nie są doliczone.</p>`:''}`:''}
+    ${M.k||M.zus!==undefined||M.pl?`<h4>Z biura</h4>${M.k?f('Zakup towarów i materiałów',M.k[3])+f('Wynagrodzenia',M.k[5])+f('Pozostałe wydatki',M.k[6]):''}${f('ZUS firmy',M.zus)}${f('PIT-4R',M.p4)}${(M.zusw||[]).map((p,i)=>f(`ZUS, wspólnik ${i+1}`,p)).join('')}${M.pl?f('Lista płac: brutto',M.pl[0])+f('Lista płac: do wypłaty',M.pl[1]):''}`:''}</details>`}).join('');
+}
+function ksWybrane(R){return (R.A||[]).filter(x=>x.currency==='PLN'&&(!Q.m||x.issueDate.slice(5,7)===Q.m))}
+function vKsKoszty(R){
+  if(!R.A)return ksTrwa?'<p class="pusto">Pobieram faktury…</p>':'<p class="pusto">Nie ma jeszcze faktur zakupowych z tego roku.</p>';
+  const A=ksWybrane(R).map(x=>[x,ksKwoty(x,R.Z)]),G={};let spr=0,now=0;
+  A.forEach(([,q])=>{const g=G[q.g]=G[q.g]||{n:0,vo:0,k:0,i:0};g.n+=q.n;g.vo+=q.vo;g.k+=q.k;g.i++;if(q.spr)spr++;if(q.nowa)now++});
+  let h=`<div class="card"><label for="ks-m" style="margin-top:0">Okres</label><select id="ks-m" data-ks="m"><option value="">cały ${R.Y}</option>${R.W.map(w=>`<option value="${p2(w.i)}"${Q.m===p2(w.i)?' selected':''}>${ksM(w.i)}</option>`).join('')}</select>${now?`<p class="mut">Jeszcze nieprzejrzane faktury: ${now}.${ksTrwa?' Trwa pobieranie…':''}</p>`:''}</div>`;
+  if(Q.g){
+    const B=A.filter(([,q])=>Q.g==='spr'?q.spr:q.g===Q.g);
+    return h+`<div class="pasek"><button class="s" data-a="ksG" data-v="">← Wszystkie koszty</button></div><h3 class="ksh">${Q.g==='spr'?'Do sprawdzenia':KAT[Q.g][0]}</h3>${Q.g==='spr'?'<p class="mut opisk">Na tych fakturach za paliwo lub części nie ma numeru rejestracyjnego ani słowa „sprzęt” albo nie wiadomo, co to za koszt. Dotknij faktury i wybierz.</p>':''}<div class="card lista">${B.map(([x,q])=>`<button class="poz" data-a="ksFak" data-nr="${esc(x.ksefNumber)}"><span><b>${esc(x.seller.name||x.seller.nip)}</b><small>${dPl(x.issueDate)} · ${esc(q.o||x.invoiceNumber)}</small>${q.r?`<span class="tag">${esc(q.r)}</span> `:''}<span class="tag${q.spr?' blad':''}">VAT ${q.v}% · koszt ${q.c}%</span></span><span class="kw">${zl(q.n)}<small>netto</small></span></button>`).join('')||'<p class="pusto">Nie ma takich faktur.</p>'}</div>`;
+  }
+  if(spr)h+=`<div class="card uw"><p><b>Do sprawdzenia: ${spr}</b></p><p class="mut">Bez Twojej decyzji liczę je ostrożnie.</p><div class="akcje"><button class="p" data-a="ksG" data-v="spr">Sprawdź</button></div></div>`;
+  for(const gr in GRUPY){const K=Object.keys(KAT).filter(k=>KAT[k][1]===gr&&G[k]);if(!K.length)continue;const s=f=>K.reduce((a,k)=>a+G[k][f],0);
+    h+=`<div class="card lista"><div class="ksn"><b>${GRUPY[gr]}</b><b>${zl0(s('k'))}</b></div>${K.map(k=>`<button class="poz" data-a="ksG" data-v="${k}"><span>${KAT[k][0]}<small>faktur: ${G[k].i} · netto ${zl0(G[k].n)} · VAT odliczony ${zl0(G[k].vo)}</small></span><span class="kw">${zl0(G[k].k)}<small>koszt</small></span></button>`).join('')}</div>`}
+  return A.length?h:h+'<p class="pusto">Brak faktur w tym okresie.</p>';
+}
+function ksDodaj(){return `<div class="card"><h3>Dane z biura rachunkowego</h3><p class="mut">${ksStary?'Aplikacja nie umie jeszcze sama czytać poczty. Potrzebne jest jedno ponowne wklejenie kodu w Apps Script. Do tego czasu dodaj plik z maila albo wklej jego treść.':'Zestawienia, podatki, ZUS i listy płac wczytują się same z poczty od biura.'}</p><div class="akcje">${ksStary?'':'<button class="p" data-a="ksPoczta">Wczytaj z poczty</button>'}<button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></div>`}
+function vKsZasady(R){
+  const Z=R.Z,rej={};(R.A||[]).forEach(x=>{const k=(fs[x.ksefNumber]||{}).k;if(k&&k.r)rej[k.r]=(rej[k.r]||0)+1});Object.keys(Z.auta).forEach(r=>rej[r]=rej[r]||0);
+  const op=(T,v)=>Object.entries(T).map(([k,a])=>`<option value="${k}"${k===v?' selected':''}>${a[0]}: ${a[1]}</option>`).join('');
+  return ksDodaj()+`<div class="card"><h3>Samochody</h3>${Object.keys(rej).sort().map(r=>`<label for="ks-${esc(r)}">${esc(r)}${rej[r]?` (faktur: ${rej[r]})`:''}</label><select id="ks-${esc(r)}" data-ks="auto" data-r="${esc(r)}">${op(AUTA,Z.auta[r]||'osob')}</select>`).join('')||'<p class="mut">Numery rejestracyjne pojawią się tu same, gdy znajdą się na fakturach.</p>'}
+    <label for="ks-bez">Paliwo i części bez numeru rejestracyjnego</label><select id="ks-bez" data-ks="bez">${op({osob:['Jak samochód osobowy','VAT 50%, koszt 75%'],dost:['Jak dostawczy','VAT 50%, koszt 100%'],sprz:['Jak sprzęt','VAT 100%, koszt 100%']},Z.bez)}</select><p class="mut">Gdy na fakturze jest dopisane „sprzęt”, odliczam 100% VAT i 100% kosztu.</p></div>
+    <div class="card"><h3>Podatek dochodowy</h3><label for="ks-wsp" style="margin-top:0">Liczba wspólników (udziały po równo)</label><select id="ks-wsp" data-ks="wsp">${[1,2,3,4].map(n=>`<option${n===+Z.wsp?' selected':''}>${n}</option>`).join('')}</select><p class="mut">Podatek liniowy 19%.${R.odl?` Odliczenia przyjęte tak, jak wynikają z zaliczek biura: ${zl0(R.odl)} na wspólnika.`:''}</p></div>
+    ${Object.keys(Z.sp).length?`<div class="card"><h3>Zapamiętani sprzedawcy</h3>${Object.entries(Z.sp).map(([n,s])=>`<div class="ksp"><span>${esc(s.n||n)}<small>${KAT[s.g][0]}</small></span><button class="s" data-a="ksZap" data-v="${esc(n)}">Usuń</button></div>`).join('')}</div>`:''}
+    <p class="mut opisk">To zestawienie pomaga pilnować liczb. O podatkach rozstrzygają wyliczenia biura rachunkowego.</p>`;
+}
+async function ksZapisz(k,v){const s=fs[k];fs[k]=v;try{await serwer('stan',{[k]:v})}catch(e){if(s)fs[k]=s;else delete fs[k];throw e}}
+const ksZas=zm=>ksZapisz('ksiega-zasady',{...ksZ(),...zm});
+async function ksFaktura(nr){
+  const x=(ksLista(Q.rok,'zakup')||[]).find(y=>y.ksefNumber===nr),Z=ksZ(),q=ksKwoty(x,Z),k=(fs[nr]||{}).k||{w:KSW,g:'inne',o:''},P=[['','według rodzaju i samochodu'],['100,100','VAT 100%, koszt 100%'],['50,75','VAT 50%, koszt 75%'],['50,100','VAT 50%, koszt 100%'],['0,100','VAT 0%, koszt 100%'],['0,0','nie odliczam']],ust0=k.u&&k.v!==undefined?k.v+','+k.c:'';
+  const o=await okno(`<h3>${esc(x.seller.name)}</h3><p>${esc(q.o||x.invoiceNumber)}<br><span class="mut">${dPl(x.issueDate)} · netto ${zl(x.netAmount)} zł · brutto ${zl(x.grossAmount)} zł${q.r?' · '+esc(q.r):''}</span></p><p class="mut">Teraz: VAT odliczony ${zl(q.vo)} zł, koszt ${zl(q.k)} zł.</p><label for="kf-g">Rodzaj kosztu</label><select id="kf-g">${Object.keys(GRUPY).map(g=>`<optgroup label="${GRUPY[g]}">${Object.keys(KAT).filter(c=>KAT[c][1]===g).map(c=>`<option value="${c}"${c===q.g?' selected':''}>${KAT[c][0]}</option>`).join('')}</optgroup>`).join('')}</select><label for="kf-s">Odliczenie</label><select id="kf-s">${P.map(([v,l])=>`<option value="${v}"${v===ust0?' selected':''}>${l}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="kf-z"> Tak samo dla wszystkich faktur tego sprzedawcy</label>`,['Zapisz','Pokaż fakturę','Anuluj']);
+  if(o.w===1)return otworz(nr); if(o.w!==0)return;
+  const [v,c]=o.v['kf-s']?o.v['kf-s'].split(',').map(Number):[],st=v===undefined?{}:{v,c},{v:_v,c:_c,u:_u,...cz}=k;
+  if(o.v['kf-z']&&x.seller.nip){await ksZas({sp:{...Z.sp,[x.seller.nip]:{g:o.v['kf-g'],n:x.seller.name.slice(0,40),...st}}});await ksZapisz(nr,{...fs[nr],k:cz})}
+  else await ksZapisz(nr,{...fs[nr],k:{...cz,g:o.v['kf-g'],u:1,...st}});
+  const y=scrollY;rys();scrollTo(0,y);toast('Zapisano.');
+}
+
+/* ---------- dane z biura: tekst z PDF, treść maili ---------- */
+async function pdfWiersze(u){
+  const s=Array.from(u,c=>String.fromCharCode(c)).join(''),T=[],M={};let p=0;
+  for(;;){
+    const a=s.indexOf('stream',p);if(a<0)break;const b=a+6+(s[a+6]==='\r'?2:1),e=s.indexOf('endstream',b);if(e<0)break;p=e+9;
+    const gl=s.slice(Math.max(0,s.lastIndexOf('obj',a)),a),dl=gl.match(/\/Length (\d+)(?! \d+ R)/);let d=u.subarray(b,dl&&b+ +dl[1]<=e?b+ +dl[1]:e);if(!dl)while(d.length&&(d[d.length-1]===10||d[d.length-1]===13))d=d.subarray(0,d.length-1);
+    if(/FlateDecode/.test(gl))try{d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}catch(x){continue}
+    T.push(Array.from(d,c=>String.fromCharCode(c)).join(''));
+  }
+  for(const t of T){const n=t.match(/\/CMapName \/(\w+)\+/);if(!n)continue;const m=M[n[1]]={};for(const b of t.matchAll(/beginbfchar([\s\S]*?)endbfchar/g))for(const x of b[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]{4})>/g))m[parseInt(x[1],16)]=String.fromCharCode(parseInt(x[2],16))}
+  const cp=new TextDecoder('windows-1252'),W=[];
+  for(const t of T){if(!/\bBT\b/.test(t))continue;let f='',x=0,y=0,b='';
+    for(const m of t.matchAll(/\/(\w+) [\d.]+ Tf|(-?[\d.]+) (-?[\d.]+) Td|\(((?:\\[\s\S]|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f]*)>\s*Tj|\b(BT|ET)\b/g)){
+      if(m[1])f=m[1];else if(m[2]!==undefined){x=+m[2];y=+m[3]}
+      else if(m[4]!==undefined)b+=cp.decode(Uint8Array.from(m[4].replace(/\\([0-7]{3}|[\s\S])/g,(q,c)=>c.length===3?String.fromCharCode(parseInt(c,8)):({n:'\n',r:'\r',t:'\t'})[c]||c),c=>c.charCodeAt(0)));
+      else if(m[5]!==undefined)for(let i=0;i<m[5].length;i+=4)b+=(M[f]||{})[parseInt(m[5].slice(i,i+4),16)]||'?';
+      else if(m[6]==='BT')b='';else if(b.trim())W.push([y,x,b.trim()]);
+    }}
+  /* podpis i kwoty tego samego wiersza potrafią leżeć o ułamek punktu od siebie */
+  const L=[];W.sort((a,b)=>b[0]-a[0]).forEach(w=>{const l=L.at(-1);if(l&&l[0][0]-w[0]<=1.5)l.push(w);else L.push([w])});
+  return L.map(l=>l.sort((a,b)=>a[1]-b[1]).map(w=>w[2]));
+}
+const kwPl=t=>{t=String(t).replace(/[\s\u00a0]/g,'');if(/,-$/.test(t))t=t.slice(0,-2);if(/^-?\d{1,3}(\.\d{3})+(,|$)/.test(t))t=t.replace(/\./g,'');return num(t)};
+const MR=['stycz','lut','marz|marc','kwie','maj','czerw','lip','sierp','wrze','pazdz','listop','grud'];
+const ksKtory=t=>{t=bezOg(t);const i=MR.findIndex(r=>new RegExp('(^|[^a-z])('+r+')[a-z]{0,6}([^a-z]|$)').test(t));return i+1};
+/* zestawienie roczne księgi albo lista płac; zwraca [{Y,i,zm}] */
+async function ksPdf(u){
+  const W=await pdfWiersze(u),t=W.map(w=>w.join(' ')).join('\n');let m;
+  if((m=t.match(/Zestawienie roczne za rok (\d{4})/))){const w=[];
+    for(const r of W){const i=MIES.indexOf(r[0]);if(i<0||r.length<12)continue;const k=r.slice(1,12).map(kwPl);if(k.length!==11||Math.abs(k[0]+k[1]-k[2])>.02||Math.abs(k[2]-k[3]-k[4]-k[7]-k[8]-k[10])>.02)throw new Error('Zestawienie od biura ma inny układ niż dotąd. Prześlij je do sprawdzenia.');w.push({Y:+m[1],i:i+1,zm:{k:k.some((x,j)=>j!==9&&x)?k:undefined}})}
+    const n=w.filter(x=>x.zm.k).length;w.forEach(x=>x.zm.n=n);if(w.length===12)return w}
+  if((m=t.match(/Lista p\S*ac za miesi\S*c\s+(\S+)\s+(\d{4})/))){const i=ksKtory(m[1]),r=W.find(x=>/^NARASTAJ/.test(x[0]));if(i&&r&&r.length===16){const n=r.slice(1).map(kwPl);
+    return [{Y:+m[2],i,zm:{pl:[r2(n[0]+n[1]+n[2]+n[11]),n[14],r2(n[3]+n[4]+n[5]+n[10]),r2(n[3]+n[13]+n[6]+n[0]*.0255),n[9]]}}]}}
+  return null;
+}
+/* treść maila: „ZUS za…” od kadr albo podatki od księgowej; data maila rozstrzyga o roku */
+function ksMail(temat,tresc,data){
+  const c=String(tresc).split(/\n\s*(?:From:|Od:|-----|>|\d{1,2}[.\s]\S+[.\s]\d{4}.*napisa)/)[0].replace(/\u00a0/g,' '),t=c.replace(/\s+/g,' ');if(/zeznani/i.test(temat))return null;
+  let i=0,Y=0,m;
+  if((m=t.match(/\bza (0?[1-9]|1[0-2])\/(20\d\d)\b/))){i=+m[1];Y=+m[2]}
+  else if((m=t.match(/\bza ([IVX]{1,4})\/(\d\d)\b/))){i=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].indexOf(m[1])+1;Y=2000+ +m[2]}
+  if(!i)i=ksKtory(temat)||ksKtory((t.match(/\bza (\S+)/)||[])[1]||'');
+  if(!i)return null; if(!Y){m=temat.match(/\b(20\d\d)\b/);Y=m?+m[1]:+data.slice(0,4)-(i>+data.slice(5,7)?1:0)}
+  const K='(\\d[\\d .]*(?:,(?:\\d\\d|-))?)',zm={};
+  if(/PIT ?-?4 ?R/i.test(t)){
+    const Z=[...c.matchAll(/ZUS\s*[-–—:]\s*([\s\S]*?)(?=\n\s*\n|$)/g)].map(z=>{const l=z[1].replace(/\s+/g,' '),r=l.match(new RegExp('=\\s*'+K))||l.match(new RegExp('^'+K));return r?kwPl(r[1]):null}).filter(x=>x!==null);
+    if(Z.length){zm.zus=Z[0];zm.zusw=Z.slice(1)} if((m=t.match(new RegExp('PIT ?-?4 ?R\\s*[-–—:]\\s*'+K,'i'))))zm.p4=kwPl(m[1]);
+  }else if((m=t.match(new RegExp('VAT ?-?7\\D{0,60}?(?:za \\S+ )?(?:w kwocie )?(\\d{1,3}(?:[ .]\\d{3})*(?:,\\d\\d)?) ?z','i')))){
+    zm.vat=kwPl(m[1]);zm.pit=[...t.matchAll(new RegExp('PIT ?-?5 ?L?\\s*[-–—:]?\\s*(\\d{1,3}(?:[ .]\\d{3})*(?:,\\d\\d)?) ?z','gi'))].map(x=>kwPl(x[1]));
+  }
+  return Object.keys(zm).length?[{Y,i,zm}]:null;
+}
+async function ksWstaw(W,znak){
+  const N={};for(const {Y,i,zm} of W){delete zm.n;const r=N[Y]=N[Y]||JSON.parse(JSON.stringify(ksR(Y))),m=r.m[p2(i)]=r.m[p2(i)]||{};for(const k in zm)if(zm[k]!==undefined)m[k]=zm[k]}
+  const q={};for(const Y in N)q['ksiega-'+Y]=N[Y];if(znak)q['ksiega-zasady']={...ksZ(),t:znak};
+  if(Object.keys(q).length){await serwer('stan',q);Object.assign(fs,q)}
+}
+/* maile z biura czyta serwer; ekran wyciąga z nich tylko kwoty zbiorcze, bez nazwisk pracowników */
+async function ksPoczta(recznie){
+  const t=ksZ().t,teraz=new Date().toISOString(),Y=+dzis().slice(0,4),wst=Q.rok<Y&&!fs['ksiega-'+Q.rok]&&!ksLata.has(Q.rok);if(!recznie&&!wst&&t&&Date.now()-new Date(t)<216e5)return 0;
+  let od=t?plusDni(t.slice(0,10),-3):'';if(!od||wst)od=(Math.min(Q.rok,Y)-1)+'-12-20';
+  let r;try{r=await serwer('ksiega',{od})}catch(e){if(/Nieznana czynno/.test(e.message)){ksStary=true;return 0}throw e}
+  ksLata.add(Q.rok);const W=[];let zle=0;
+  for(const l of r.listy){const a=ksMail(l.temat,l.tresc,l.data);if(a)W.push(...a);for(const b of l.pdf)try{const p=await ksPdf(unb64(b));if(p)W.push(...p)}catch(e){zle++}}
+  await ksWstaw(W,teraz);if(zle)throw new Error('Nie udało się odczytać plików od biura: '+zle+'. Układ mógł się zmienić.');return W.length;
+}
+async function ksPlik(){
+  const e=document.createElement('input');e.type='file';e.accept='.pdf,application/pdf';e.multiple=true;
+  const F=await new Promise(ok=>{e.onchange=()=>ok([...e.files]);e.oncancel=()=>ok([]);e.click()});if(!F.length)return;
+  await rob(async()=>{const W=[],zle=[];
+    for(const f of F){const u=new Uint8Array(await f.arrayBuffer());
+      const p=await ksPdf(u);if(p)W.push(...p);else zle.push(f.name)}
+    W.sort((a,b)=>(a.zm.k?a.zm.n:0)-(b.zm.k?b.zm.n:0));await ksWstaw(W);rys();if(zle.length)await okno(`<h3>Nie rozpoznano</h3><p>${zle.map(esc).join('<br>')}</p><p class="mut">Pasuje zestawienie roczne z księgi i lista płac w PDF, prosto z maila.</p>`,['Dobrze']);else toast('Dane z biura wczytane.')});
+}
+async function ksWklej(){
+  let blad='',tx='';for(;;){const o=await okno(`<h3>Wklej treść maila od biura</h3>${blad?`<p class="zlet">${blad}</p>`:''}<label for="kw-m">Za jaki miesiąc</label><select id="kw-m">${MIES.map((m,i)=>`<option value="${i+1}"${i===(new Date().getMonth()+11)%12?' selected':''}>${m}</option>`).join('')}</select><label for="kw-t">Treść</label><textarea id="kw-t" rows="9">${esc(tx)}</textarea>`,['Wczytaj','Anuluj']);if(o.w!==0)return;
+    tx=o.v['kw-t'];const i=+o.v['kw-m'],W=ksMail(MIES[i-1]+' '+(i>+dzis().slice(5,7)?Q.rok===+dzis().slice(0,4)?Q.rok-1:Q.rok:Q.rok),tx,dzis());
+    if(W){await ksWstaw(W);rys();return toast('Dane z maila wczytane.')}blad='Nie widzę tu kwot VAT, PIT ani ZUS.'}
+}
+/* faktury z całego roku: najpierw listy, potem treść nowych zakupów, żeby je rozpoznać */
+const ksZaraz=()=>{clearTimeout(ksT);ksT=setTimeout(()=>ksOdswiez(),500)};
+async function ksOdswiez(recznie){
+  clearTimeout(ksT);if(!wczytane||tab!=='ksiega'||pw||zamekP||ksTrwa||ksBlad&&!recznie)return;
+  if(zajete||samTrwa){ksT=setTimeout(()=>ksOdswiez(recznie),1500);return}
+  ksTrwa=true;ksBlad='';$('#prac').hidden=false;const Y=Q.rok,d0=dzis(),rysuj=()=>{if(tab==='ksiega'&&!pw&&!zamekP&&!$('#okno').open){const y=scrollY;rys();scrollTo(0,y)}};
+  try{
+    if(await ksPoczta(recznie))rysuj();
+    if(mozeSam()&&Y<=+d0.slice(0,4)&&Y>=2026){
+      for(const s of ['sprzedaz','zakup']){const k=ksKl(Y).replace('@',s),p=cache[k]&&pam[k];
+        if(p&&(Date.now()-new Date(p.t)<(recznie?6e4:36e5)||p.t.slice(0,10)>Y+1+'-02-15'))continue;
+        const od=p?[plusDni(p.t.slice(0,10),-40),Y+'-01-01'].sort()[1]:Y+'-01-01',do_=[Y+'-12-31',d0].sort()[0],c=await polacz(),M=new Map((cache[k]||[]).map(x=>[x.ksefNumber,x]));
+        if(od<=do_)for(const [a,b] of kawalki(od,do_))(await c.lista(s,zCzasem(a),zCzasem(b,1),'Issue')).forEach(x=>{if(x.issueDate.slice(0,4)===String(Y))M.set(x.ksefNumber,x)});
+        cache[k]=uloz([...M.values()]);await zapamietaj(k);rysuj()}
+      const br=(ksLista(Y,'zakup')||[]).filter(x=>{const k=(fs[x.ksefNumber]||{}).k;return !k||k.w<KSW&&!k.u});
+      if(br.length){const D=br.map(x=>x.issueDate).sort(),P=await pobierzXml(br,D[0],D.at(-1),await polacz(),'zakup','Issue');let q={};
+        const zap=async()=>{if(!Object.keys(q).length)return;await serwer('stan',q);Object.assign(fs,q);q={}};
+        for(const p of P){try{q[p.nr]={...fs[p.nr],k:ksRozpoznaj(faCzytaj(dec.decode(p.u)))}}catch(e){}if(Object.keys(q).length>=100)await zap()}
+        await zap();if(P.blad)ksBlad=`Przejrzano ${P.length} z ${br.length} nowych faktur. ${P.blad}`}
+    }
+    toast('');
+  }catch(e){ksBlad=e.message;toast('')}
+  finally{ksTrwa=false;if(!zajete)$('#prac').hidden=true;rysuj();if(Q.rok!==Y)ksZaraz()}
+}
 const AK={
+  ksRok:b=>{Q.rok+=+b.dataset.v;Q.m='';Q.g='';ksBlad='';rys();ksZaraz()}, ksV:b=>{Q.v=b.dataset.v;Q.g='';rys()}, ksG:b=>{Q.g=b.dataset.v;rys();scrollTo(0,0)}, ksFak:b=>rob(()=>ksFaktura(b.dataset.nr)), ksOdsw:()=>ksOdswiez(true), ksPlik, ksWklej:()=>rob(ksWklej), ksPoczta:()=>rob(async()=>{toast('Czytam pocztę od biura…');const n=await ksPoczta(true);rys();toast(ksStary?'Najpierw trzeba wkleić nowy kod w Apps Script.':n?'Dane z biura wczytane.':'Nie ma nowych maili z biura.')}),
+  ksZap:b=>{const sp={...ksZ().sp};delete sp[b.dataset.v];ksZas({sp}).then(rys).catch(e=>toast(e.message,true))},
   strona:b=>{L.strona=b.dataset.v;L.szukaj='';rys();samZaraz()}, metoda:b=>{metoda=b.dataset.v;rys()},
   mies:b=>{const [y,m]=L.mies.split('-').map(Number);L.mies=iso(new Date(y,m-1+ +b.dataset.v,1)).slice(0,7);rys();samZaraz()},
   wlasny:()=>{if(!L.wlasny)[L.od,L.do]=okres();L.wlasny=!L.wlasny;rys();samZaraz()},
@@ -1077,7 +1332,7 @@ const AK={
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
-  if(b.dataset.t){tab=b.dataset.t;pw=null;rys();scrollTo(0,0);samZaraz()} else if(AK[b.dataset.a])AK[b.dataset.a](b);
+  if(b.dataset.t){tab=b.dataset.t;pw=null;rys();scrollTo(0,0);samZaraz();ksZaraz()} else if(AK[b.dataset.a])AK[b.dataset.a](b);
 });
 document.addEventListener('input',e=>{
   const t=e.target; if(t.id==='l-szukaj'){L.szukaj=t.value;$('#lista').innerHTML=vLista(widoczne());return}
@@ -1088,6 +1343,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if('konto' in t.dataset){kontoI=+t.value;$('#p-dane').innerHTML=vZaplac();biala();return}
+  if(t.dataset.ks){const k=t.dataset.ks;if(k==='m'){Q.m=t.value;rys()}else ksZas(k==='auto'?{auta:{...ksZ().auta,[t.dataset.r]:t.value}}:{[k]:k==='wsp'?+t.value:t.value}).then(()=>{const y=scrollY;rys();scrollTo(0,y);toast('Zapisano.')}).catch(x=>toast(x.message,true));return}
   if(t.dataset.l){L[t.dataset.l]=t.value;samBlad='';rys();samZaraz()}
   else if(t.dataset.k&&kE){kE[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;if(t.type==='checkbox')rys()}
   else if(t.dataset.a==='wybKl'){const k=kl.find(x=>x.id===t.value);if(k){F.nab={nip:k.nip,nazwa:k.nazwa,adr1:k.adr1,adr2:k.adr2,email:'',osoba:!!k.osoba};F.odb=k.odb?{...k.odb}:null;rys()}}

@@ -1,1 +1,1 @@
-{"wersja": "1.10.3", "serwer": 1, "sha256": "bd2630dadfad0b19d2754eede18f28ae60e86e558544b71f282cfb00e6208cd4", "opis": "Koszty rozpoznają się same: narzędzia, materiały, odzież, akumulatory. Do sprawdzenia zostają tylko rzeczy domowe i duże nierozpoznane kwoty."}
+{"wersja": "1.11.0", "serwer": 1, "sha256": "355f77c852095549c276669d0ef9365aca2dfbe203f250e5d1eee809ccb505fb", "opis": "Wczytywanie faktur spoza KSeF z pliku, zestawienie PDF dla księgowej, wyjaśnienie różnicy w VAT"}

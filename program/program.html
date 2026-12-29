@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.10.3';
+const WERSJA='1.11.0';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -1100,11 +1100,11 @@ function ksKwoty(x,Z){const z=ksStawka(x,Z),vat=x.vatAmount===undefined||x.vatAm
 
 /* faktury papierowe i paragony: wpisane ręcznie, w tym samym kształcie co faktury z KSeF; te, które przyszły też z KSeF, nie liczą się drugi raz */
 const ksPap=Y=>Object.entries(fs).filter(([k,v])=>k.startsWith('papier-')&&v&&v.x.d.slice(0,4)===String(Y)).map(([k,{x,f}])=>{
-  const p={ksefNumber:k,papier:1,sp:!!x.sp,foto:f||'',invoiceNumber:x.n||'',issueDate:x.d,seller:{nip:'',name:x.s},netAmount:r2(x.b-x.v),vatAmount:x.v,grossAmount:x.b,currency:'PLN'};
+  const p={ksefNumber:k,papier:1,sp:!!x.sp,q:!!x.q,foto:f||'',invoiceNumber:x.n||'',issueDate:x.d,seller:{nip:'',name:x.s},netAmount:r2(x.b-x.v),vatAmount:x.v,grossAmount:x.b,currency:'PLN'};
   p.dubel=x.m?null:ksTakaSama(ksLista(Y,x.sp?'sprzedaz':'zakup'),p.grossAmount,p.issueDate);return p}).sort((a,b)=>a.issueDate<b.issueDate?1:-1);
 const ksTakaSama=(A,kw,d)=>(A||[]).find(x=>Math.abs(x.grossAmount-kw)<.005&&Math.abs(new Date(x.issueDate.slice(0,10))-new Date(d))<=3*864e5)||null;
 function ksRok(Y){
-  const Z=ksZ(),B=ksR(Y),BD=fs['ksiega-'+Y+'-del']||{},P0=ksR(Y-1).m['12'],pap=ksPap(Y),dol=(L,q)=>{const D=pap.filter(x=>x.sp===q&&!x.dubel);return L||D.length?[...(L||[]),...D]:L},S=dol(ksLista(Y,'sprzedaz'),true),A=dol(ksLista(Y,'zakup'),false),W=[],d=dzis(),ost=Y<+d.slice(0,4)?12:Y>+d.slice(0,4)?0:+d.slice(5,7);
+  const Z=ksZ(),B=ksR(Y),BD=fs['ksiega-'+Y+'-del']||{},P0=ksR(Y-1).m['12'],pap=ksPap(Y),dol=(L,q)=>{const D=pap.filter(x=>x.sp===q&&!x.dubel&&!x.q);return L||D.length?[...(L||[]),...D]:L},S=dol(ksLista(Y,'sprzedaz'),true),A=dol(ksLista(Y,'zakup'),false),W=[],d=dzis(),ost=Y<+d.slice(0,4)?12:Y>+d.slice(0,4)?0:+d.slice(5,7);
   const N=Array.from({length:13},()=>({p:0,vn:0,kf:0,vo:0,ile:0,ilS:0,ob:0,pv:0,po:0,pi:0}));
   (S||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}n.p+=x.netAmount;n.vn+=x.vatAmount===undefined||x.vatAmount===null?x.grossAmount-x.netAmount:x.vatAmount;n.ilS++});
   (A||[]).forEach(x=>{const n=N[+x.issueDate.slice(5,7)];if(x.currency!=='PLN'){n.ob++;return}const q=ksKwoty(x,Z);n.kf+=q.k;n.vo+=q.vo;n.ile++;if(q.bn){n.pv+=r2(x.grossAmount-x.netAmount);n.po+=q.vo;n.pi++}});
@@ -1184,7 +1184,7 @@ function vKsRazem(R){
   if(poz.length)h+=`<div class="card"><h3>Podatki i składki od biura</h3>${lista(poz)}<div class="ksp"><span><b>Razem</b></span><b>${zl(poz.reduce((s,p)=>s+p[1],0))} zł</b></div></div>`;
   if(w&&(R.S||R.A)){const L=w.M.pl;h+=`<div class="card"><h3>Zapowiada się za ${ksM(w.i)}</h3>${lista([[w.n.vat<0?'VAT: nadwyżka do przeniesienia':'VAT',Math.abs(w.n.vat),ksTermin(Y,w.i,25)],...(w.pit?[[`PIT${R.ws>1?', na każdego wspólnika':''}`,w.pit,ksTermin(Y,w.i,20)]]:[])])}<p class="mut">Tylko z faktur, które są w KSeF${L?'':', bez listy płac za ten miesiąc'}. ${w.n.de?'Delegacje są już doliczone. ':'Delegacji za ten miesiąc jeszcze nie ma. '}Paragony i amortyzację dolicza biuro.</p>${R.kory.filter(k=>k.i===w.i).map(k=>`<p class="mut">${ksKor(k)} Nie doliczam tego drugi raz.</p>`).join('')}</div>`}
   if(por.length&&(R.S||R.A)){const s=(A,f)=>r2(A.reduce((a,x)=>a+f(x),0)),v=por.filter(x=>x.M.vat!==undefined);
-    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(por)}</p>${ksTab(ksWiersz('Przychód',s(por,x=>x.b.p),s(por,x=>x.n.p))+ksWiersz('Koszty',s(por,x=>x.b.k),s(por,x=>x.n.k))+ksWiersz('Dochód',s(por,x=>x.b.d),s(por,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">Nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Tych miesięcy nie porównuję. Faktury papierowe dodasz w „Kosztach”.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
+    h+=`<div class="card"><h3>Biuro a faktury w KSeF</h3><p class="mut">${lm(por)}</p>${ksTab(ksWiersz('Przychód',s(por,x=>x.b.p),s(por,x=>x.n.p))+ksWiersz('Koszty',s(por,x=>x.b.k),s(por,x=>x.n.k))+ksWiersz('Dochód',s(por,x=>x.b.d),s(por,x=>x.n.d),1)+(v.length?ksWiersz('VAT',s(v,x=>x.M.vat),s(v,x=>x.n.vat)):''))}${bez.length?`<p class="zlet">Nie ma Twoich faktur sprzedaży z miesięcy: ${bez.map(x=>ksM(x.i)).join(', ')}. Tych miesięcy nie porównuję. Faktury spoza KSeF dodasz w „Kosztach”, także wiele naraz z pliku.</p>`:''}<p class="mut">Do kosztów z KSeF doliczone są delegacje oraz wynagrodzenia i składki ZUS firmy z listy płac.</p></div>`}
   h+=vKsZgod(R);
   const T=R.W.filter(x=>x.M.zus!==undefined||x.M.pl);
   if(T.length){const s=f=>T.reduce((a,x)=>a+(f(x.M)||0),0);h+=`<div class="card"><h3>Pracownicy i składki w ${Y}</h3>${[['Wynagrodzenia brutto',s(m=>m.pl&&m.pl[0])],['Do wypłaty',s(m=>m.pl&&m.pl[1])],['ZUS firmy',s(m=>m.zus)],['PIT-4R',s(m=>m.p4)],['ZUS wspólników',s(m=>(m.zusw||[]).reduce((a,b)=>a+b,0))],['VAT do zapłaty',s(m=>m.vat)],['PIT wspólników',s(m=>(m.pit||[]).reduce((a,b)=>a+b,0))]].map(([l,k])=>`<div class="ksp"><span>${l}</span><b>${zl(k)} zł</b></div>`).join('')}</div>`}
@@ -1205,7 +1205,44 @@ function vKsMies(R){
 function ksWybrane(R){return (R.A||[]).filter(x=>x.currency==='PLN'&&(!Q.m||x.issueDate.slice(5,7)===Q.m))}
 function vKsPap(R){
   const P=R.pap.filter(x=>!Q.m||x.issueDate.slice(5,7)===Q.m);
-  return `<div class="card lista"><div class="ksn"><b>Spoza KSeF</b><span class="mut">${P.length?'dokumentów: '+P.length:''}</span></div>${P.slice(0,Q.pap?999:5).map(x=>`<button class="poz" data-a="ksPap" data-v="${x.ksefNumber}"><span><b>${esc(x.seller.name)}</b><small>${dPl(x.issueDate)}${x.invoiceNumber?' · '+esc(x.invoiceNumber):''}</small>${x.sp?'<span class="tag">sprzedaż</span> ':''}${x.dubel?'<span class="tag blad">jest w KSeF, nie liczę drugi raz</span>':''}</span><span class="kw">${zl(x.grossAmount)}<small>brutto</small></span></button>`).join('')}${P.length>5&&!Q.pap?'<button class="poz" data-a="ksPapW"><span>Pokaż wszystkie</span></button>':''}<div style="padding:12px 14px"><button class="p" data-a="ksPap" data-v="">Dodaj fakturę lub paragon</button></div></div>`;
+  return `<div class="card lista"><div class="ksn"><b>Spoza KSeF</b><span class="mut">${P.length?'dokumentów: '+P.length:''}</span></div>${P.slice(0,Q.pap?999:5).map(x=>`<button class="poz" data-a="ksPap" data-v="${x.ksefNumber}"><span><b>${esc(x.seller.name)}</b><small>${dPl(x.issueDate)}${x.invoiceNumber?' · '+esc(x.invoiceNumber):''}</small>${x.sp?'<span class="tag">sprzedaż</span> ':''}${x.dubel?'<span class="tag blad">jest w KSeF, nie liczę drugi raz</span>':x.q?'<span class="tag blad">zapytaj biuro, nie liczę</span>':''}</span><span class="kw">${zl(x.grossAmount)}<small>brutto</small></span></button>`).join('')}${P.length>5&&!Q.pap?'<button class="poz" data-a="ksPapW"><span>Pokaż wszystkie</span></button>':''}<div style="padding:12px 14px"><button class="p" data-a="ksPap" data-v="">Dodaj fakturę lub paragon</button><button class="s" style="margin-top:8px" data-a="ksWgraj">Wczytaj plik z fakturami</button></div></div>`;
+}
+/* wiele dokumentów spoza KSeF naraz, z pliku przygotowanego wcześniej: {ksefPapier:1,l:[{d,n,s,netto,vat,b,sp,g,p,o,q}]} */
+async function ksWgraj(){
+  const e=document.createElement('input');e.type='file';e.accept='.json,.txt,application/json,text/plain';
+  const f=await new Promise(ok=>{e.onchange=()=>ok(e.files[0]);e.oncancel=()=>ok();e.click()});if(!f)return;
+  let W;try{W=JSON.parse(await f.text())}catch(x){}if(!W||W.ksefPapier!==1||!Array.isArray(W.l))throw new Error('To nie jest plik z fakturami do tej aplikacji.');
+  const q={},zle=[],IL={s:0,k:0,q:0,jest:0,ks:0};let sN=0,sV=0;
+  for(const x of W.l){
+    const b=r2(num(x.b)),v=r2(num(x.vat)),n=r2(num(x.netto)),s=String(x.s||'').trim().slice(0,60),nr=String(x.n||'').trim().slice(0,40),sp=x.sp?1:0;
+    if(!/^20\d\d-\d\d-\d\d$/.test(x.d)||x.d>dzis()||!s||!b||Math.abs(n+v-b)>.011||!sp&&!KAT[x.g]){zle.push(nr||s||'?');continue}
+    const Y=+x.d.slice(0,4);if(ksTakaSama(ksLista(Y,sp?'sprzedaz':'zakup'),b,x.d)){IL.ks++;continue}
+    if(ksPap(Y).some(p=>p.sp===!!sp&&p.grossAmount===b&&(p.invoiceNumber===nr||p.issueDate===x.d))){IL.jest++;continue}
+    let c=5381;for(const z of x.d+nr+s+b)c=(c*33^z.charCodeAt(0))>>>0;
+    const st=[23,8,5].find(t=>Math.abs(r2(b*t/(100+t))-v)<=.02);
+    q['papier-p'+x.d.replace(/-/g,'')+c.toString(36)]={x:{d:x.d,s,b,v,st:v?st?''+st:'x':'0',...(nr?{n:nr}:{}),...(sp?{sp:1}:{}),...(x.q?{q:1}:{})},...(sp?{}:{k:{w:KSW,u:1,g:x.g,...(x.p?{p:1}:{}),o:String(x.o||KAT[x.g][0]).slice(0,70)}})};
+    if(x.q)IL.q++;else if(sp)IL.s++;else{IL.k++;sN+=n;sV+=v}
+  }
+  const ile=Object.keys(q).length,w=(l,n)=>n?`<div class="ksp"><span>${l}</span><b>${n}</b></div>`:'';
+  const o=await okno(`<h3>Faktury z pliku</h3>${w('Twoja sprzedaż',IL.s)}${w('Zakupy',IL.k)}${IL.k?`<p class="mut">Zakupy razem: ${zl(sN)} zł netto, VAT ${zl(sV)} zł.</p>`:''}${w('Do wyjaśnienia z biurem, na razie nie liczę',IL.q)}${w('Pominięte, bo są w KSeF',IL.ks)}${w('Pominięte, bo już je masz',IL.jest)}${zle.length?`<p class="zlet">Nie udało się odczytać: ${zle.map(esc).join(', ')}</p>`:''}`,ile?['Dodaj','Anuluj']:['Zamknij']);
+  if(!ile||o.w!==0)return;await serwer('stan',q);Object.assign(fs,q);rys();toast('Dodane dokumenty: '+ile+'.');
+}
+/* zestawienie dla biura: porównanie miesięcy, sprawy do wyjaśnienia i lista faktur miesiąc po miesiącu */
+function ksZestHtml(R){
+  const td='border:1px solid #999;padding:2px 4px;',c=(t,p,b)=>`<td style="${td}${p?'text-align:right;white-space:nowrap;':''}${b?'font-weight:bold;':''}">${t}</td>`,tb=(G,B)=>`<table style="border-collapse:collapse;width:100%;font-size:8pt;margin:4px 0 12px">${`<tr>${G.map(g=>`<th style="${td}background:#eee;text-align:left">${g}</th>`).join('')}</tr>`}${B}</table>`,h2=t=>`<h2 style="font-size:12pt;margin:14px 0 4px">${t}</h2>`,h3=t=>`<h3 style="font-size:9.5pt;margin:8px 0 2px">${t}</h3>`,kw=(b,n)=>b===undefined||b===null?c('–',1)+c(zl(n),1)+c('–',1):c(zl(b),1)+c(zl(n),1)+c(zl(n-b),1);
+  const vat=x=>x.vatAmount===undefined||x.vatAmount===null?r2(x.grossAmount-x.netAmount):x.vatAmount,T=R.W.filter(w=>w.b||w.M.vat!==undefined||w.n.ilS||w.n.ile),U=ksUwagi(R,R.W.filter(w=>w.b||w.M.vat!==undefined)),PQ=R.pap.filter(x=>x.q);
+  const lista=(A,zak)=>{const S=[...A].sort((a,b)=>a.issueDate<b.issueDate?-1:1),s=f=>zl(S.filter(x=>x.currency==='PLN').reduce((a,x)=>a+f(x),0));
+    return tb(['Data','Numer',zak?'Sprzedawca':'Nabywca','Netto','VAT','Brutto',...(zak?['VAT odliczony']:[]),'Źródło'],S.map(x=>`<tr>${c(dPl(x.issueDate.slice(0,10)))}${c(esc(x.invoiceNumber||''))}${c(esc((zak||x.papier?x.seller.name:x.buyer&&x.buyer.name)||''))}${c(zl(x.netAmount)+(x.currency==='PLN'?'':' '+esc(x.currency)),1)}${c(zl(vat(x)),1)}${c(zl(x.grossAmount),1)}${zak?c(x.currency==='PLN'?zl(ksKwoty(x,R.Z).vo):'–',1):''}${c(x.papier?'spoza&nbsp;KSeF':'KSeF')}</tr>`).join('')+`<tr>${c('Razem',0,1)}${c('')}${c('')}${c(s(x=>x.netAmount),1,1)}${c(s(vat),1,1)}${c(s(x=>x.grossAmount),1,1)}${zak?c(s(x=>ksKwoty(x,R.Z).vo),1,1):''}${c('')}</tr>`)};
+  return `<div style="font-family:Arial,sans-serif;font-size:9pt;color:#000"><h1 style="font-size:15pt;margin:0">Zestawienie faktur ${R.Y}</h1><p style="margin:2px 0 8px">${ust.nip?'NIP '+esc(ust.nip)+', ':''}stan na ${dPl(dzis())}. Faktury z KSeF i dokumenty dodane spoza KSeF, według daty wystawienia.</p>
+    ${h2('Porównanie z księgą i VAT-7')}${tb(['Miesiąc','Przychód: biuro','faktury','różnica','VAT do zapłaty: biuro','faktury','różnica'],T.map(w=>`<tr>${c(ksM(w.i))}${kw(w.b?w.b.p:null,w.n.p)}${kw(w.M.vat,w.n.vat)}</tr>`).join(''))}
+    ${U.length?h2('Skąd różnice')+U.map(u=>`<p style="margin:3px 0">${u}</p>`).join(''):''}
+    ${PQ.length?h2('Prosimy sprawdzić, czy te dokumenty są zaksięgowane')+lista(PQ,true):''}
+    ${T.map(w=>{const f=x=>+x.issueDate.slice(5,7)===w.i,s=(R.S||[]).filter(f),a=(R.A||[]).filter(f);return h2(ksM(w.i,R.Y))+(s.length?h3('Sprzedaż')+lista(s):'<p>Brak faktur sprzedaży.</p>')+(a.length?h3('Zakupy')+lista(a,true):'')}).join('')}</div>`;
+}
+async function ksZest(){
+  const R=ksRok(Q.rok);if(!R.S||!R.A)throw new Error('Najpierw poczekaj, aż pobiorą się faktury z KSeF.');toast('Tworzę zestawienie, to może potrwać minutę…');
+  const r=await serwer('pdf',{env:env(),nazwa:`Zestawienie faktur ${R.Y} na ${dzis()}.pdf`,html:ksZestHtml(R)});toast('');
+  await okno(`<h3>Zestawienie gotowe</h3><p>Plik jest na Twoim Dysku w folderze „Faktury PDF”. Do biura nic nie zostało wysłane.</p><p><a href="${esc(r.url)}" target="_blank" rel="noopener">Otwórz PDF</a></p>`,['Zamknij']);
 }
 async function ksZdjecie(f){
   if(f.type==='application/pdf'){if(f.size>8e6)throw new Error('Plik PDF jest za duży (do 8 MB).');return {typ:f.type,b64:b64(new Uint8Array(await f.arrayBuffer()))}}
@@ -1216,7 +1253,7 @@ async function ksPapier(id){
   const st=id?fs[id]:null,x=st?st.x:{},k=st&&st.k||{},nowy=!st;let blad='',plik=null,v={'kp-r':x.sp?'s':x.p?'p':'f','kp-s':x.s||'','kp-d':x.d||dzis(),'kp-n':x.n||'','kp-b':x.b?zl(x.b):'','kp-v':x.st||'23','kp-w':x.st==='x'?zl(x.v):'','kp-g':k.g?k.p&&k.g==='auto'?'pal':k.g:'pal','kp-a':k.r||''};
   const op=(id,O)=>`<select id="${id}">${O.map(([w,l])=>`<option value="${w}"${w===v[id]?' selected':''}>${l}</option>`).join('')}</select>`;
   for(;;){
-    const o=await okno(`<h3>${nowy?'Dokument spoza KSeF':'Popraw dokument'}</h3>${blad?`<p class="zlet" role="alert">${esc(blad)}</p>`:''}<label for="kp-r">Co to jest</label>${op('kp-r',[['p','Paragon z NIP firmy'],['f','Faktura papierowa, koszt'],['s','Moja faktura sprzedaży']])}
+    const o=await okno(`<h3>${nowy?'Dokument spoza KSeF':'Popraw dokument'}</h3>${x.q?'<p class="mut">Nie wiadomo, czy biuro ma ten dokument. Gdy potwierdzi, naciśnij „Zapisz”, a wejdzie do wyliczeń.</p>':''}${blad?`<p class="zlet" role="alert">${esc(blad)}</p>`:''}<label for="kp-r">Co to jest</label>${op('kp-r',[['p','Paragon z NIP firmy'],['f','Faktura papierowa, koszt'],['s','Moja faktura sprzedaży']])}
       <label for="kp-b">Kwota brutto</label><input id="kp-b" inputmode="decimal" value="${esc(v['kp-b'])}"><label for="kp-v">VAT</label>${op('kp-v',[['23','23%'],['8','8%'],['5','5%'],['0','bez VAT'],['x','różne stawki, wpiszę kwotę VAT']])}<div class="kpw"><label for="kp-w">Kwota VAT, tylko przy różnych stawkach</label><input id="kp-w" inputmode="decimal" value="${esc(v['kp-w'])}"></div>
       <label for="kp-d">Data wystawienia</label><input id="kp-d" type="date" value="${esc(v['kp-d'])}"><label for="kp-s">Sprzedawca, a przy sprzedaży klient</label><input id="kp-s" maxlength="60" value="${esc(v['kp-s'])}"><label for="kp-n">Numer dokumentu (niekonieczny)</label><input id="kp-n" maxlength="40" value="${esc(v['kp-n'])}">
       <div class="kpk"><label for="kp-g">Rodzaj kosztu</label>${op('kp-g',[['pal','Paliwo'],['auto','Samochód: części, serwis, opony'],...Object.keys(KAT).filter(c=>c!=='auto'&&c!=='spp'&&c!=='nie').map(c=>[c,KAT[c][0]])])}<label for="kp-a">Numer rejestracyjny, jeśli jest</label><input id="kp-a" maxlength="10" autocapitalize="characters" value="${esc(v['kp-a'])}"></div>
@@ -1224,7 +1261,7 @@ async function ksPapier(id){
     if(!nowy&&o.w===1){const u=await okno('<h3>Usunąć ten dokument?</h3><p>Zniknie z wyliczeń. Zdjęcie zostanie na Dysku.</p>',['Usuń','Zostaw']);if(u.w!==0)return;await ksZapisz(id,null);const y=scrollY;rys();scrollTo(0,y);return toast('Usunięto.')}
     if(o.w!==0)return;v=o.v;plik=$('#kp-f').files[0]||plik;
     const b=r2(num(v['kp-b'])),sv=v['kp-v'],vat=sv==='x'?r2(num(v['kp-w'])):r2(b*sv/(100+ +sv)),d=v['kp-d'],r=v['kp-a'].toUpperCase().replace(/[^A-Z0-9]/g,''),sp=v['kp-r']==='s',par=v['kp-r']==='p',nz=v['kp-s'].trim();
-    blad=!(b>0)?'Wpisz kwotę brutto.':sv==='x'&&!(vat>0&&vat<b*.19)?'Kwota VAT nie pasuje do kwoty brutto.':!/^20\d\d-\d\d-\d\d$/.test(d)||d>dzis()?'Popraw datę.':!nz?'Wpisz nazwę firmy.':par&&b>450?'Paragon z NIP zastępuje fakturę tylko do 450 zł brutto. Poproś sprzedawcę o fakturę.':par&&d>='2027-01-01'?'Od 1 stycznia 2027 r. paragon z NIP nie zastępuje już faktury. Poproś sprzedawcę o fakturę.':'';
+    blad=!(b>0||b<0&&x.b<0)?'Wpisz kwotę brutto.':sv==='x'&&b>0&&!(vat>0&&vat<b*.19)?'Kwota VAT nie pasuje do kwoty brutto.':!/^20\d\d-\d\d-\d\d$/.test(d)||d>dzis()?'Popraw datę.':!nz?'Wpisz nazwę firmy.':par&&b>450?'Paragon z NIP zastępuje fakturę tylko do 450 zł brutto. Poproś sprzedawcę o fakturę.':par&&d>='2027-01-01'?'Od 1 stycznia 2027 r. paragon z NIP nie zastępuje już faktury. Poproś sprzedawcę o fakturę.':'';
     if(blad)continue;
     const Y=+d.slice(0,4),t=ksTakaSama(ksLista(Y,sp?'sprzedaz':'zakup'),b,d)||(nowy?ksTakaSama(ksPap(Y).filter(p=>p.sp===sp),b,d):null);let m=x.m;
     if(t&&!m){const u=await okno(`<h3>Taka kwota już jest</h3><p>${esc(t.papier?'Dodany wcześniej dokument':'Faktura z KSeF')}: ${esc(t.seller.name||t.invoiceNumber)}, ${dPl(t.issueDate)}, ${zl(t.grossAmount)} zł brutto.</p><p>Jeśli to ten sam zakup, nie dodawaj go drugi raz.</p>`,['Nie dodawaj','To inny zakup, zapisz']);if(u.w!==1)return;m=1}
@@ -1254,17 +1291,26 @@ function ksDodaj(){
     'Podatki, zestawienia, ZUS, listy płac i delegacje wczytują się same z poczty, gdy otwierasz tę zakładkę.'+(Z.t?` Ostatnie sprawdzenie: ${new Date(Z.t).toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}.`:'')+(Z.o?` Ostatni mail od biura: ${dPl(Z.o)}.`:'')+(Z.t&&!Z.d?' Delegacje dojdą po ponownym wklejeniu kodu w Apps Script.':'')}</p>${ksStary?'':'<div class="akcje"><button class="s" data-a="ksPoczta">Sprawdź pocztę teraz</button></div>'}
     <details style="margin-top:12px"><summary>Dodaj ręcznie, gdy czegoś brakuje</summary><div class="akcje"><button class="s" data-a="ksPlik">Wybierz plik od biura</button><button class="s" data-a="ksWklej">Wklej treść maila</button></div></details></div>`;
 }
+const ksOk=(b,n)=>Math.abs(n-b)<=Math.max(50,Math.abs(b)*.05);
+/* skąd różnice wobec biura, zdania do ekranu i do zestawienia PDF */
+function ksUwagi(R,T){
+  const uw=R.kory.filter(k=>T.some(w=>w.i===k.i||w.i===k.j)).map(ksKor),mn=w=>w.b&&!ksOk(w.b.k,w.n.k)&&w.n.k<w.b.k,wcz=T.filter(w=>R.Y===2026&&w.i<4&&(mn(w)||w.n.ilS&&w.M.vat!==undefined&&w.n.vat>w.M.vat&&!ksOk(w.M.vat,w.n.vat))),bv=T.filter(w=>!(R.Y===2026&&w.i<4)&&mn(w)&&w.n.ilS&&w.M.vat!==undefined&&ksOk(w.M.vat,w.n.vat)),mies=A=>A.map(w=>ksM(w.i)).join(', ');
+  const rv=A=>Math.round(A.reduce((s,w)=>s+(w.n.ilS&&w.M.vat!==undefined?w.n.vat-w.M.vat:0),0)),v3=rv(wcz),vr=rv(T),pap=R.pap.some(x=>!x.sp&&!x.q&&!x.dubel&&R.Y===2026&&x.issueDate.slice(5,7)<'04');
+  if(wcz.length)uw.push(`${mies(wcz)}: brakuje kosztów${v3>50?` i VAT-u do odliczenia (${zl0(v3)})`:''}. Do końca marca 2026 r. większość sprzedawców nie musiała jeszcze wystawiać faktur w KSeF, więc biuro ma je na papierze.${pap?' To, czego jeszcze brakuje, to pewnie paliwo i drobne zakupy z papierowych faktur i paragonów.':' Możesz je dodać w „Kosztach”.'}`);
+  if(v3>50&&vr>50)uw.push(`VAT w skali roku: aplikacja ma o ${zl0(vr)} więcej niż biuro, a z tych pierwszych miesięcy pochodzi ${zl0(v3)}. Powodem są głównie faktury zakupu, których nie ma w KSeF.`);
+  const pq=R.pap.filter(x=>x.q);if(pq.length)uw.push(`Do wyjaśnienia z biurem, na razie nie liczę: ${pq.map(x=>`${esc(x.seller.name)} ${esc(x.invoiceNumber)} (VAT ${zl(x.vatAmount)} zł)`).join('; ')}.`);
+  if(bv.length)uw.push(`${mies(bv)}: VAT się zgadza, a kosztów jest mniej niż w księdze. Biuro ma więc koszty bez VAT-u, których nie ma w KSeF, na przykład ubezpieczenie albo umowę zlecenie.`);
+  for(const [i,o] of R.odn)uw.push(`Zaliczka na PIT za ${ksM(i)}: biuro odliczyło łącznie ${zl0(o)} na wspólnika, na przykład składki. Od następnego miesiąca aplikacja też to uwzględnia.`);
+  return uw;
+}
 /* miesiąc po miesiącu: różnica między wyliczeniem aplikacji a biurem */
 function vKsZgod(R){
   const T=R.W.filter(w=>w.b||w.M.vat!==undefined);if(!T.length||!R.S||!R.A)return '';
-  const ok=(b,n)=>Math.abs(n-b)<=Math.max(50,Math.abs(b)*.05),L={p:0,k:0,v:0,t:0},I={p:0,k:0,v:0,t:0},SB={p:0,k:0,v:0,t:0},SN={p:0,k:0,v:0,t:0};
+  const ok=ksOk,L={p:0,k:0,v:0,t:0},I={p:0,k:0,v:0,t:0},SB={p:0,k:0,v:0,t:0},SN={p:0,k:0,v:0,t:0};
   const c=(x,b,n)=>{if(b===undefined||n===undefined)return '<td>–</td>';I[x]++;SB[x]+=b;SN[x]+=n;if(ok(b,n)){L[x]++;return '<td class="traf" aria-label="zgadza się">✓</td>'}return `<td>${n>b?'+':''}${ksL(n-b)}</td>`};
   const H=T.map(w=>{const br=w.b&&w.b.p>0&&!w.n.ilS;return `<tr><td>${ksM(w.i).slice(0,3)}</td>${br?'<td>brak</td>':c('p',w.b?w.b.p:undefined,w.n.p)}${c('k',w.b?w.b.k:undefined,w.n.k)}${br?'<td>brak</td>':c('v',w.M.vat,w.n.vat)}${c('t',w.M.pit?w.M.pit[0]||0:undefined,w.pit)}</tr>`}).join('');
-  const r=x=>I[x]?ok(SB[x],SN[x])?'<td class="traf" aria-label="zgadza się">✓</td>':`<td>${SN[x]>SB[x]?'+':''}${ksL(SN[x]-SB[x])}</td>`:'<td>–</td>',il=x=>`${L[x]} z ${I[x]}`,uw=R.kory.filter(k=>T.some(w=>w.i===k.i||w.i===k.j)).map(ksKor),mn=w=>w.b&&!ok(w.b.k,w.n.k)&&w.n.k<w.b.k,wcz=T.filter(w=>R.Y===2026&&w.i<4&&mn(w)),bv=T.filter(w=>!(R.Y===2026&&w.i<4)&&mn(w)&&w.n.ilS&&w.M.vat!==undefined&&ok(w.M.vat,w.n.vat)),mies=A=>A.map(w=>ksM(w.i)).join(', ');
-  if(wcz.length)uw.push(`${mies(wcz)}: brakuje kosztów. Do końca marca 2026 r. większość sprzedawców nie musiała jeszcze wystawiać faktur w KSeF, więc biuro ma je na papierze.`);
-  if(bv.length)uw.push(`${mies(bv)}: VAT się zgadza, a kosztów jest mniej niż w księdze. Biuro ma więc koszty bez VAT-u, których nie ma w KSeF, na przykład ubezpieczenie albo umowę zlecenie.`);
-  for(const [i,o] of R.odn)uw.push(`Zaliczka na PIT za ${ksM(i)}: biuro odliczyło łącznie ${zl0(o)} na wspólnika, na przykład składki. Od następnego miesiąca aplikacja też to uwzględnia.`);
-  return `<div class="card"><h3>Czy zgadza się z biurem</h3><div class="kst"><table><tr><th style="text-align:left">mies.</th><th>Przychód</th><th>Koszty</th><th>VAT</th><th>PIT</th></tr>${H}<tr class="r"><td>rok</td>${['p','k','v','t'].map(r).join('')}</tr></table></div><p class="mut">✓ to zgodność do 5% albo 50 zł. Liczba to o ile złotych aplikacja ma więcej (+) lub mniej (-) niż biuro. „Brak” oznacza miesiąc bez Twoich faktur sprzedaży w aplikacji. PIT jest na jednego wspólnika.</p><p>Zgodne miesiące: przychód ${il('p')}, koszty ${il('k')}, VAT ${il('v')}, PIT ${il('t')}.</p>${uw.length?`<h4>Skąd różnice</h4>${uw.map(u=>`<p class="mut">${u}</p>`).join('')}`:''}</div>`;
+  const r=x=>I[x]?ok(SB[x],SN[x])?'<td class="traf" aria-label="zgadza się">✓</td>':`<td>${SN[x]>SB[x]?'+':''}${ksL(SN[x]-SB[x])}</td>`:'<td>–</td>',il=x=>`${L[x]} z ${I[x]}`,uw=ksUwagi(R,T);
+  return `<div class="card"><h3>Czy zgadza się z biurem</h3><div class="kst"><table><tr><th style="text-align:left">mies.</th><th>Przychód</th><th>Koszty</th><th>VAT</th><th>PIT</th></tr>${H}<tr class="r"><td>rok</td>${['p','k','v','t'].map(r).join('')}</tr></table></div><p class="mut">✓ to zgodność do 5% albo 50 zł. Liczba to o ile złotych aplikacja ma więcej (+) lub mniej (-) niż biuro. „Brak” oznacza miesiąc bez Twoich faktur sprzedaży w aplikacji. PIT jest na jednego wspólnika.</p><p>Zgodne miesiące: przychód ${il('p')}, koszty ${il('k')}, VAT ${il('v')}, PIT ${il('t')}.</p>${uw.length?`<h4>Skąd różnice</h4>${uw.map(u=>`<p class="mut">${u}</p>`).join('')}`:''}<h4>Dla księgowej</h4><p class="mut">PDF z fakturami miesiąc po miesiącu, porównaniem i sprawami do sprawdzenia. Zapisze się na Twoim Dysku, sam nic nie wysyła.</p><div class="akcje"><button class="s" data-a="ksZest">Zestawienie dla księgowej</button></div></div>`;
 }
 /* paliwo bez numeru: VAT policzony na oba sposoby obok kwoty z biura */
 function vKsPaliwo(R){
@@ -1420,7 +1466,7 @@ async function ksOdswiez(recznie){
   finally{ksTrwa=false;if(!zajete)$('#prac').hidden=true;rysuj();if(Q.rok!==Y)ksZaraz()}
 }
 const AK={
-  ksRok:b=>{Q.rok+=+b.dataset.v;Q.m='';Q.g='';ksBlad='';rys();ksZaraz()}, ksV:b=>{Q.v=b.dataset.v;Q.g='';rys()}, ksG:b=>{Q.g=b.dataset.v;rys();scrollTo(0,0)}, ksFak:b=>rob(()=>ksFaktura(b.dataset.nr)), ksPap:b=>rob(()=>ksPapier(b.dataset.v)), ksPapW:()=>{Q.pap=1;const y=scrollY;rys();scrollTo(0,y)}, ksOdsw:()=>ksOdswiez(true), ksPlik, ksWklej:()=>rob(ksWklej), ksPoczta:()=>rob(async()=>{toast('Czytam pocztę od biura…');const n=await ksPoczta(true);rys();toast(ksStary?'Najpierw trzeba wkleić nowy kod w Apps Script.':n?'Dane z biura wczytane.':'Nie ma nowych maili z biura.')}),
+  ksRok:b=>{Q.rok+=+b.dataset.v;Q.m='';Q.g='';ksBlad='';rys();ksZaraz()}, ksV:b=>{Q.v=b.dataset.v;Q.g='';rys()}, ksG:b=>{Q.g=b.dataset.v;rys();scrollTo(0,0)}, ksFak:b=>rob(()=>ksFaktura(b.dataset.nr)), ksPap:b=>rob(()=>ksPapier(b.dataset.v)), ksPapW:()=>{Q.pap=1;const y=scrollY;rys();scrollTo(0,y)}, ksOdsw:()=>ksOdswiez(true), ksPlik, ksWgraj:()=>rob(ksWgraj), ksZest:()=>rob(ksZest), ksWklej:()=>rob(ksWklej), ksPoczta:()=>rob(async()=>{toast('Czytam pocztę od biura…');const n=await ksPoczta(true);rys();toast(ksStary?'Najpierw trzeba wkleić nowy kod w Apps Script.':n?'Dane z biura wczytane.':'Nie ma nowych maili z biura.')}),
   ksFirm:()=>rob(async()=>{
     const Z=ksZ(),A=ksWybrane(ksRok(Q.rok)).filter(x=>ksStawka(x,Z).spr);if(!A.length)return;
     const o=await okno(`<h3>Zaliczyć wszystkie do kosztów?</h3><p>Faktur: ${A.length}, razem ${zl(A.reduce((s,x)=>s+x.netAmount,0))} zł netto. VAT i koszt policzę w 100%.</p><p class="mut">Zakupy na prywatny użytek nie są kosztem firmy. Jeśli któryś jest prywatny, najpierw oznacz go „Poza firmą”.</p>`,['Zalicz','Anuluj']);if(o.w!==0)return;

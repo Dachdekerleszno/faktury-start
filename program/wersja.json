@@ -1,1 +1,1 @@
-{"wersja": "1.11.2", "serwer": 1, "sha256": "a5010fca797b8554779551ffb058eb1bf289a4742fc87179a0f7f2bbd83db808", "opis": "Poprawka: przy fakturze częściowo zapłaconej netto i VAT tylko z tego, co zostało do zapłaty"}
+{"wersja": "1.11.3", "serwer": 1, "sha256": "f681177d41b85e21edba6081a84830fdb35734302aa2a3f67ea05015f572a7b6", "opis": "Faktury częściowo zapłacone: na liście i na fakturze widać, ile wpłacono i ile zostało"}

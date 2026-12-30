@@ -1,1 +1,1 @@
-{"wersja": "1.11.1", "serwer": 1, "sha256": "e73712de9b86acd62d655aba1672a4eacdac484aa7f729f915963cb162720602", "opis": "Przelew: kwota netto i VAT do skopiowania"}
+{"wersja": "1.11.2", "serwer": 1, "sha256": "a5010fca797b8554779551ffb058eb1bf289a4742fc87179a0f7f2bbd83db808", "opis": "Poprawka: przy fakturze częściowo zapłaconej netto i VAT tylko z tego, co zostało do zapłaty"}

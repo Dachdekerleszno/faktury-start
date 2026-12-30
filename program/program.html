@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.11.1';
+const WERSJA='1.11.2';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -670,18 +670,20 @@ async function kopiuj(t,b){
   const n=b.dataset.n=b.dataset.n||b.textContent;b.textContent=ok?'Skopiowano ✓':'Przytrzymaj tekst';b.focus({preventScroll:true});clearTimeout(b.zegar);b.zegar=setTimeout(()=>b.textContent=n,2500);
 }
 let kontoI=0;
+/* VAT i netto z kwoty, którą trzeba teraz zapłacić; przy fakturze częściowo opłaconej VAT proporcjonalnie, a netto + VAT zawsze daje kwotę przelewu */
+function czesciP(D){const kw=kwotaP(D),v=r2(D.S.reduce((s,x)=>s+x.vat,0)),vat=D.brutto>0&&kw<D.brutto?r2(v*kw/D.brutto):v;return {kw,vat,netto:r2(kw-vat)}}
 function vZaplac(){
   const {D,nr}=pw,kw=kwotaP(D),k=D.konta[kontoI],n=k?nrb(k.nr):'',pln=D.waluta==='PLN',f=k&&k.f?D.inni.find(p=>p.rola==='1')||null:null,kto=k&&k.f?(f||{nazwa:'',nip:''}):D.sp,ladne=n?n.replace(/^(\d\d)/,'$1 ').replace(/(\d{4})(?=\d)/g,'$1 '):k?k.nr:'';
-  const kwT=kw.toFixed(2).replace('.',','),sm=p=>r2(D.S.reduce((s,x)=>s+x[p],0)),kwW=x=>x.toFixed(2).replace('.',','),wal=pln?'zł':D.waluta,cala=kw===D.brutto?'':' z całej faktury',zVat=sm('vat')>0,mpp=D.mpp&&pln,tyt=mpp?nr:nr+' '+D.nr.slice(0,100);
+  const kwT=kw.toFixed(2).replace('.',','),C=czesciP(D),kwW=x=>x.toFixed(2).replace('.',','),wal=pln?'zł':D.waluta,resz=kw!==D.brutto,zVat=C.vat>0&&C.netto>0,mpp=D.mpp&&pln,tyt=mpp?nr:nr+' '+D.nr.slice(0,100);
   const w=(l,v,p=v)=>v?`<div class="kop"><span><small>${l}</small><b>${esc(p)}</b></span><button type="button" class="s" data-a="kop" data-v="${esc(v)}" aria-label="Kopiuj: ${l}">Kopiuj</button></div>`:'';
-  const W=[['Numer konta',n||(k?k.nr:''),ladne],['Odbiorca',kto.nazwa],[mpp||zVat&&!cala?'Kwota brutto':'Kwota',k?kwT:'',zl(kw)+' '+wal],...(k&&zVat?[['Kwota netto'+cala,kwW(sm('netto')),zl(sm('netto'))+' '+wal],['Kwota VAT'+cala,kwW(sm('vat')),zl(sm('vat'))+' '+wal]]:[]),...(mpp?[['NIP sprzedawcy',D.sp.nip],['Numer faktury (numer KSeF)',nr],['Opis',D.nr.slice(0,33)]]:[[`Tytuł przelewu`,k?tyt:'']])].filter(x=>x[1]);
+  const W=[['Numer konta',n||(k?k.nr:''),ladne],['Odbiorca',kto.nazwa],[resz?'Do zapłaty (brutto)':mpp||zVat?'Kwota brutto':'Kwota',k?kwT:'',zl(kw)+' '+wal],...(k&&zVat?[[resz?'W tym netto':'Kwota netto',kwW(C.netto),zl(C.netto)+' '+wal],[resz?'W tym VAT':'Kwota VAT',kwW(C.vat),zl(C.vat)+' '+wal]]:[]),...(mpp?[['NIP sprzedawcy',D.sp.nip],['Numer faktury (numer KSeF)',nr],['Opis',D.nr.slice(0,33)]]:[[`Tytuł przelewu`,k?tyt:'']])].filter(x=>x[1]);
   const uw=[];
-  if(D.forma&&D.forma!=='6'||D.formaOpis)uw.push(`Forma płatności na fakturze: <b>${FORMY[D.forma]||esc(D.formaOpis)}</b>. Sprawdź, czy nie jest już zapłacona.`);
+  if(D.forma?D.forma!=='6':D.formaOpis&&(!/przelew/i.test(D.formaOpis)||/zapłac|opłac/i.test(D.formaOpis)))uw.push(`Forma płatności na fakturze: <b>${FORMY[D.forma]||esc(D.formaOpis)}</b>. Sprawdź, czy nie jest już zapłacona.`);
   if(mpp)uw.push('<b>Podzielona płatność.</b> W banku wybierz przelew podzielony (split payment), a nie zwykły.');
   if(k&&k.f)uw.push('Płatność idzie na konto faktora, a nie sprzedawcy.');
   if(k&&!n&&/^(PL)?\d{26}$/.test(k.nr))uw.push('<b>Numer konta ma błąd</b> (nie zgadza się suma kontrolna). Zapytaj sprzedawcę o właściwy.');
   if(!pln)uw.push('Przelew w walucie: '+esc(D.waluta)+'.');
-  if(D.wplacono||D.doZapl!==''&&num(D.doZapl)!==D.brutto)uw.push(`Kwota faktury: ${zl(D.brutto)}. ${D.wplacono?`Wpłacono wcześniej: ${zl(D.wplacono)}. `:''}Pozostaje: ${zl(kw)}.`);
+  if(D.wplacono||D.doZapl!==''&&num(D.doZapl)!==D.brutto)uw.push(`Do zapłaty zostało <b>${zl(kw)} ${esc(wal)}</b>. Cała faktura: ${zl(D.brutto)}${D.wplacono?`, wpłacono wcześniej: ${zl(D.wplacono)}`:''}.${k&&zVat?' Netto i VAT poniżej są policzone tylko z tego, co zostało, proporcjonalnie.':''}`);
   const qr=n&&pln&&!mpp&&kto.nazwa?qrObraz(qrTekst(/^\d{10}$/.test(kto.nip)?kto.nip:'',n,kw,kto.nazwa,nr),'L'):'',l=linkP(D),wsz=W.map(([a,b,c])=>a+': '+(a==='Numer konta'?b:c||b)).join('\n');
   return `${uw.map(u=>`<div class="stan uwaga">${u}</div>`).join('')}${l?`<p><a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Otwórz płatność internetową</a><small>Link sprzedawcy z faktury, prowadzi na stronę ${esc(new URL(l).host)}</small></p>`:''}
     ${D.konta.length>1?`<label for="p-konto">Konto</label><select id="p-konto" data-konto>${D.konta.map((x,i)=>`<option value="${i}"${i===kontoI?' selected':''}>${esc([x.bank,x.opis,'…'+x.nr.slice(-6)].filter(Boolean).join(', '))}</option>`).join('')}</select>`:''}

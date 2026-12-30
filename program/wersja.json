@@ -1,1 +1,1 @@
-{"wersja": "1.11.0", "serwer": 1, "sha256": "355f77c852095549c276669d0ef9365aca2dfbe203f250e5d1eee809ccb505fb", "opis": "Wczytywanie faktur spoza KSeF z pliku, zestawienie PDF dla księgowej, wyjaśnienie różnicy w VAT"}
+{"wersja": "1.11.1", "serwer": 1, "sha256": "e73712de9b86acd62d655aba1672a4eacdac484aa7f729f915963cb162720602", "opis": "Przelew: kwota netto i VAT do skopiowania"}

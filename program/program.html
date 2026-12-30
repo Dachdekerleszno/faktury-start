@@ -398,7 +398,7 @@ function faHtml(D,o={}){
 
 /* ===== Aplikacja ===== */
 const $=s=>document.querySelector(s);
-const WERSJA='1.11.0';
+const WERSJA='1.11.1';
 let ses='';
 const wolaj=(co,dane)=>new Promise((ok,zle)=>{setTimeout(()=>zle(new Error('Brak odpowiedzi. Sprawdź internet i spróbuj ponownie.')),180000);google.script.run.withSuccessHandler(t=>ok(JSON.parse(t))).withFailureHandler(e=>zle(new Error(String(e&&e.message||e).replace(/^(Exception|Error|ScriptError): /,'')))).serwer(co,JSON.stringify(dane===undefined?null:dane),ses)});
 /* gdy serwer odmówi z powodu blokady: ekran kodu, a po odblokowaniu ta sama czynność jeszcze raz */
@@ -672,9 +672,9 @@ async function kopiuj(t,b){
 let kontoI=0;
 function vZaplac(){
   const {D,nr}=pw,kw=kwotaP(D),k=D.konta[kontoI],n=k?nrb(k.nr):'',pln=D.waluta==='PLN',f=k&&k.f?D.inni.find(p=>p.rola==='1')||null:null,kto=k&&k.f?(f||{nazwa:'',nip:''}):D.sp,ladne=n?n.replace(/^(\d\d)/,'$1 ').replace(/(\d{4})(?=\d)/g,'$1 '):k?k.nr:'';
-  const kwT=kw.toFixed(2).replace('.',','),vat=r2(D.S.reduce((s,x)=>s+x.vat,0)).toFixed(2).replace('.',','),mpp=D.mpp&&pln,tyt=mpp?nr:nr+' '+D.nr.slice(0,100);
+  const kwT=kw.toFixed(2).replace('.',','),sm=p=>r2(D.S.reduce((s,x)=>s+x[p],0)),kwW=x=>x.toFixed(2).replace('.',','),wal=pln?'zł':D.waluta,cala=kw===D.brutto?'':' z całej faktury',zVat=sm('vat')>0,mpp=D.mpp&&pln,tyt=mpp?nr:nr+' '+D.nr.slice(0,100);
   const w=(l,v,p=v)=>v?`<div class="kop"><span><small>${l}</small><b>${esc(p)}</b></span><button type="button" class="s" data-a="kop" data-v="${esc(v)}" aria-label="Kopiuj: ${l}">Kopiuj</button></div>`:'';
-  const W=[['Numer konta',n||(k?k.nr:''),ladne],['Odbiorca',kto.nazwa],[mpp?'Kwota brutto':'Kwota',k?kwT:'',zl(kw)+' '+(pln?'zł':D.waluta)],...(mpp?[['Kwota VAT',vat,zl(vat.replace(',','.'))+' zł'],['NIP sprzedawcy',D.sp.nip],['Numer faktury (numer KSeF)',nr],['Opis',D.nr.slice(0,33)]]:[[`Tytuł przelewu`,k?tyt:'']])].filter(x=>x[1]);
+  const W=[['Numer konta',n||(k?k.nr:''),ladne],['Odbiorca',kto.nazwa],[mpp||zVat&&!cala?'Kwota brutto':'Kwota',k?kwT:'',zl(kw)+' '+wal],...(k&&zVat?[['Kwota netto'+cala,kwW(sm('netto')),zl(sm('netto'))+' '+wal],['Kwota VAT'+cala,kwW(sm('vat')),zl(sm('vat'))+' '+wal]]:[]),...(mpp?[['NIP sprzedawcy',D.sp.nip],['Numer faktury (numer KSeF)',nr],['Opis',D.nr.slice(0,33)]]:[[`Tytuł przelewu`,k?tyt:'']])].filter(x=>x[1]);
   const uw=[];
   if(D.forma&&D.forma!=='6'||D.formaOpis)uw.push(`Forma płatności na fakturze: <b>${FORMY[D.forma]||esc(D.formaOpis)}</b>. Sprawdź, czy nie jest już zapłacona.`);
   if(mpp)uw.push('<b>Podzielona płatność.</b> W banku wybierz przelew podzielony (split payment), a nie zwykły.');
